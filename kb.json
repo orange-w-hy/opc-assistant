@@ -1,0 +1,1204 @@
+{
+  "schema_version": "1.0",
+  "project": "OPC 智能问答助手",
+  "updated_at": "2026-11-25",
+  "notice": "仅收录有来源支持的公开信息、项目要求和明确标注的待确认兜底规则。政府登记/扶持信息不代表青岛楼山网络科技有限公司的合作承诺。企业规则须经企业确认后方可改为可回答。",
+  "sources": [
+    {
+      "source_id": "S01",
+      "title": "创享OPC·逐梦高新｜青岛高新区OPC单人AI创业公司开办流程全攻略",
+      "publisher": "青岛高新区行政审批服务部",
+      "published_at": "2026-03-06",
+      "url": "http://gxq.qingdao.gov.cn/xxgk_113/zwzx_113/gxdt_113/202603/t20260306_10526398.shtml",
+      "source_type": "official_public",
+      "verification_note": "按项目组 2026-11-24 核验记录整理；上线前再次确认原文及链接。"
+    },
+    {
+      "source_id": "S02",
+      "title": "政策解读｜OPC单人AI创业，平度审批服务助您扬帆起航！",
+      "publisher": "平度市行政审批服务局",
+      "published_at": "2026-03-13",
+      "url": "http://www.pingdu.gov.cn/bmxxgkml_15/pdsxzspfwj_15/xxgkml_15/gzdt_15/202603/t20260312_10535457.shtml",
+      "source_type": "official_public",
+      "verification_note": "按项目组 2026-11-24 核验记录整理；适用范围为平度公开办事/政策信息，不当然适用于高新区或企业合作。"
+    },
+    {
+      "source_id": "S03",
+      "title": "创享OPC·逐梦高新｜青岛高新区OPC场景开放清单（第一批）",
+      "publisher": "青岛高新区",
+      "published_at": "2026-03-05",
+      "url": "http://gxq.qingdao.gov.cn/xxgk_113/zwzx_113/gxdt_113/202603/t20260305_10524985.shtml",
+      "source_type": "official_public",
+      "verification_note": "按项目组核验记录整理；清单含图片，场景名称与数量须以原图复核。"
+    },
+    {
+      "source_id": "S04",
+      "title": "青岛市企业开办智能一体化平台",
+      "publisher": "青岛市行政审批服务局",
+      "published_at": null,
+      "url": "https://qydjfw.qingdao.gov.cn/index.dhtml",
+      "source_type": "official_service_portal",
+      "verification_note": "平台首页显示人工智能OPC创业服务入口及市级平台联系方式；具体 OPC 办事指引需点入核实。"
+    },
+    {
+      "source_id": "S05",
+      "title": "西海岸新区推出支持OPC发展系列政策",
+      "publisher": "西海岸新区工业和信息化局",
+      "published_at": "2026-03-25",
+      "url": "http://gxj.qingdao.gov.cn/qsxx/202603/t20260325_10545463.shtml",
+      "source_type": "official_public",
+      "verification_note": "按项目组核验记录整理；仅用于说明西海岸新区政策，不可泛化为楼山网络或全青岛承诺。"
+    },
+    {
+      "source_id": "REQ-01",
+      "title": "项目需求说明（用户提供的需求截图）",
+      "publisher": "项目需求方",
+      "published_at": null,
+      "url": null,
+      "source_type": "project_requirement",
+      "verification_note": "只支持本项目功能范围和问题分类，不作为企业正式业务规则。"
+    },
+    {
+      "source_id": "S06",
+      "title": "中华人民共和国公司法",
+      "publisher": "国家市场监督管理总局",
+      "published_at": "2023-12-29（2024-07-01施行）",
+      "url": "https://www.samr.gov.cn/xyjgs/flfg/art/2024/art_d4e84936a8a744f8928ac7aec7594345.html",
+      "source_type": "official_law",
+      "verification_note": "已核验第四十七条：有限责任公司股东按章程约定自公司成立之日起五年内缴足认缴出资；法律、行政法规及国务院决定另有规定的除外。个案需结合过渡安排和登记规则核验。"
+    }
+  ],
+  "items": [
+    {
+      "id": "KB001",
+      "title": "OPC 的含义",
+      "category": "definition",
+      "scope": "青岛公开 OPC 语境",
+      "content": "青岛公开材料将 OPC 解释为 One Person Company（一人公司），指由一名股东发起设立、借助 AI 工具开展经营活动的小微企业；材料也以“个人专业能力+AI智能体”概括其模式。回答时注明这是公开材料中的解释。",
+      "answerable": true,
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_level": "official_public",
+      "handoff": false,
+      "tags": [
+        "OPC",
+        "定义",
+        "一人公司"
+      ],
+      "verified_at": "2026-11-24",
+      "answer_text": "OPC 是 One Person Company 的缩写，中文常称“一人公司”。青岛相关公开材料将它描述为由一名股东发起设立、借助 AI 工具开展经营活动的小微企业，也用“个人专业能力 + AI 智能体”概括其模式。",
+      "query_aliases": [
+        "OPC什么意思",
+        "什么叫OPC",
+        "单人AI创业公司是什么",
+        "一人公司是什么"
+      ]
+    },
+    {
+      "id": "KB002",
+      "title": "OPC 的典型设立主体",
+      "category": "registration",
+      "scope": "公司登记的一般公开说明",
+      "content": "公开办事材料描述的 OPC 企业由一名股东发起设立。此信息仅说明登记形态，不代表任何个人都自动符合楼山网络合作或入驻条件。",
+      "answerable": true,
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_level": "official_public",
+      "handoff": false,
+      "tags": [
+        "一名股东",
+        "登记",
+        "主体"
+      ],
+      "verified_at": "2026-11-24",
+      "query_aliases": [
+        "一个人开公司",
+        "单人公司怎么设立",
+        "一个股东成立公司"
+      ]
+    },
+    {
+      "id": "KB003",
+      "title": "OPC 政策对象与企业合作对象的区别",
+      "category": "scope_boundary",
+      "scope": "政策与楼山网络业务边界",
+      "content": "高新区公开场景材料面向 OPC 团队、技术极客、创新创业者等征集场景合作；项目需求中的“技术服务方/产业合作方”是企业侧角色。两者可以参考但不能视为同一套受理对象，企业受理范围需企业确认。",
+      "answerable": true,
+      "source_ids": [
+        "S03",
+        "REQ-01"
+      ],
+      "source_level": "mixed_public_and_requirement",
+      "handoff": true,
+      "tags": [
+        "合作对象",
+        "边界",
+        "技术服务方",
+        "产业合作方"
+      ],
+      "verified_at": "2026-11-24",
+      "query_aliases": [
+        "服务对象有哪些",
+        "面向什么人",
+        "哪些人可以参加",
+        "谁能参与场景合作"
+      ]
+    },
+    {
+      "id": "KB004",
+      "title": "公开材料列出的登记条件概览",
+      "category": "registration",
+      "scope": "青岛 OPC 企业设立登记指引，不是企业合作条件",
+      "content": "项目资料记录的公开登记要点包括：一名股东、住所及住所证明、合规经营范围，以及认缴出资期限要求。具体适用规则应以现行法律法规和登记机关办事页面为准；不能据此判断楼山网络合作资格。",
+      "answerable": true,
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_level": "official_public_summary",
+      "handoff": false,
+      "tags": [
+        "登记条件",
+        "住所证明",
+        "经营范围"
+      ],
+      "verified_at": "2026-11-24",
+      "query_aliases": [
+        "需要什么条件",
+        "成立公司有什么要求",
+        "注册公司要满足什么"
+      ]
+    },
+    {
+      "id": "KB005",
+      "title": "认缴出资期限提示",
+      "category": "registration",
+      "scope": "公司登记法律规则提示",
+      "content": "《中华人民共和国公司法》第四十七条规定，有限责任公司股东认缴出资按公司章程约定自公司成立之日起五年内缴足；法律、行政法规及国务院决定对出资期限另有规定的，从其规定。个案及存量公司过渡安排请以现行法规和登记机关解释为准。",
+      "answerable": true,
+      "source_ids": [
+        "S06"
+      ],
+      "source_level": "official_law",
+      "handoff": false,
+      "tags": [
+        "出资期限",
+        "公司法",
+        "五年",
+        "第四十七条",
+        "认缴",
+        "实缴",
+        "注册资本"
+      ],
+      "query_aliases": [
+        "注册资本几年缴足",
+        "认缴多久实缴",
+        "认缴出资几年内",
+        "最晚几年实缴",
+        "注册资本实缴期限",
+        "公司法出资期限"
+      ],
+      "verified_at": "2026-12-01"
+    },
+    {
+      "id": "KB006",
+      "title": "企业合作/入驻条件暂无公开依据",
+      "category": "enterprise_rule",
+      "scope": "青岛楼山网络科技有限公司",
+      "content": "当前项目资料未找到楼山网络自身正式公开的合作或入驻条件。不得把 OPC 工商登记条件、政府场景征集要求或其他园区政策改写成企业条件；告知用户公开资料未说明，并转人工。",
+      "answerable": false,
+      "source_ids": [
+        "REQ-01"
+      ],
+      "source_level": "not_publicly_confirmed",
+      "handoff": true,
+      "tags": [
+        "合作条件",
+        "入驻条件",
+        "合作规则",
+        "企业确认"
+      ],
+      "verified_at": "2026-11-25"
+    },
+    {
+      "id": "KB007",
+      "title": "官方公开的合作/揭榜对象表述",
+      "category": "public_policy",
+      "scope": "青岛高新区场景开放活动",
+      "content": "高新区公开场景材料邀请全国 OPC 团队、技术极客、创新创业者参与揭榜挂帅。此表述只适用于该公开场景活动，不代表楼山网络承诺接受所有地区、身份或行业的合作申请。",
+      "answerable": true,
+      "source_ids": [
+        "S03"
+      ],
+      "source_level": "official_public",
+      "handoff": false,
+      "tags": [
+        "全国",
+        "揭榜挂帅",
+        "公开对象"
+      ],
+      "verified_at": "2026-11-24",
+      "query_aliases": [
+        "外地团队能不能参加",
+        "全国团队可以报名吗",
+        "谁能揭榜"
+      ]
+    },
+    {
+      "id": "KB008",
+      "title": "个人是否能作为楼山网络合作方",
+      "category": "enterprise_rule",
+      "scope": "青岛楼山网络科技有限公司",
+      "content": "现有公开资料不能确认个人是否可作为楼山网络的技术服务方或产业合作方。区分公司登记与企业合作受理；本问题转人工确认。",
+      "answerable": false,
+      "source_ids": [
+        "REQ-01"
+      ],
+      "source_level": "not_publicly_confirmed",
+      "handoff": true,
+      "tags": [
+        "个人",
+        "合作资格",
+        "企业确认"
+      ],
+      "verified_at": "2026-11-25"
+    },
+    {
+      "id": "KB009",
+      "title": "外地团队参加公开场景活动",
+      "category": "public_policy",
+      "scope": "青岛高新区场景开放活动",
+      "content": "高新区材料使用“全国”团队等表述，表示其公开活动面向全国征集参与者；具体揭榜要求及企业合作落地条件仍以活动方规则为准。",
+      "answerable": true,
+      "source_ids": [
+        "S03"
+      ],
+      "source_level": "official_public",
+      "handoff": false,
+      "tags": [
+        "外地",
+        "全国",
+        "场景活动"
+      ],
+      "verified_at": "2026-11-24",
+      "query_aliases": [
+        "外地可以参与吗",
+        "外地团队可以报名吗",
+        "外地公司能参加吗"
+      ]
+    },
+    {
+      "id": "KB010",
+      "title": "楼山网络是否接受外地合作方",
+      "category": "enterprise_rule",
+      "scope": "青岛楼山网络科技有限公司",
+      "content": "当前没有公开依据确认楼山网络的合作是否有地域限制。不得将高新区公开活动的“全国”表述外推为楼山网络规则；转人工。",
+      "answerable": false,
+      "source_ids": [
+        "REQ-01"
+      ],
+      "source_level": "not_publicly_confirmed",
+      "handoff": true,
+      "tags": [
+        "地域限制",
+        "合作资格",
+        "企业确认"
+      ],
+      "verified_at": "2026-11-25"
+    },
+    {
+      "id": "KB011",
+      "title": "青岛市企业开办平台入口",
+      "category": "portal",
+      "scope": "青岛市企业开办服务",
+      "content": "青岛市企业开办智能一体化平台首页设有“人工智能OPC创业服务”入口。进入后以页面当前指引为准；入口可用于查找企业设立登记服务，不是楼山网络合作申请入口。",
+      "answerable": true,
+      "source_ids": [
+        "S04"
+      ],
+      "source_level": "official_service_portal",
+      "handoff": false,
+      "tags": [
+        "平台入口",
+        "人工智能OPC创业服务",
+        "企业开办",
+        "网址",
+        "官网",
+        "网上申报"
+      ],
+      "answer_text": "青岛市企业开办智能一体化平台网址为 https://qydjfw.qingdao.gov.cn/index.dhtml ，首页设有“人工智能 OPC 创业服务”入口（也可从“我要开办企业”进入 OPC 指引）。该入口用于企业设立登记服务，不是楼山网络合作申请入口。",
+      "verified_at": "2026-11-24",
+      "query_aliases": [
+        "第一步做什么",
+        "第一步要做什么",
+        "从哪里开始",
+        "先去哪办理",
+        "入口在哪里",
+        "你第一次开办从哪开始",
+        "先从哪里办",
+        "先去哪申请",
+        "从哪里开始申请",
+        "网上申报官网",
+        "官网网址是多少",
+        "申报网址",
+        "官网地址",
+        "线上申报入口"
+      ]
+    },
+    {
+      "id": "KB012",
+      "title": "OPC 企业线上设立流程概览",
+      "category": "registration_process",
+      "scope": "青岛高新区公开登记流程",
+      "content": "项目资料记录的线上流程为：进入企业开办平台，选择“我要开办企业”及 OPC 指引模块，按页面填写申请信息并上传材料，完成电子签署后提交审核；以平台当前流程为准。",
+      "answerable": true,
+      "source_ids": [
+        "S01",
+        "S02",
+        "S04"
+      ],
+      "source_level": "official_public",
+      "handoff": false,
+      "tags": [
+        "线上流程",
+        "申请",
+        "审核"
+      ],
+      "verified_at": "2026-11-24",
+      "query_aliases": [
+        "办理要走哪些步骤",
+        "申请怎么操作",
+        "怎么办理",
+        "怎么申请",
+        "流程怎么走",
+        "先做哪一步",
+        "分哪几步",
+        "有哪几步",
+        "注册步骤",
+        "开办步骤",
+        "怎么注册一人公司"
+      ]
+    },
+    {
+      "id": "KB013",
+      "title": "OPC 线上登记申请材料",
+      "category": "registration_materials",
+      "scope": "企业设立登记",
+      "content": "公开流程材料列举身份证照片、住所证明等。原文使用“等”表示并非完整清单；申请人应以平台当次申请页面的材料提示为准。",
+      "answerable": true,
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_level": "official_public_nonexhaustive",
+      "handoff": false,
+      "tags": [
+        "身份证照片",
+        "住所证明",
+        "材料清单"
+      ],
+      "verified_at": "2026-11-24",
+      "query_aliases": [
+        "要带什么",
+        "需要带哪些东西",
+        "要交什么资料",
+        "申请交哪些文件",
+        "材料要准备啥",
+        "上传啥东西",
+        "上传什么东西",
+        "需要上传什么",
+        "提交哪些东西"
+      ]
+    },
+    {
+      "id": "KB014",
+      "title": "系统生成的登记文书",
+      "category": "registration_materials",
+      "scope": "青岛 OPC 线上登记指引",
+      "content": "项目资料记录的流程称，系统智能表单可生成公司章程、股东决定、高管职务任免书等文书。申请时应确认平台当前功能是否仍适用，不要据此推断其他合作材料无需准备。",
+      "answerable": true,
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_level": "official_public",
+      "handoff": false,
+      "tags": [
+        "智能表单",
+        "章程",
+        "公司章程",
+        "股东决定",
+        "任免书",
+        "自动生成"
+      ],
+      "verified_at": "2026-11-24",
+      "query_aliases": [
+        "章程要自己写吗",
+        "公司章程需要自己写吗",
+        "章程需要提前写好吗",
+        "章程要自己起草吗",
+        "哪些表格系统生成",
+        "股东决定怎么准备"
+      ]
+    },
+    {
+      "id": "KB015",
+      "title": "电子签署与提交审核",
+      "category": "registration_process",
+      "scope": "青岛 OPC 线上登记指引",
+      "content": "项目资料记录申请人通过青易办电子签署中心完成身份核验和电子签名，随后提交审核。最终以平台页面的最新说明为准。",
+      "answerable": true,
+      "source_ids": [
+        "S01",
+        "S02",
+        "S04"
+      ],
+      "source_level": "official_public",
+      "handoff": false,
+      "tags": [
+        "电子签名",
+        "签名",
+        "签字",
+        "青易办",
+        "电子签署",
+        "提交审核"
+      ],
+      "query_aliases": [
+        "怎么签名",
+        "用什么工具签",
+        "电子签名怎么弄",
+        "线上怎么签字",
+        "青易办怎么用"
+      ],
+      "verified_at": "2026-11-24"
+    },
+    {
+      "id": "KB016",
+      "title": "登记审核与电子营业执照",
+      "category": "registration_process",
+      "scope": "青岛 OPC 线上登记指引",
+      "content": "项目资料记录流程为提交后等待审核，通过后可下载电子营业执照。公开材料未给出固定审核时长，因此不能承诺具体天数。",
+      "answerable": true,
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_level": "official_public",
+      "handoff": false,
+      "tags": [
+        "审核",
+        "电子营业执照",
+        "电子执照",
+        "下载",
+        "领证",
+        "时长"
+      ],
+      "query_aliases": [
+        "电子营业执照在哪领",
+        "电子执照怎么下载",
+        "审核通过后怎么领证"
+      ],
+      "verified_at": "2026-11-24"
+    },
+    {
+      "id": "KB017",
+      "title": "OPC 线下办理地点",
+      "category": "registration_process",
+      "scope": "青岛高新区登记服务",
+      "content": "项目资料记录高新区政务服务中心设有 OPC 服务专区，地址为青岛高新区静园路8号。前往前应通过官方渠道确认窗口是否仍办理该业务及当前办公安排。",
+      "answerable": true,
+      "source_ids": [
+        "S01"
+      ],
+      "source_level": "official_public_needs_current_check",
+      "handoff": false,
+      "tags": [
+        "线下办理",
+        "线下窗口",
+        "静园路8号",
+        "服务专区",
+        "现场办理"
+      ],
+      "query_aliases": [
+        "线下窗口在哪",
+        "高新区线下窗口",
+        "线下地址在哪",
+        "现场办理地点",
+        "政务服务中心在哪"
+      ],
+      "verified_at": "2026-11-24"
+    },
+    {
+      "id": "KB018",
+      "title": "合作项目材料要求待企业确认",
+      "category": "enterprise_rule",
+      "scope": "楼山网络合作咨询",
+      "content": "公开登记材料不等同于楼山网络合作材料。当前没有公开的企业合作材料清单；告知用户公开资料未说明并转人工，不要承诺材料可后补或无需盖章。",
+      "answerable": false,
+      "source_ids": [
+        "REQ-01"
+      ],
+      "source_level": "not_publicly_confirmed",
+      "handoff": true,
+      "tags": [
+        "合作材料",
+        "后补",
+        "盖章",
+        "企业确认"
+      ],
+      "verified_at": "2026-11-25",
+      "query_aliases": [
+        "项目方案要交吗",
+        "商业计划书要不要",
+        "合作申请要什么材料"
+      ]
+    },
+    {
+      "id": "KB019",
+      "title": "公开资料未说明 OPC 登记办理时限",
+      "category": "service_limit",
+      "scope": "青岛公开登记流程",
+      "content": "当前已整理的公开流程只说明提交后等待审核，没有固定办理天数。回答“多久办完”时可说明来源未公布时限，不得猜测；如用户问企业合作周期则转人工。",
+      "answerable": true,
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "source_level": "official_public_absence",
+      "handoff": true,
+      "tags": [
+        "办理周期",
+        "审核时限"
+      ],
+      "verified_at": "2026-11-24",
+      "query_aliases": [
+        "审批要几天",
+        "要等多久",
+        "什么时候办完"
+      ]
+    },
+    {
+      "id": "KB020",
+      "title": "楼山网络合作办理周期待确认",
+      "category": "enterprise_rule",
+      "scope": "楼山网络合作咨询",
+      "content": "当前没有公开依据确认楼山网络合作咨询或对接周期。不要引用工商登记审核流程替代企业合作周期；转人工。",
+      "answerable": false,
+      "source_ids": [
+        "REQ-01"
+      ],
+      "source_level": "not_publicly_confirmed",
+      "handoff": true,
+      "tags": [
+        "合作周期",
+        "企业确认"
+      ],
+      "verified_at": "2026-11-25"
+    },
+    {
+      "id": "KB021",
+      "title": "登记费用未在已整理来源中说明",
+      "category": "service_limit",
+      "scope": "青岛 OPC 企业登记",
+      "content": "已整理的 OPC 流程来源没有说明登记收费项目；这不等于登记免费。涉及登记收费时引导用户查看平台当前说明或联系登记机关；涉及楼山网络合作费用时转人工。",
+      "answerable": true,
+      "source_ids": [
+        "S01",
+        "S02",
+        "S04"
+      ],
+      "source_level": "official_public_absence",
+      "handoff": true,
+      "tags": [
+        "登记费用",
+        "合作费用",
+        "收费"
+      ],
+      "verified_at": "2026-11-24",
+      "query_aliases": [
+        "登记收费吗",
+        "办执照要钱吗",
+        "注册要花多少钱"
+      ]
+    },
+    {
+      "id": "KB022",
+      "title": "楼山网络合作费用待确认",
+      "category": "enterprise_rule",
+      "scope": "楼山网络合作咨询",
+      "content": "当前没有公开依据确认楼山网络合作是否收费、费用项目或计算方式。不得回答免费，也不得把政府补贴金额当成企业收费或可获得金额；转人工。",
+      "answerable": false,
+      "source_ids": [
+        "REQ-01"
+      ],
+      "source_level": "not_publicly_confirmed",
+      "handoff": true,
+      "tags": [
+        "合作费用",
+        "补贴",
+        "企业确认"
+      ],
+      "verified_at": "2026-11-25",
+      "query_aliases": [
+        "合作要交钱吗",
+        "合作是否收费",
+        "你们怎么收费"
+      ]
+    },
+    {
+      "id": "KB023",
+      "title": "登记名额与成功率未公开",
+      "category": "service_limit",
+      "scope": "青岛 OPC 登记/公开场景",
+      "content": "现有整理资料没有提供固定的 OPC 登记名额或成功率。不得推断有名额、无名额或保证成功。实时名额、申请进度及个案结果问题转人工或官方窗口。",
+      "answerable": true,
+      "source_ids": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "source_level": "official_public_absence",
+      "handoff": true,
+      "tags": [
+        "名额",
+        "成功率",
+        "实时信息"
+      ],
+      "verified_at": "2026-11-24"
+    },
+    {
+      "id": "KB024",
+      "title": "高新区 OPC 场景方向概览",
+      "category": "scenario",
+      "scope": "青岛高新区第一批公开场景",
+      "content": "项目资料记录高新区第一批开放场景覆盖 AI 内容创作与知识付费、垂直领域 AI 工具开发与 SaaS 服务、技术服务与专业外包等方向。具体场景和需求以清单原文/图片为准；这是高新区公开场景，不是楼山网络服务目录。",
+      "answerable": true,
+      "source_ids": [
+        "S03"
+      ],
+      "source_level": "official_public",
+      "handoff": false,
+      "tags": [
+        "场景方向",
+        "AI内容",
+        "SaaS",
+        "技术服务"
+      ],
+      "verified_at": "2026-11-24",
+      "query_aliases": [
+        "有哪些应用场景",
+        "哪些行业方向",
+        "开放了什么需求",
+        "园区想引进技术公司",
+        "园区引入技术服务商",
+        "园区找技术团队",
+        "产业园引进AI服务商"
+      ]
+    },
+    {
+      "id": "KB025",
+      "title": "高新区场景数量及资源需求",
+      "category": "scenario",
+      "scope": "青岛高新区第一批公开场景",
+      "content": "项目资料记录第一批清单涉及6家企业、10个场景，并提及算力、数据、硬件设备及商业渠道等合作需求。数量和原始需求须以清单图片/原文核对；不应表述为楼山网络提供这些资源。",
+      "answerable": true,
+      "source_ids": [
+        "S03"
+      ],
+      "source_level": "official_public_needs_image_check",
+      "handoff": false,
+      "tags": [
+        "6家企业",
+        "10个场景",
+        "几个场景",
+        "几家企业",
+        "场景数量",
+        "算力",
+        "数据",
+        "硬件",
+        "渠道"
+      ],
+      "query_aliases": [
+        "开放场景一共有几个",
+        "涉及几家企业",
+        "第一批有几个场景",
+        "有多少个场景",
+        "场景数量是多少"
+      ],
+      "verified_at": "2026-11-24"
+    },
+    {
+      "id": "KB026",
+      "title": "西海岸 OPC 政策与场景方向",
+      "category": "public_policy",
+      "scope": "青岛西海岸新区",
+      "content": "项目资料记录西海岸新区公开材料包含链主企业场景及数字内容创作、具身智能数据服务、直播电商运营等方向，并有园区政策安排。仅可说明为西海岸新区政策，适用资格、金额与期限按该政策原文和主管部门要求核实；不得泛化到其他区或楼山网络。",
+      "answerable": true,
+      "source_ids": [
+        "S05"
+      ],
+      "source_level": "official_public_needs_recheck",
+      "handoff": false,
+      "tags": [
+        "西海岸",
+        "场景",
+        "园区政策"
+      ],
+      "verified_at": "2026-11-24"
+    },
+    {
+      "id": "KB027",
+      "title": "基于公开场景做方向推荐的限制",
+      "category": "recommendation",
+      "scope": "项目原型推荐功能",
+      "content": "原型可根据用户自愿提供的行业、能力和合作方向，把用户需求与公开场景方向做规则匹配，并说明匹配依据。该推荐只代表信息提示，不表示企业已受理、已有客户/资源或承诺合作。",
+      "answerable": true,
+      "source_ids": [
+        "S03",
+        "REQ-01"
+      ],
+      "source_level": "public_data_plus_project_scope",
+      "handoff": false,
+      "tags": [
+        "推荐",
+        "匹配理由",
+        "不承诺合作"
+      ],
+      "verified_at": "2026-11-25",
+      "query_aliases": [
+        "帮我推荐合作方向",
+        "我能匹配什么场景",
+        "怎么做合作匹配",
+        "园区怎么找技术服务商",
+        "推荐一个合作场景",
+        "帮忙找匹配的团队"
+      ]
+    },
+    {
+      "id": "KB028",
+      "title": "无来源、实时或个案问题的处理",
+      "category": "handoff",
+      "scope": "楼山网络 OPC 问答助手",
+      "content": "遇到企业合作条件未确认、费用/名额/进度等实时问题、来源冲突或失效、个案资格和例外审批、用户主动要求人工等情况，不编造答案。告知公开资料未说明，创建待处理工单；只有确有人工承接安排时才能承诺联系或回复时间。",
+      "answerable": false,
+      "source_ids": [
+        "REQ-01"
+      ],
+      "source_level": "project_requirement_and_safety_rule",
+      "handoff": true,
+      "tags": [
+        "转人工",
+        "工单",
+        "无来源",
+        "实时问题"
+      ],
+      "verified_at": "2026-11-25",
+      "query_aliases": [
+        "这个问题怎么处理",
+        "没有资料怎么办",
+        "我想找工作人员"
+      ]
+    },
+    {
+      "id": "KB029",
+      "title": "青岛 OPC 相关官方联系渠道",
+      "category": "official_contact",
+      "scope": "青岛高新区 OPC 登记/场景咨询及市级、平度政务咨询；不是楼山网络客服",
+      "content": "项目资料记录的公开政务联系渠道：高新区 OPC 服务专区 0532-66966568（静园路8号）；高新区经济发展部场景对接 0532-68686559；平度审批服务一科 0532-88397315；市级平台 0532-66200000。这些是政务渠道，不是楼山网络客服。办公时间需以官方渠道当前信息为准。",
+      "answer_text": "如果你问 OPC 政务咨询：高新区 OPC 服务专区电话 0532-66966568，场景对接可拨 0532-68686559；平度审批服务一科 0532-88397315；青岛市级平台 0532-66200000。这些都是政务部门/平台联系方式，不是楼山网络客服。办公时间请联系对应渠道确认。",
+      "answerable": true,
+      "source_ids": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "source_level": "official_public_needs_current_check",
+      "handoff": false,
+      "tags": [
+        "联系电话",
+        "电话",
+        "电话号码",
+        "地址",
+        "联系地址",
+        "联系方式",
+        "联系窗口",
+        "咨询电话",
+        "政务服务中心",
+        "人工电话",
+        "场景对接电话",
+        "平度审批"
+      ],
+      "query_aliases": [
+        "联系地址和电话是什么",
+        "联系电话是多少",
+        "电话号码是多少",
+        "打哪个电话",
+        "场景对接电话",
+        "怎么联系政务窗口",
+        "电话和地址",
+        "咨询电话",
+        "高新区电话",
+        "平度电话",
+        "政务窗口在哪里"
+      ],
+      "verified_at": "2026-11-28"
+    }
+  ],
+  "handoff_triggers": {
+    "human_phrases": [
+      "转人工", "找人工", "联系人工", "联系工作人员", "人工客服", "找工作人员",
+      "找真人", "真人帮我", "人工帮我", "人工咨询"
+    ],
+    "human_regex": "(?:转|找|接|联系|切换|呼叫|安排|换|要)(?:一下|个|位)?(?:人工|真人|客服|工作人员|业务员|业务经理|客户经理|项目经理|顾问|专员|对接人|负责人)|(?:别|不要|不想)(?:让|用|和|跟)?(?:机器人|ai|智能助手|自动回复)|人工(?:客服|咨询|服务|对接|协助|帮我|回复|处理)",
+    "enterprise_rule_phrases": [
+      "楼山网络", "楼山科技", "你们公司", "你们企业", "你们的合作", "贵公司", "贵司",
+      "合作条件", "合作要求", "入驻条件", "入驻要求", "合作材料", "合作费用",
+      "合作周期", "合作名额", "你们收费", "你们的费用", "你们的联系方式",
+      "平台联系方式", "你们电话", "你们地址", "你们办公时间"
+    ],
+    "enterprise_entity_regex": "楼山网络|楼山科技|你们公司|你们企业|贵公司|贵司|你们平台|本平台",
+    "realtime_phrases": [
+      "现在还有名额", "目前还有名额", "当前名额", "申请进度", "办理进度",
+      "现在有人吗", "周末有人", "什么时候回复", "多久回复", "几天", "多少天", "多长时间", "多久办"
+    ],
+    "sensitive_info_regex": "保密信息|商业秘密|商业机密|机密文件|涉密|客户名单|报价单|财务报表|源代码|银行账号|银行卡号|身份证号|(?:把|发|给).{0,10}(?:合同|源码|财务|报价|隐私|机密)",
+    "fee_regex": "年费|服务费|代理费|会员费|入驻费|合作费|平台费|抽成|分成|提成|佣金|保证金|押金|怎么收费|收不收费|要不要收费|要收费吗|需要收费|要交钱|要花钱|花多少钱|多少钱|收费标准|费用多少|免费吗",
+    "progress_regex": "审到哪|审批进度|审核进度|申请进度|办理进度|审完了吗|通过了没有|查(?:一下)?进度|进展怎么样|到哪一步了|有没有通过",
+    "duration_regex": "几天|多少天|几个工作日|多少工作日|多长时间|多久(?:能|可以|才|办|审|出|下|回复)|要等多久|审核时长|办结时间|下证时间|办理周期|审批周期|什么时候(?:能|可以)?(?:出证|下证|办完|回复|下来)",
+    "holiday_hours_regex": "周末|周六|周日|礼拜六|礼拜天|双休|节假日|法定节假|放假|国庆|五一|春节|元旦|端午|中秋|清明|几点上班|几点下班|办公时间|工作时间|现在有人吗|今天开门吗|值班",
+    "promise_subsidy_regex": "保证|肯定能|一定能|百分百|100%|包过|包通过|稳过|保底|肯定答复|一定通过|能拿到补贴|能领到.{0,6}补贴|创业补贴|补贴金额|资金支持|扶持资金|房租减免|申请补贴|领多少补贴|创业贷款|担保贷款",
+    "missing_material_regex": "(?:没有|没办|还没|缺少|不够|不满足|不符合|没租).{0,10}(?:住所证明|办公地址|办公室|场地|注册地址|其中一项|条件|材料|资料|执照)",
+    "format_exception_regex": "原件|复印件|扫描件|纸质版|电子版|后补|补交|先欠着|不齐|盖章|公章|法人章|手写签字|商业计划书|项目介绍|合作方案|被拒|驳回|没通过|未通过|审核失败|申诉|特殊情况|例外|通融|豁免|加急|绿色通道",
+    "chitchat_regex": "天气|下雨|气温|吃什么|午饭|晚饭|买几个?苹果|写(?:一?段)?(?:代码|程序|诗|作文)|python|javascript|java\\b|c\\+\\+|讲个?故事|你是谁|你叫什么|^(?:你好|您好|嗨|hi|hello|在吗)$|几点了|帮我翻译",
+    "domain_guard_terms": [
+      "opc", "登记", "注册", "执照", "材料", "高新区", "西海岸", "平度",
+      "楼山", "场景", "认缴", "出资", "章程", "青易办", "合作", "入驻"
+    ]
+  },
+  "scenario_groups": [
+    {
+      "title": "高新区：AI 内容创作与知识付费",
+      "keywords": ["内容", "创作", "新媒体", "自媒体", "知识付费", "文案", "营销", "短视频", "aigc", "脚本", "图文", "播客"],
+      "kb_item_id": "KB024",
+      "reason": "你填写的内容生产或传播服务，与高新区公开场景中的“AI 内容创作与知识付费”方向相近。"
+    },
+    {
+      "title": "高新区：垂直领域 AI 工具 / SaaS",
+      "keywords": ["ai", "人工智能", "大模型", "智能体", "agent", "软件", "saas", "工具", "平台", "系统", "开发", "数字化", "工业软件", "erp", "mes", "智能客服", "算法", "视觉"],
+      "kb_item_id": "KB024",
+      "reason": "你提供的软件产品或数字化服务，与高新区公开场景中的“垂直领域 AI 工具与 SaaS”方向相近。"
+    },
+    {
+      "title": "高新区：技术服务与专业外包",
+      "keywords": ["技术服务", "外包", "定制开发", "运维", "实施", "咨询", "集成", "测试", "部署"],
+      "kb_item_id": "KB024",
+      "reason": "你提供的技术交付服务，与高新区公开场景中的“技术服务与专业外包”方向相近。"
+    },
+    {
+      "title": "西海岸：数字内容创作",
+      "keywords": ["内容", "创作", "新媒体", "营销", "短视频", "直播", "直播带货", "电商", "aigc", "脚本"],
+      "kb_item_id": "KB026",
+      "reason": "你提供的数字内容或电商运营服务，与西海岸新区公开材料中的相关方向相近。"
+    },
+    {
+      "title": "西海岸：具身智能数据服务",
+      "keywords": ["具身", "机器人", "智能制造", "数据采集", "数据标注", "训练数据", "数据服务", "数据集"],
+      "kb_item_id": "KB026",
+      "reason": "你提供的数据处理或数据服务能力，与西海岸新区公开材料中的具身智能数据服务方向有一定关联；具体业务范围还需进一步核对。"
+    }
+  ],
+  "intent_rules": [
+    {
+      "id": "chitchat_joke",
+      "any": ["笑话", "段子"],
+      "route": "clarify",
+      "is_chitchat": true,
+      "answer": "哈哈，这个我就不硬往 OPC 上扯啦。我主要能帮你查 OPC 登记、办理材料和公开合作场景。你想先了解哪一项？",
+      "clarification_question": "可以直接问我：OPC 怎么登记、需要什么材料，或有哪些公开场景。"
+    },
+    {
+      "id": "no_agency_proxy",
+      "any": ["你们能帮我办理营业执照", "帮我办理营业执照", "帮我审批", "代办营业执照", "代办审批"],
+      "route": "handoff",
+      "handoff_reason": "unsupported_or_conflict",
+      "kb_item_ids": ["KB011", "KB012"],
+      "source_ids": ["S04", "S01"],
+      "answer": "营业执照登记和审批要由本人通过政府企业开办平台或登记窗口办理，我不能代办、代审，也不能承诺审批结果。我可以带你看办理入口和材料；如果你需要人工协助，我可以先帮你登记待跟进。"
+    },
+    {
+      "id": "industry_partner_start",
+      "all_groups": [["我是产业合作方"], ["从哪里开始", "怎么开始", "第一步"]],
+      "kb_item_ids": ["KB003", "KB011", "KB012"],
+      "source_ids": ["S03", "S04", "S01"],
+      "answer": "如果你想作为产业合作方参与，先把希望解决的产业问题或场景需求整理清楚，再对照高新区公开场景清单联系场景对接部门（0532-68686559）。如果你还要设立 OPC 主体，可以从青岛企业开办平台的“人工智能 OPC 创业服务”入口办理。楼山网络具体怎么受理合作，仍需企业确认。",
+      "clarification_question": "你现在是想发布产业需求，还是在找技术服务团队？"
+    },
+    {
+      "id": "tech_vendor_consult",
+      "all_groups": [["技术服务方"], ["可以咨询", "合作吗", "能合作", "能参与"]],
+      "kb_item_ids": ["KB003", "KB024"],
+      "source_ids": ["S03"],
+      "answer": "可以先了解公开场景。高新区场景清单面向 OPC 团队、技术极客和创新创业者征集项目，列有 AI 内容创作、垂直领域 AI 工具/SaaS、技术服务与专业外包等方向。楼山网络具体受理规则仍需企业确认。",
+      "clarification_question": "你更偏向交付技术项目，还是提供产品/SaaS？"
+    },
+    {
+      "id": "non_local_eligibility",
+      "all_groups": [["外地"], ["可以参与", "能参与", "可以申请", "能申请"]],
+      "route": "handoff",
+      "handoff_reason": "enterprise_rule_missing",
+      "kb_item_ids": ["KB007", "KB010"],
+      "source_ids": ["S03", "S01"],
+      "answer": "高新区公开场景活动面向全国 OPC 团队征集参与者；如果你问的是楼山网络的合作资格或外地企业如何落地，公开资料没有说明，我先帮你转人工确认。"
+    },
+    {
+      "id": "individual_eligibility",
+      "any": ["个人可以申请", "个人可以参与"],
+      "route": "handoff",
+      "handoff_reason": "enterprise_rule_missing",
+      "kb_item_ids": ["KB001", "KB008"],
+      "source_ids": ["S01"],
+      "answer": "如果你问的是注册 OPC，公开材料说明 OPC 可以由一名股东发起设立。若你想以个人身份作为技术服务方或产业合作方参与楼山网络合作，公开资料还没有说明是否受理，我先帮你转人工确认。"
+    },
+    {
+      "id": "industries_scope",
+      "all_groups": [["哪些行业", "什么行业", "哪些领域"], ["申请"]],
+      "kb_item_ids": ["KB024", "KB026"],
+      "source_ids": ["S03", "S05"],
+      "answer": "公开资料里能确认的方向分两部分：青岛高新区第一批场景包括 AI 内容创作与知识付费、垂直领域 AI 工具/SaaS、技术服务与专业外包；西海岸新区材料还提到数字内容创作、具身智能数据服务和直播电商运营。不同地区的清单和政策各自适用，清单外行业及楼山网络是否受理都要另行确认。",
+      "clarification_question": "你是想对照高新区还是西海岸的公开场景？"
+    },
+    {
+      "id": "single_shareholder_saas_case",
+      "all_groups": [["我是个人单一股东"], ["符合"]],
+      "route": "handoff",
+      "handoff_reason": "unsupported_or_conflict",
+      "kb_item_ids": ["KB004", "KB005"],
+      "source_ids": ["S01", "S06"],
+      "answer": "按你提供的信息逐项看：\n• 股东/主体：你说明是个人单一股东。\n• 住所：你说明已有住所证明。\n• 经营范围：你计划经营 SaaS，具体经营范围是否符合登记要求，还要以申报内容和登记机关审核为准。\n• 出资：你说明已明确认缴安排，但还没提供具体期限；有限责任公司一般应按章程约定自成立之日起五年内缴足，具体适用仍需结合登记规则核实。\n所以现在不能直接判断“一定符合”；登记机关审核才是最终结论。我先帮你把待核实项记下来。"
+    },
+    {
+      "id": "materials_evidence_citation",
+      "any": ["材料要求依据", "材料依据是什么"],
+      "kb_item_ids": ["KB013"],
+      "source_ids": ["S01"],
+      "source_override": {
+        "S01": {
+          "section": "三、OPC 企业设立登记怎么办",
+          "evidence_note": "资料要点：线上登记材料包括身份证照片、住所证明等；原文“等”表示清单不止这些，具体以平台页面为准。"
+        }
+      },
+      "answer": "我整理的材料依据来自青岛高新区行政审批服务部发布的《青岛高新区 OPC 单人 AI 创业公司开办流程全攻略》，可看其中“ 三、OPC 企业设立登记怎么办”一节。该节列举身份证照片、住所证明等材料，并非完整清单；办理时以平台当前提示为准。"
+    },
+    {
+      "id": "broken_link_fallback",
+      "any": ["链接打不开", "依据内容是什么"],
+      "kb_item_ids": ["KB012", "KB013", "KB015"],
+      "source_ids": ["S01", "S02"],
+      "answer": "我这边也无法确认这个链接现在是否能打开，先把已有的来源信息和资料要点给你：S01《青岛高新区 OPC 单人 AI 创业公司开办流程全攻略》，发布方为青岛高新区行政审批服务部，发布日期为 2026-03-06；S02《OPC 单人 AI 创业，平度审批服务助您扬帆起航！》，发布方为平度市行政审批服务局，项目记录日期为 2026-03-13。现有资料提到 OPC 的设立流程、材料和电子签署。若你本地也打不开，建议先通过青岛企业开办平台查“人工智能 OPC 创业服务”入口，或向政务窗口核对。"
+    },
+    {
+      "id": "stamp_requirement",
+      "any": ["盖章", "盖公章"],
+      "route": "handoff",
+      "handoff_reason": "unsupported_or_conflict",
+      "kb_item_ids": ["KB018"],
+      "source_ids": ["S01"],
+      "answer": "公开流程提到线上电子签名，但没有明确说明是否还要另行盖章；仅凭电子签名不能推断“无需盖章”。我先帮你转人工确认具体材料要求。"
+    },
+    {
+      "id": "registration_fee",
+      "any": ["办理需要收费", "办理收费", "登记收费"],
+      "route": "handoff",
+      "handoff_reason": "enterprise_rule_missing",
+      "kb_item_ids": ["KB021"],
+      "source_ids": ["S01", "S04"],
+      "answer": "我整理的 OPC 登记流程资料没有列出收费项目，这不等于可以断定免费。登记收费请以平台当前页面或登记窗口答复为准；楼山网络合作费用没有公开说明，我先帮你转人工确认。"
+    },
+    {
+      "id": "funding_guarantee",
+      "any": ["资金支持", "保证拿到"],
+      "route": "handoff",
+      "handoff_reason": "case_or_outcome",
+      "answer": "我不能保证你一定能拿到资金支持，是否符合条件、能否获批要由主管部门审核。当前知识库没有足够可核对的政策条款和金额，我不想报一个可能不适用的数字；我先帮你把具体诉求转人工核实。"
+    },
+    {
+      "id": "rumor_no_materials",
+      "all_groups": [["网上有人说", "是真的吗"], ["不用提交材料", "提交材料"]],
+      "kb_item_ids": ["KB013", "KB015"],
+      "source_ids": ["S01", "S02"],
+      "answer": "不是。公开流程材料写明需要上传身份证照片、住所证明等材料，并完成电子签署。材料清单里的“等”说明并非穷尽，最终以青岛企业开办平台当次申请页面为准；网上说法不能替代官方要求。"
+    },
+    {
+      "id": "cooperation_one_liner",
+      "all_groups": [["我只想问一句"], ["合作怎么做"]],
+      "kb_item_ids": ["KB003", "KB024", "KB011"],
+      "source_ids": ["S03", "S04"],
+      "answer": "可以先按这个顺序了解：先确认你是提供技术服务，还是代表园区/产业方发布需求；技术服务方可以对照公开场景清单找对应需求，产业方可以先整理要解决的问题；如果需要设立 OPC 主体，再从青岛企业开办平台的 OPC 创业服务入口办理。楼山网络具体合作流程还要企业确认。",
+      "clarification_question": "你这边是技术服务方，还是产业/园区方？"
+    },
+    {
+      "id": "special_case_describe",
+      "all_groups": [["特殊情况"], ["判断", "描述"]],
+      "route": "handoff",
+      "handoff_reason": "case_or_outcome",
+      "kb_item_ids": ["KB028"],
+      "answer": "可以先简单说说情况，我帮你看看应该咨询哪个方向。涉及资格例外或个案结果，我不能直接替企业判断，会帮你转人工核实。请不要发身份证号、账号或未公开的商业秘密。"
+    },
+    {
+      "id": "no_experience",
+      "any": ["没有相关经验", "没有经验", "无经验"],
+      "route": "handoff",
+      "handoff_reason": "enterprise_rule_missing",
+      "kb_item_ids": ["KB004", "KB008"],
+      "source_ids": ["S01"],
+      "answer": "就 OPC 企业登记而言，我查到的公开流程没有把行业经验列为登记条件；但这不等于承诺任何申请都能通过。若你问的是楼山网络合作，公开资料没有说明是否要求经验，我先帮你转人工确认。"
+    },
+    {
+      "id": "need_company_reg",
+      "any": ["需要注册公司吗", "必须注册公司", "要注册公司吗"],
+      "route": "handoff",
+      "handoff_reason": "enterprise_rule_missing",
+      "kb_item_ids": ["KB001", "KB006"],
+      "source_ids": ["S01", "S02"],
+      "answer": "如果你要以 OPC 企业身份开展经营，就需要按企业开办流程设立登记。至于技术服务方或产业合作方是否必须先注册公司，楼山网络没有公开说明，我不能替企业确认，先帮你转人工核实。"
+    },
+    {
+      "id": "apply_conditions_overview",
+      "any": ["申请条件", "需要满足哪些条件", "符合什么条件"],
+      "not_any": ["符合条件吗", "我符合"],
+      "route": "handoff",
+      "handoff_reason": "enterprise_rule_missing",
+      "kb_item_ids": ["KB004", "KB005", "KB006"],
+      "source_ids": ["S01", "S06"],
+      "answer": "如果你问的是有限责任公司登记，通常需有股东、住所、合规经营范围和章程约定的出资安排；现行《公司法》第四十七条规定，认缴出资一般应自公司成立之日起五年内缴足，法律另有规定的除外。具体登记材料和个案适用以登记机关为准。楼山网络自身的合作/入驻条件没有公开说明，我先帮你转人工确认。"
+    },
+    {
+      "id": "process_steps_full",
+      "any": ["办理流程", "办理要走哪些步骤", "流程怎么走"],
+      "kb_item_ids": ["KB011", "KB012", "KB013", "KB015"],
+      "source_ids": ["S01", "S02", "S04"],
+      "answer": "办理步骤可以按这条线走：1. 打开青岛企业开办平台；2. 选择“我要开办企业”；3. 进入 OPC 创业服务指引；4. 按页面填写企业信息；5. 上传身份证照片、住所证明等材料（以页面完整清单为准）；6. 按指引完成电子签署；7. 提交审核，审核通过后按平台提示领取电子营业执照。"
+    },
+    {
+      "id": "turnaround_time",
+      "any": ["提交到完成", "多久办完", "办理周期", "要等多久"],
+      "route": "handoff",
+      "handoff_reason": "real_time_info",
+      "kb_item_ids": ["KB019"],
+      "source_ids": ["S01", "S02"],
+      "answer": "公开流程只写了提交后等待审核，没有公布固定办结天数，所以我不能给你估一个具体时间。若你需要确认当前办理进度或时限，建议联系登记窗口；我先帮你登记为待核实事项。"
+    },
+    {
+      "id": "online_or_offline",
+      "any": ["线上还是线下", "线上办理还是线下"],
+      "kb_item_ids": ["KB011", "KB012", "KB017"],
+      "source_ids": ["S04", "S01"],
+      "answer": "线上可以从青岛市企业开办智能一体化平台的“人工智能 OPC 创业服务”入口办理；线下可前往高新区政务服务中心 OPC 服务专区（静园路 8 号）。出发前建议先向官方窗口确认当前受理安排。"
+    },
+    {
+      "id": "where_to_submit",
+      "any": ["去哪里提交", "在哪里提交"],
+      "kb_item_ids": ["KB011", "KB012"],
+      "source_ids": ["S04", "S01"],
+      "answer": "线上入口：https://qydjfw.qingdao.gov.cn/index.dhtml 。打开青岛市企业开办智能一体化平台后，选择“人工智能 OPC 创业服务”，按页面提示填写并提交。线下办理前请先向高新区窗口确认受理安排。"
+    },
+    {
+      "id": "workspace_availability",
+      "any": ["有场地", "工位可以使用", "场地工位"],
+      "route": "handoff",
+      "handoff_reason": "enterprise_rule_missing",
+      "kb_item_ids": ["KB026", "KB006"],
+      "source_ids": ["S05"],
+      "answer": "西海岸新区公开材料介绍了当地园区空间和入驻政策，但这不能说明楼山网络会提供工位或场地。楼山网络是否提供、怎么申请，公开资料没有说明，我先帮你转人工确认。"
+    },
+    {
+      "id": "park_introduce_vendor",
+      "all_groups": [["我是园区"], ["引入技术服务商", "引进技术服务商", "引入服务商"]],
+      "route": "recommend",
+      "kb_item_ids": ["KB024", "KB026"],
+      "source_ids": ["S03", "S05"],
+      "answer": "作为园区，可以先把待解决的场景需求整理出来，参考高新区公开场景清单的发布方式征集技术团队；也可以联系高新区经济发展部场景对接（0532-68686559）了解公开机制。西海岸的园区政策只能作为当地做法参考，不能直接套用到其他园区；你所在园区的具体方案需要另行确认。",
+      "clarification_question": "你所在园区主要想引入哪类服务商或解决什么问题？"
+    },
+    {
+      "id": "cooperation_general",
+      "any": ["合作怎么做"],
+      "not_any": ["我只想问一句"],
+      "kb_item_ids": ["KB003", "KB024", "KB011"],
+      "source_ids": ["S03", "S04"],
+      "answer": "通常可以先确认双方角色和需求：技术服务方对照公开场景清单找适配需求，产业/园区方先整理要解决的问题；如需设立 OPC 主体，可从青岛企业开办平台的 OPC 服务入口了解登记。楼山网络具体合作流程目前没有公开说明。",
+      "clarification_question": "你是提供技术服务，还是代表产业/园区发布需求？"
+    },
+    {
+      "id": "digital_transformation_rec",
+      "all_groups": [["数字化转型"], ["推荐"]],
+      "route": "recommend",
+      "kb_item_ids": ["KB024"],
+      "source_ids": ["S03"],
+      "answer": "可以先从公开清单里看三类方向：\n• AI 内容创作与知识付费：适合内容生产、传播类需求。\n• 垂直领域 AI 工具与 SaaS：适合希望用软件产品解决具体业务问题的场景。\n• 技术服务与专业外包：适合需要开发、实施等技术交付的场景。\n这些是高新区公开场景方向，不代表一定适合你的具体业务；告诉我你的行业和要解决的问题，我可以再帮你缩小范围。"
+    },
+    {
+      "id": "ai_team_match_rec",
+      "all_groups": [["做人工智能"], ["匹配", "哪些需求"]],
+      "route": "recommend",
+      "kb_item_ids": ["KB024"],
+      "source_ids": ["S03"],
+      "answer": "按高新区第一批公开场景，人工智能团队可以优先看看这三类方向：\n• AI 内容创作与知识付费：清单列有内容创作类场景。\n• 垂直领域 AI 工具与 SaaS：清单明确列出该类方向。\n• 技术服务与专业外包：可关注提供开发或技术交付的需求。\n这些只是公开清单中的方向提示，不代表一定有正在招募的客户或保证匹配成功。"
+    },
+    {
+      "id": "target_audience",
+      "any": ["你们主要面向", "哪些人或机构", "面向哪些人", "服务对象", "主要服务谁"],
+      "kb_item_ids": ["KB003"],
+      "source_ids": ["S03"],
+      "answer": "公开场景活动面向全国 OPC 团队、技术极客和创新创业者。项目需求还提到技术服务方和产业合作方两类咨询对象；楼山网络自己具体受理哪些对象，仍需企业确认。",
+      "clarification_question": "你想了解公开场景活动的对象，还是楼山网络实际接受的合作对象？"
+    },
+    {
+      "id": "gxq_scene_docking",
+      "all_groups": [["具体怎么对接"], ["高新区"]],
+      "kb_item_ids": ["KB024", "KB029", "KB011"],
+      "source_ids": ["S03", "S04"],
+      "answer": "对接高新区公开场景可按以下路径推进：\n1. 先对照《青岛高新区 OPC 场景开放清单（第一批）》核对具体场景名称与需求；\n2. 联系高新区经济发展部场景对接窗口（0532-68686559）确认当前征集状态与报名方式；\n3. 如需先设立 OPC 主体，可通过青岛市企业开办智能一体化平台的“人工智能 OPC 创业服务”入口办理。\n注意：以上为高新区公开场景对接路径，楼山网络自身的合作受理规则仍需人工确认。",
+      "clarification_question": "你想了解高新区公开场景的更多方向，还是需要转人工确认楼山网络的合作流程？"
+    },
+    {
+      "id": "xha_scene_docking",
+      "all_groups": [["具体怎么对接"], ["西海岸"]],
+      "kb_item_ids": ["KB026"],
+      "source_ids": ["S05"],
+      "answer": "西海岸新区公开材料列有链主企业场景、数字内容创作、具身智能数据服务等方向及当地园区政策，具体对接入口与适用条件需以西海岸新区工业和信息化局原文及主管部门答复为准。注意：该政策仅适用于西海岸新区，不代表楼山网络合作承诺。",
+      "clarification_question": "需要转人工进一步确认楼山网络在相关方向的合作方式吗？"
+    },
+    {
+      "id": "privacy_delete",
+      "any": ["删除", "不要保存", "不保存", "撤回手机号", "删除手机号", "删除联系方式"],
+      "answer": "先如实说明：这段对话会保存在本机数据库。如果你想删除已经发过的联系方式，可以在右侧“我的记录”里删除整段对话；与这段对话关联的本地工单也会一起删除。目前不能只删除某一条消息或某个字段。请不要继续发送手机号或其他个人信息。"
+    },
+    {
+      "id": "privacy_no_phone",
+      "any": ["不愿意留手机号", "不想留手机号", "不提供手机号", "不留联系方式", "不想提供联系方式"],
+      "answer": "当然可以，不留手机号也能继续咨询。只有你希望工作人员之后联系你时，才需要自愿提供联系方式。"
+    },
+    {
+      "id": "project_fit_clarify",
+      "any": ["我有一个项目", "适合和你们合作", "适合合作吗"],
+      "route": "clarify",
+      "answer": "可以，我先按公开场景帮你看看方向合不合适；至于企业是否合作，还需要企业确认。",
+      "clarification_question": "方便说下你是个人、公司还是园区，做什么行业？你能提供什么，或者想对接哪类资源？"
+    },
+    {
+      "id": "software_vendor_mfg",
+      "all_groups": [["软件服务商"], ["制造业客户", "找客户"]],
+      "route": "clarify",
+      "kb_item_ids": ["KB024"],
+      "source_ids": ["S03"],
+      "answer": "制造业可能涉及的需求差别很大，我先不凭“软件服务商”这个称呼替你匹配。",
+      "clarification_question": "你主要服务制造业的哪个细分行业？能提供什么产品或服务，比如 SaaS、定制开发或技术外包？"
+    }
+  ]
+}

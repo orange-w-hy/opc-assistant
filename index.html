@@ -1,0 +1,1949 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#167c57">
+<title>OPC 咨询助手</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23167c57'/%3E%3Ctext x='50' y='68' font-size='46' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EO%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#17211d; --muted:#6b7873; --muted-2:#8b978f; --line:#e2e9e4; --line-2:#eef2ef;
+  --green:#167c57; --green-ink:#0f5a3f; --pale:#eef7f2; --pale-2:#f6faf8;
+  --amber:#8a5a10; --amber-bg:#fff8e9; --amber-line:#f0dfb6;
+  --red:#a33131; --red-bg:#fdf3f3; --red-line:#efd4d4;
+  --blue:#1e5f9e; --blue-bg:#eef5fc;
+  --bg:#f3f6f4; --white:#fff; --radius:14px;
+  --shadow:0 8px 24px #153b240a;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",system-ui,sans-serif;
+  overflow:hidden; -webkit-font-smoothing:antialiased;
+}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:6px}
+
+.shell{height:100dvh;max-width:1560px;margin:auto;padding:16px 22px;display:flex;flex-direction:column}
+
+/* ---------- 顶部 ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:750;letter-spacing:.2px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #167c571a}
+.ver{font-size:11px;font-weight:600;color:var(--green);background:var(--pale);border:1px solid #cce7d8;padding:2px 8px;border-radius:20px}
+.user-pill{font-size:12px;font-weight:600;color:var(--green-ink);background:var(--pale);border:1px solid #cce7d8;padding:4px 10px;border-radius:20px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.auth-tabs button{background:#f4f7f5;color:#45534b;border:1px solid transparent;padding:7px;font-size:13px}
+.auth-tabs button.active{background:var(--pale);color:var(--green-ink);border-color:#cce7d8}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.ghost{background:#fff;color:#31453a;border:1px solid var(--line);box-shadow:none}
+.ghost:hover{background:var(--pale-2);border-color:#cfe3d7}
+.sm{padding:6px 11px;font-size:12px}
+
+button{border:0;background:var(--green);color:#fff;border-radius:10px;padding:9px 15px;font-weight:650;cursor:pointer;transition:background .15s,opacity .15s}
+button:hover{background:var(--green-ink)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.link{background:none;border:0;color:var(--green);padding:0;font-size:12px;font-weight:600;text-decoration:underline;cursor:pointer}
+
+/* ---------- 免责说明 ---------- */
+.notice{flex:none;background:var(--amber-bg);border:1px solid var(--amber-line);color:#72551b;border-radius:10px;padding:9px 13px;font-size:12px;margin-bottom:10px}
+.notice-line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.notice-body{margin-top:8px;padding-top:8px;border-top:1px dashed #e6d3a8;line-height:1.7}
+.notice-body ul{margin:6px 0 0;padding-left:18px}
+.notice-body li{margin:2px 0}
+
+/* ---------- 布局 ---------- */
+.layout{min-height:0;flex:1;display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:14px}
+.chat,.side{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-height:0}
+.chat{display:flex;flex-direction:column;overflow:hidden;position:relative}
+
+.chat-head{padding:12px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex:none}
+.chat-title{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(520px,60vw)}
+.chat-subtitle{font-size:12px;color:var(--muted)}
+.chat-tools{display:flex;gap:8px;flex:none}
+.handoff-bar{flex:none;background:var(--blue-bg);border-bottom:1px solid #cfe0f2;color:var(--blue);padding:8px 18px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.handoff-bar[hidden]{display:none}
+
+/* ---------- 消息区 ---------- */
+.messages{padding:20px 22px 8px;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.msg{display:flex;flex-direction:column;margin-bottom:16px;max-width:min(86%,860px)}
+.msg.user{margin-left:auto;align-items:flex-end}
+.msg-bubble{padding:11px 15px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.msg.bot .msg-bubble{background:#f2f6f3;border-top-left-radius:4px;white-space:normal}
+.msg.staff .msg-bubble{background:var(--blue-bg);border:1px solid #cfe0f2;border-top-left-radius:4px;white-space:normal}
+.staff-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--blue);margin-bottom:4px;padding:0 2px}
+.msg.user .msg-bubble{background:var(--green);color:#fff;border-top-right-radius:4px}
+.msg-time{font-size:11px;color:var(--muted-2);margin-top:5px;padding:0 3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.llm-chip{font-size:10.5px;color:var(--green-ink);background:var(--pale);border:1px solid #cce7d8;padding:0 6px;border-radius:12px;font-weight:600}
+.dlg-body select{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:13px;background:#fff}
+.dlg-body select:focus{border-color:var(--green);outline:none}
+.dlg-check{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);margin:4px 0 8px}
+.dlg-check input{width:auto}
+.dlg-ok{color:var(--green-ink);font-size:12px;margin-top:6px}
+
+/* 富文本正文排版 */
+.ans-p{margin:0 0 6px;line-height:1.7}
+.ans-p:last-child{margin-bottom:0}
+.ans-list{margin:4px 0 6px;padding-left:18px;line-height:1.7}
+.ans-list:last-child{margin-bottom:0}
+.ans-list li{margin:2px 0}
+.inline-link{color:var(--green);font-weight:600;text-decoration:underline;word-break:break-all}
+.inline-link:hover{color:var(--green-ink)}
+.inline-tel{display:inline-flex;align-items:center;gap:2px;color:var(--green-ink);background:var(--pale);border:1px solid #cce7d8;border-radius:6px;padding:0 6px;font-weight:600;font-size:13px;text-decoration:none;margin:0 2px}
+.inline-tel:hover{background:#dff1e7}
+.inline-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#274235}
+
+.clarify{margin-top:9px;padding:10px 12px;background:#fff;border:1px solid #cfe3d7;border-left:3px solid var(--green);border-radius:8px;font-size:13px;color:#2b4a3a}
+.clarify b{display:block;font-size:11px;color:var(--green);font-weight:700;letter-spacing:.4px;margin-bottom:3px}
+.quick-replies{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.qr-btn{background:var(--pale-2);border:1px solid #c5dfd1;color:var(--green-ink);font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px}
+.qr-btn:hover{background:var(--pale);border-color:var(--green)}
+
+/* 来源卡片 */
+.sources{margin-top:10px;display:flex;flex-direction:column;gap:7px}
+.sources-label{font-size:11px;color:var(--muted-2);letter-spacing:.5px;margin-bottom:-1px}
+details.src{background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+details.src[open]{border-color:#cfe3d7;box-shadow:0 2px 8px #153b2408}
+details.src>summary{list-style:none;cursor:pointer;padding:8px 11px;display:flex;align-items:center;gap:8px;font-size:12.5px}
+details.src>summary::-webkit-details-marker{display:none}
+details.src>summary:hover{background:var(--pale-2)}
+.src-idx{flex:none;width:19px;height:19px;border-radius:5px;background:var(--pale);color:var(--green);font-size:11px;font-weight:700;display:grid;place-items:center}
+.src-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:#2b4a3a}
+.src-caret{flex:none;color:var(--muted-2);font-size:10px;transition:transform .15s}
+details.src[open] .src-caret{transform:rotate(90deg)}
+.src-body{padding:2px 12px 12px;font-size:12px;color:var(--muted);border-top:1px solid var(--line-2)}
+.src-row{display:flex;gap:8px;padding:4px 0}
+.src-row b{flex:none;width:60px;color:#8b978f;font-weight:500}
+.src-url{word-break:break-all;color:var(--green);text-decoration:none}
+.src-url:hover{text-decoration:underline}
+.src-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:20px;font-weight:600;flex:none}
+.tag.official{background:var(--pale);color:var(--green-ink)}
+.tag.req{background:#f4f0fa;color:#5b4b8a}
+.tag.pending{background:var(--amber-bg);color:var(--amber)}
+
+/* 咨询登记卡（客户视角，只读） */
+.ticket-card{margin-top:10px;border:1px solid var(--amber-line);background:var(--amber-bg);border-radius:10px;padding:11px 13px;font-size:12.5px;color:#6b4d13}
+.ticket-card .tk-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ticket-card b{font-size:14px;letter-spacing:.4px}
+.ticket-card .tk-badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:#fff;border:1px solid var(--amber-line);color:var(--amber)}
+.ticket-card .tk-badge.in_progress{color:var(--blue);border-color:#cfe0f2;background:var(--blue-bg)}
+.ticket-card .tk-badge.resolved{color:var(--green-ink);border-color:#cce7d8;background:var(--pale)}
+.ticket-card .tk-badge.closed{color:var(--muted);border-color:var(--line);background:#f4f6f5}
+.ticket-card .tk-note{margin-top:6px;color:#8a6a25;font-size:11.5px;line-height:1.6}
+.ticket-card .tk-staff{margin-top:6px;padding:6px 9px;background:#fff;border:1px solid #ead8ad;border-radius:7px;color:#3c4f44;font-size:12px}
+
+/* 消息操作行与满意度反馈 */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px}
+.act{background:#fff;border:1px solid var(--line);color:#42564b;font-size:11.5px;padding:4px 10px;border-radius:20px;font-weight:600}
+.act:hover{background:var(--pale-2);border-color:#cfe3d7}
+.act.fb.active-up{background:var(--pale);border-color:var(--green);color:var(--green-ink)}
+.act.fb.active-down{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber)}
+.fb-prompt{margin-top:7px;padding:7px 10px;background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:8px;font-size:12px;color:#72551b;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
+/* 回到底部悬浮按钮 */
+.scroll-btn{
+  position:absolute;right:18px;bottom:86px;z-index:5;
+  background:#fff;color:var(--green-ink);border:1px solid #cce7d8;
+  box-shadow:0 6px 18px #153b241c;font-size:12px;padding:6px 12px;border-radius:20px;
+}
+.scroll-btn:hover{background:var(--pale)}
+.scroll-btn[hidden]{display:none}
+
+/* 输入框引导动效 */
+@keyframes inputPulse{0%{box-shadow:0 0 0 0 #167c5740}70%{box-shadow:0 0 0 8px #167c5700}100%{box-shadow:0 0 0 0 #167c5700}}
+.composer textarea.pulse{border-color:var(--green);animation:inputPulse .85s ease-out 2}
+
+/* 打字指示 */
+.typing{display:inline-flex;gap:4px;align-items:center;padding:12px 15px;background:#f2f6f3;border-radius:14px;border-top-left-radius:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#a9bdb2;animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}
+.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+
+.error-box{background:var(--red-bg);border:1px solid var(--red-line);color:var(--red);padding:10px 13px;border-radius:10px;font-size:13px}
+.error-box button{margin-top:8px;background:#fff;border:1px solid var(--red-line);color:var(--red);font-size:12px;padding:4px 10px}
+
+/* ---------- 欢迎页 ---------- */
+.welcome{max-width:760px;margin:0 auto;color:var(--muted)}
+.welcome-hero{display:flex;align-items:center;gap:22px;padding:20px 24px;border-radius:18px;background:linear-gradient(110deg,#f2f8fc 0%,#fff 72%);border:1px solid #e8f0f4}
+.avatar-wrap{width:132px;height:132px;flex:none;display:grid;place-items:center;background:#e9f5fc;border-radius:50%;overflow:hidden}
+.avatar-wrap svg{width:126px;height:142px;transform:translateY(8px)}
+.welcome-copy h1{margin:0 0 5px;color:var(--ink);font-size:24px;line-height:1.3}
+.welcome-copy p{margin:0;color:var(--muted);font-size:13.5px}
+.module-heading{margin:20px 0 9px;color:var(--ink);font-size:14px;font-weight:700}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.module-card{display:flex;align-items:flex-start;gap:11px;min-height:86px;padding:14px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:13px;color:var(--ink);box-shadow:0 3px 10px #153b2408;transition:transform .15s,border-color .15s,box-shadow .15s}
+.module-card:hover{transform:translateY(-2px);border-color:#a8d2bd;box-shadow:0 7px 18px #153b2410;background:#fff}
+.module-icon{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--pale);color:var(--green);font-size:17px}
+.module-card strong{display:block;font-size:13.5px;margin:0 0 3px;color:var(--ink)}
+.module-card small{display:block;color:var(--muted);font-size:11.5px;line-height:1.45;font-weight:400}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.chip{background:#fff;border:1px solid var(--line);color:#3c5147;font-size:12px;padding:6px 12px;border-radius:20px;font-weight:500}
+.chip:hover{background:var(--pale);border-color:#bfe0cf;color:var(--green-ink)}
+
+/* ---------- 输入区 ---------- */
+.composer-wrap{flex:none;border-top:1px solid var(--line);padding:12px 16px 8px;background:#fff}
+.composer{display:flex;gap:9px;align-items:flex-end}
+.composer textarea{
+  flex:1;min-width:0;border:1px solid #d6e0d9;border-radius:11px;padding:10px 13px;resize:none;
+  max-height:132px;line-height:1.5;outline:none;background:#fff;transition:border-color .15s
+}
+.composer textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #167c5714}
+.composer-foot{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted-2);padding:6px 2px 0}
+.counter.warn{color:var(--red)}
+
+/* ---------- 侧栏 ---------- */
+.side{display:flex;flex-direction:column;overflow:hidden}
+.side-head{padding:11px 12px;border-bottom:1px solid var(--line);flex:none}
+.side-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.side-nav button{font-size:12px;padding:8px 4px;background:#f4f7f5;color:#45534b;border:1px solid transparent;font-weight:600}
+.side-nav button.active{background:var(--pale);color:var(--green-ink);border-color:#cce7d8}
+.side-body{padding:14px;overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:0}
+.panel[hidden]{display:none}
+.side h3{font-size:14px;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.side p.hint{font-size:11.5px;color:var(--muted);margin:0 0 11px;line-height:1.6}
+.suggest{display:block;text-align:left;width:100%;padding:8px 10px;margin:6px 0;background:#f7f9f8;color:#31453a;border:1px solid var(--line);font-size:12px;font-weight:500}
+.suggest:hover{background:var(--pale-2);border-color:#cfe3d7}
+
+/* 推荐表单 */
+.recommend label{display:block;font-size:11.5px;color:var(--muted);margin:9px 0 3px}
+.recommend input,.recommend select{width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fff}
+.recommend input:focus,.recommend select:focus{border-color:var(--green);outline:none}
+.recommend button{width:100%;margin-top:12px}
+.rec-card{padding:10px 11px;margin:8px 0;background:#f7faf8;border:1px solid var(--line);border-radius:9px;font-size:12px}
+.rec-card strong{display:block;font-size:12.5px;color:var(--green-ink);margin-bottom:3px}
+.rec-card .rec-reason{color:#456;line-height:1.6}
+.rec-card .rec-links{margin-top:6px;display:flex;flex-direction:column;gap:3px}
+.rec-card a{font-size:11.5px;color:var(--green);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec-card a:hover{text-decoration:underline}
+.rec-card .rec-ask{margin-top:7px;font-size:11px;padding:3px 9px;background:#fff;border:1px solid var(--line);color:#42564b}
+
+/* 我的记录 */
+.rec-group{margin-bottom:20px}
+.row{display:flex;align-items:stretch;gap:6px;margin:6px 0}
+.row-open{flex:1;min-width:0;text-align:left;padding:8px 10px;background:#f7f9f8;border:1px solid var(--line);border-radius:8px;font-size:12px;font-weight:500;color:#31453a;line-height:1.45}
+.row-open:hover{background:var(--pale-2);border-color:#cfe3d7}
+.row-open.active{background:var(--pale);border-color:var(--green);color:var(--green-ink)}
+.row-open .rt{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-open .rm{display:block;color:var(--muted-2);font-size:11px;margin-top:3px}
+/* 删除按钮默认隐藏，悬停或键盘聚焦时才出现 */
+.row-del{
+  flex:none;padding:6px 9px;background:#fff;color:var(--red);border:1px solid var(--red-line);
+  font-size:11px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .15s;
+}
+.row:hover .row-del,.row:focus-within .row-del{opacity:1;pointer-events:auto}
+@media (hover:none){ .row-del{opacity:1;pointer-events:auto} }
+.pager{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:9px}
+.pager button{padding:5px 9px;font-size:11px}
+.pager span{font-size:11px;color:var(--muted-2)}
+.empty{color:var(--muted-2);font-size:12px;padding:12px 4px;text-align:center;border:1px dashed var(--line);border-radius:8px}
+.tk-item{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.tk-item .row-open{width:100%}
+/* 状态：客户视角只看到进度，不含内部原因码 */
+.tk-state{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11.5px;color:#5a6b62}
+.tk-state .pip{width:6px;height:6px;border-radius:50%;background:var(--amber);flex:none}
+.tk-state.in_progress .pip{background:var(--blue)}
+.tk-state.resolved .pip{background:var(--green)}
+.tk-state.closed .pip{background:#a9b3ae}
+.tk-staff-line{font-size:11px;color:#4a5d52;background:var(--pale-2);border-left:2px solid var(--green);padding:4px 7px;border-radius:4px;margin-top:3px}
+.lookup-form{display:flex;gap:6px;margin:0 0 9px}
+.lookup-form input{flex:1;min-width:0;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-size:12px;background:#fff}
+.lookup-form input:focus{border-color:var(--green);outline:none}
+.lookup-res{margin:0 0 9px;padding:8px 10px;border-radius:8px;background:var(--pale-2);border:1px solid #cce7d8;font-size:12px;line-height:1.5}
+.lookup-res.err{background:var(--red-bg);border-color:var(--red-line);color:var(--red)}
+.followups{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.followups-label{font-size:11px;color:var(--muted-2)}
+
+/* ---------- 转人工弹窗 ---------- */
+dialog{border:0;border-radius:16px;padding:0;max-width:460px;width:calc(100% - 32px);box-shadow:0 24px 60px #10251a2e}
+dialog::backdrop{background:#10251a55;backdrop-filter:blur(2px)}
+.dlg-head{padding:16px 18px 0}
+.dlg-head h2{margin:0 0 4px;font-size:16px}
+.dlg-head p{margin:0;font-size:12px;color:var(--muted)}
+.dlg-body{padding:14px 18px 4px}
+.dlg-body label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+.dlg-body textarea,.dlg-body input{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:13px;resize:none;background:#fff}
+.dlg-body textarea:focus,.dlg-body input:focus{border-color:var(--green);outline:none}
+.dlg-note{font-size:11px;color:var(--muted-2);margin-top:8px;line-height:1.6}
+.dlg-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;font-size:11px;color:var(--muted-2)}
+.dlg-err{color:var(--red);font-size:12px;margin-top:6px}
+.dlg-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px 16px}
+button.danger{background:var(--red);color:#fff}
+button.danger:hover{background:#862525}
+
+/* ---------- Toast 轻提示 ---------- */
+.toast-wrap{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:999;display:flex;flex-direction:column;gap:8px;pointer-events:none;max-width:calc(100vw - 24px)}
+.toast{
+  background:#17211d;color:#fff;padding:9px 16px;border-radius:24px;font-size:13px;font-weight:500;
+  box-shadow:0 10px 28px #10251a30;opacity:0;transform:translateY(-8px);transition:opacity .18s,transform .18s;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.ok{background:var(--green-ink)}
+.toast.err{background:var(--red)}
+
+/* ---------- 移动端抽屉与响应式 ---------- */
+.mobile-only{display:none}
+.drawer-backdrop{display:none;position:fixed;inset:0;background:#10251a55;z-index:40;backdrop-filter:blur(2px)}
+.drawer-backdrop.open{display:block}
+.side-drawer-bar{display:none;justify-content:space-between;align-items:center;padding:0 0 10px;font-weight:700;font-size:14px}
+
+@media(max-width:900px){
+  .mobile-only{display:inline-flex}
+  .shell{height:100dvh;padding:10px 12px}
+  .layout{display:block;min-height:0;flex:1}
+  .chat{height:100%;min-height:0}
+  .side{
+    position:fixed;top:0;right:0;bottom:0;width:min(350px,88vw);z-index:50;
+    border-radius:16px 0 0 16px;border-right:0;box-shadow:-12px 0 36px #10251a2e;
+    transform:translateX(104%);transition:transform .22s ease;
+  }
+  .side.open{transform:translateX(0)}
+  .side-drawer-bar{display:flex}
+  .messages{padding:15px}
+  .msg{max-width:94%}
+  .welcome-hero{padding:16px;gap:14px}
+  .avatar-wrap{width:100px;height:100px}
+  .avatar-wrap svg{width:96px;height:110px}
+  .welcome-copy h1{font-size:20px}
+}
+@media(max-width:560px){
+  .welcome-hero{align-items:flex-start;gap:10px;padding:13px}
+  .avatar-wrap{width:66px;height:66px}
+  .avatar-wrap svg{width:68px;height:80px}
+  .welcome-copy h1{font-size:17px}
+  .welcome-copy p{font-size:12px}
+  .module-grid{grid-template-columns:1fr}
+  .brand{font-size:17px}
+  .ver{display:none}
+  .chat-subtitle{display:none}
+}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <div class="brand"><span class="dot"></span>OPC 咨询助手<span class="ver">本地演示版</span></div>
+    <div class="top-actions">
+      <button id="btnDrawer" class="ghost sm mobile-only" type="button" aria-label="打开快捷工具与记录">工具 / 记录</button>
+      <button id="btnLlm" class="ghost sm" type="button" title="接入或切换大模型 / Agent API">模型：本地引擎</button>
+      <span id="userPill" class="user-pill" hidden></span>
+      <button id="btnAuth" class="ghost sm" type="button">登录 / 注册</button>
+      <button id="btnLogout" class="ghost sm" type="button" hidden>退出</button>
+      <button id="btnHandoffTop" class="ghost sm" type="button">转人工</button>
+      <button id="newChat" class="ghost sm" type="button">＋ 新对话</button>
+    </div>
+  </header>
+
+  <div class="notice" id="noticeBar">
+    <div class="notice-line">
+      <span>回答依据公开资料；政府登记或场景信息不代表企业合作承诺。</span>
+      <span style="display:inline-flex;gap:10px;flex:none;align-items:center">
+        <button class="link" id="toggleNotice" type="button" aria-expanded="false">展开说明</button>
+        <button class="link" id="dismissNotice" type="button" title="暂时收起提示条" style="color:var(--muted);text-decoration:none">✕</button>
+      </span>
+    </div>
+    <div class="notice-body" id="noticeBody" hidden>
+      <ul>
+        <li>知识库只收录可在公开页面点开核实的来源，每条回答都会标注依据，点开可核对。</li>
+        <li>没有公开依据的事项（企业合作条件、费用、周期、名额等）不会被猜测，而是转人工。</li>
+        <li>转人工只生成本机待处理记录，<b>不代表工作人员已收到</b>，也不承诺回复时间。</li>
+        <li>系统中「7×24 可用」仅指服务在线，不代表人工全天值守。</li>
+        <li>对话保存在本机，可在右侧「我的记录」中回看或删除。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="layout">
+    <section class="chat">
+      <div class="chat-head">
+        <div>
+          <div class="chat-title" id="chatTitle">新对话</div>
+          <div class="chat-subtitle">记录保存在本机，可在「我的记录」回看</div>
+        </div>
+        <div class="chat-tools">
+          <button id="showNoticeBtn" class="ghost sm" type="button" hidden>使用说明</button>
+        </div>
+      </div>
+      <div class="handoff-bar" id="handoffBar" hidden>
+        <span>人工在线服务中 · 您发送的消息将直接送达工作人员</span>
+        <button id="endHandoffBtn" class="ghost sm" type="button">恢复智能助手</button>
+      </div>
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <button id="scrollBtn" class="scroll-btn" type="button" hidden>↓ 回到底部</button>
+      <div class="composer-wrap">
+        <form class="composer" id="form">
+          <textarea id="question" rows="1" maxlength="1000" placeholder="输入问题，Enter 发送，Shift+Enter 换行"></textarea>
+          <button id="send">发送</button>
+        </form>
+        <div class="composer-foot">
+          <span class="counter" id="counter"></span>
+          <span>不确定的问题会提示转人工</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="side" id="sideDrawer">
+      <div class="side-head">
+        <div class="side-drawer-bar">
+          <span>快捷工具与记录</span>
+          <button type="button" class="ghost sm" id="closeDrawer">关闭</button>
+        </div>
+        <nav class="side-nav" role="tablist">
+          <button class="active" data-tab="suggestions" role="tab" aria-selected="true" aria-controls="panel-suggestions">快捷提问</button>
+          <button data-tab="recommend" role="tab" aria-selected="false" aria-controls="panel-recommend">场景推荐</button>
+          <button data-tab="history" role="tab" aria-selected="false" aria-controls="panel-history">我的记录</button>
+        </nav>
+      </div>
+      <div class="side-body">
+        <section class="panel" id="panel-suggestions" role="tabpanel">
+          <h3>登记办理</h3>
+          <button class="suggest">OPC 是什么？</button>
+          <button class="suggest">办理 OPC 登记第一步做什么？</button>
+          <button class="suggest">需要准备哪些登记材料？</button>
+          <button class="suggest">去哪里办理，线上还是线下？</button>
+          <h3 style="margin-top:16px">合作对接</h3>
+          <button class="suggest">我是技术服务方，可以咨询合作吗？</button>
+          <button class="suggest">有哪些公开场景可以对接？</button>
+          <button class="suggest">楼山网络的合作条件是什么？</button>
+          <button class="suggest">现在还有名额吗？</button>
+          <p class="hint">公开资料无法确认的企业规则会提示人工核实，不会凭空给答案。</p>
+        </section>
+
+        <section class="panel recommend" id="panel-recommend" role="tabpanel" hidden>
+          <h3>公开场景匹配推荐</h3>
+          <p class="hint">自愿填写本次需求即可；信息只用于当前匹配，不写入会话或工单。</p>
+          <form id="recommendForm">
+            <label for="recRole">你的角色</label>
+            <select id="recRole">
+              <option value="">请选择（可选）</option>
+              <option>技术服务方</option>
+              <option>产业合作方</option>
+              <option>园区</option>
+              <option>个人/团队</option>
+            </select>
+            <label for="recIndustry">所属行业</label>
+            <input id="recIndustry" maxlength="120" placeholder="如：工业软件、内容运营">
+            <label for="recCapability">产品/能力</label>
+            <input id="recCapability" maxlength="120" placeholder="如：SaaS、数据标注、技术外包">
+            <label for="recDirection">希望对接的方向</label>
+            <input id="recDirection" maxlength="120" placeholder="如：寻找应用场景或合作方">
+            <button id="recSubmit">生成匹配建议</button>
+          </form>
+          <div id="recResult" aria-live="polite"></div>
+        </section>
+
+        <section class="panel" id="panel-history" role="tabpanel" hidden>
+          <p class="hint">仅显示当前浏览器的个人咨询与历史记录（已按会话令牌隔离，联系方式脱敏展示）；删除对话会同时删除关联记录。</p>
+
+          <div class="rec-group">
+            <h3>我提交的咨询</h3>
+            <form class="lookup-form" id="lookupForm">
+              <input id="lookupNum" maxlength="20" placeholder="按编号查进度（如 T-20261214-0001）">
+              <button type="submit" class="ghost sm">查询</button>
+            </form>
+            <div id="lookupRes" class="lookup-res" hidden></div>
+            <div id="ticketList" class="empty">加载中…</div>
+            <div class="pager">
+              <button id="ticketPrev" class="ghost sm" disabled>上一页</button>
+              <span id="ticketPage">—</span>
+              <button id="ticketNext" class="ghost sm" disabled>下一页</button>
+            </div>
+          </div>
+
+          <div class="rec-group">
+            <h3>历史对话</h3>
+            <div id="historyList" class="empty">加载中…</div>
+            <div class="pager">
+              <button id="historyPrev" class="ghost sm" disabled>上一页</button>
+              <span id="historyPage">—</span>
+              <button id="historyNext" class="ghost sm" disabled>下一页</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<dialog id="handoffDialog">
+  <form method="dialog" id="handoffForm">
+    <div class="dlg-head">
+      <h2>转人工处理</h2>
+      <p>不擅长的问题交给人工。提交后会生成一条本机待处理记录。</p>
+    </div>
+    <div class="dlg-body">
+      <label for="handoffBrief">问题简述（必填，最多 200 字）</label>
+      <textarea id="handoffBrief" rows="3" maxlength="200" placeholder="例如：我们想以技术服务方身份对接制造业客户，需要确认受理条件"></textarea>
+      <div class="dlg-meta">
+        <span>请勿填写身份证号、银行账号或未公开商业秘密</span>
+        <span id="handoffCounter">0 / 200</span>
+      </div>
+      <label for="handoffContact">联系方式（选填，仅用于后续跟进）</label>
+      <input id="handoffContact" maxlength="60" placeholder="手机号或邮箱，可留空">
+      <div class="dlg-note">联系方式会随记录保存在本机；不希望留也可以，同样会生成记录。</div>
+      <div class="dlg-err" id="handoffErr" hidden></div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="ghost sm" id="handoffCancel">取消</button>
+      <button type="submit" id="handoffSubmit">提交</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="authDialog">
+  <form id="authForm">
+    <div class="dlg-head">
+      <h2 id="authTitle">账号登录</h2>
+      <p>登录后可跨浏览器同步个人对话与咨询进度；不登录也能直接匿名咨询。</p>
+    </div>
+    <div class="dlg-body">
+      <div class="auth-tabs" id="authTabs">
+        <button type="button" class="active" data-mode="login">登录</button>
+        <button type="button" data-mode="register">注册新账号</button>
+      </div>
+      <label for="authUser">用户名（2–20 位中英文、数字或下划线）</label>
+      <input id="authUser" maxlength="20" autocomplete="username" placeholder="请输入用户名" required>
+      <label for="authPass">密码（6–64 位）</label>
+      <input id="authPass" type="password" maxlength="64" autocomplete="current-password" placeholder="请输入密码" required>
+      <div id="authPass2Wrap" hidden>
+        <label for="authPass2">确认密码</label>
+        <input id="authPass2" type="password" maxlength="64" autocomplete="new-password" placeholder="请再次输入密码">
+      </div>
+      <div class="dlg-err" id="authErr" hidden></div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="ghost sm" id="authCancel">取消</button>
+      <button type="submit" id="authSubmit">登录</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="llmDialog">
+  <form id="clientLlmForm">
+    <div class="dlg-head">
+      <h2>接入大模型 / Agent API</h2>
+      <p>适配 DeepSeek、通义千问、智谱、Kimi、豆包、OpenAI、Gemini、Claude、Dify、Coze、Ollama 等主流平台；关闭或出错时自动回退本地知识库。</p>
+    </div>
+    <div class="dlg-body">
+      <label class="dlg-check"><input type="checkbox" id="cLlmEnabled"> 启用外部大模型 / Agent 增强回答</label>
+      <label for="cLlmProvider">平台预设</label>
+      <select id="cLlmProvider"></select>
+      <label for="cLlmProtocol">接口协议</label>
+      <select id="cLlmProtocol">
+        <option value="openai_compat">OpenAI 兼容（DeepSeek/千问/智谱/Kimi/豆包/FastGPT/Ollama）</option>
+        <option value="anthropic">Anthropic Claude</option>
+        <option value="gemini">Google Gemini</option>
+        <option value="dify">Dify Agent / Chatflow</option>
+        <option value="coze">Coze 扣子 Bot</option>
+      </select>
+      <label for="cLlmBaseUrl">API Base URL</label>
+      <input id="cLlmBaseUrl" placeholder="https://api.deepseek.com/v1">
+      <label for="cLlmModel">模型名称 / Coze Bot ID</label>
+      <input id="cLlmModel" placeholder="如 deepseek-chat、qwen-plus 或 Coze Bot ID">
+      <label for="cLlmApiKey">API Key（仅保存在当前浏览器，Ollama 本地模型可留空）</label>
+      <input id="cLlmApiKey" type="password" autocomplete="off" placeholder="请输入 API Key">
+      <div class="dlg-err" id="cLlmErr" hidden></div>
+      <div class="dlg-ok" id="cLlmOk" hidden></div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="ghost sm" id="cLlmTest">测试连通</button>
+      <button type="button" class="ghost sm" id="cLlmCancel">取消</button>
+      <button type="submit" id="cLlmSave">保存并启用</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirmDialog">
+  <div class="dlg-head">
+    <h2 id="confirmTitle">确认操作</h2>
+    <p id="confirmDesc"></p>
+  </div>
+  <div class="dlg-foot">
+    <button type="button" class="ghost sm" id="confirmCancel">取消</button>
+    <button type="button" class="danger sm" id="confirmOk">确认删除</button>
+  </div>
+</dialog>
+
+<div class="toast-wrap" id="toastWrap" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* ============ 常量 ============ */
+const PAGE_SIZE = 5;
+const CID_KEY = "opc_conversation_id";
+const LLM_KEY = "opc_client_llm_cfg";
+const SOURCE_TYPES = {
+  official_public: { label: "官方公开", cls: "official" },
+  official_law: { label: "法规", cls: "official" },
+  official_service_portal: { label: "官方平台", cls: "official" },
+  kb_uploaded: { label: "在线资料", cls: "official" },
+  project_requirement: { label: "需求原文", cls: "req" },
+  simulated: { label: "模拟规则", cls: "pending" }
+};
+/* 客户只看进度，不展示内部原因码 */
+const CLIENT_STATE = {
+  pending: "已登记 · 等待人工查看",
+  in_progress: "人工处理中",
+  resolved: "已回复",
+  closed: "已结束"
+};
+
+/* ============ DOM ============ */
+const $ = (sel) => document.querySelector(sel);
+const messages = $("#messages");
+const form = $("#form");
+const input = $("#question");
+const sendBtn = $("#send");
+const counter = $("#counter");
+const dlg = $("#handoffDialog");
+
+/* ============ 状态 ============ */
+const state = {
+  cid: null,
+  busy: false,
+  handoffActive: false,
+  renderedIds: new Set(),
+  llmPresets: {},
+  serverLlm: null,
+  clientLlm: null,
+  lastQuestion: "",
+  history: { offset: 0, total: 0 },
+  tickets: { offset: 0, total: 0 }
+};
+
+function loadClientLlm() {
+  try {
+    const raw = localStorage.getItem(LLM_KEY);
+    if (raw) state.clientLlm = JSON.parse(raw);
+  } catch { state.clientLlm = null; }
+}
+function updateLlmButton() {
+  const btn = $("#btnLlm");
+  if (!btn) return;
+  const c = state.clientLlm;
+  if (c && c.enabled && (c.provider === "ollama" || c.api_key)) {
+    const label = (state.llmPresets[c.provider] || {}).label || c.provider;
+    btn.textContent = "⚡ " + label;
+    return;
+  }
+  if (state.serverLlm && state.serverLlm.server_enabled) {
+    const label = (state.llmPresets[state.serverLlm.server_provider] || {}).label || state.serverLlm.server_provider;
+    btn.textContent = "⚡ " + label;
+    return;
+  }
+  btn.textContent = "模型：本地引擎";
+}
+
+function setHandoffActive(active) {
+  state.handoffActive = Boolean(active);
+  const bar = $("#handoffBar");
+  if (bar) bar.hidden = !state.handoffActive;
+  input.placeholder = state.handoffActive
+    ? "人工在线对话中，输入消息直接发给工作人员（Enter 发送）"
+    : "输入问题，Enter 发送，Shift+Enter 换行";
+}
+
+/* ============ 工具 ============ */
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined && text !== null) n.textContent = text;
+  return n;
+}
+function fmtTime(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (isNaN(d)) return "";
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function fmtClock() {
+  const d = new Date();
+  return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+}
+async function copyText(text, btn) {
+  if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent;
+  clearTimeout(btn._copyTimer);
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      if (!ok) throw new Error("copy failed");
+    }
+    btn.textContent = "已复制";
+  } catch {
+    btn.textContent = "复制失败";
+  }
+  btn._copyTimer = setTimeout(() => { btn.textContent = btn.dataset.origLabel; }, 1400);
+}
+function showToast(msg, kind) {
+  const wrap = $("#toastWrap");
+  if (!wrap) return;
+  const t = el("div", "toast" + (kind ? " " + kind : ""), msg);
+  wrap.append(t);
+  requestAnimationFrame(() => t.classList.add("show"));
+  setTimeout(() => {
+    t.classList.remove("show");
+    setTimeout(() => t.remove(), 220);
+  }, 2200);
+}
+function confirmModal(title, desc, okLabel) {
+  return new Promise((resolve) => {
+    const cdlg = $("#confirmDialog");
+    $("#confirmTitle").textContent = title || "确认操作";
+    $("#confirmDesc").textContent = desc || "";
+    $("#confirmOk").textContent = okLabel || "确认";
+    let done = false;
+    const finish = (val) => {
+      if (done) return;
+      done = true;
+      closeDialog(cdlg);
+      $("#confirmOk").removeEventListener("click", onOk);
+      $("#confirmCancel").removeEventListener("click", onCancel);
+      cdlg.removeEventListener("click", onBackdrop);
+      cdlg.removeEventListener("cancel", onCancel);
+      resolve(val);
+    };
+    const onOk = () => finish(true);
+    const onCancel = (e) => { if (e && e.type === "cancel") e.preventDefault(); finish(false); };
+    const onBackdrop = (e) => { if (e.target === cdlg) finish(false); };
+    $("#confirmOk").addEventListener("click", onOk);
+    $("#confirmCancel").addEventListener("click", onCancel);
+    cdlg.addEventListener("click", onBackdrop);
+    cdlg.addEventListener("cancel", onCancel);
+    if (typeof cdlg.showModal === "function") cdlg.showModal();
+    else cdlg.setAttribute("open", "");
+  });
+}
+function openDrawer() {
+  $("#sideDrawer").classList.add("open");
+  $("#drawerBackdrop").classList.add("open");
+}
+function closeDrawer() {
+  $("#sideDrawer").classList.remove("open");
+  $("#drawerBackdrop").classList.remove("open");
+}
+function isNearBottom() {
+  return messages.scrollHeight - messages.scrollTop - messages.clientHeight < 120;
+}
+function updateScrollBtn() {
+  const btn = $("#scrollBtn");
+  if (!btn) return;
+  const hasOverflow = messages.scrollHeight > messages.clientHeight + 80;
+  btn.hidden = !hasOverflow || isNearBottom();
+}
+function scrollDown(smooth) {
+  if (smooth && typeof messages.scrollTo === "function") {
+    messages.scrollTo({ top: messages.scrollHeight, behavior: "smooth" });
+  } else {
+    messages.scrollTop = messages.scrollHeight;
+  }
+  updateScrollBtn();
+}
+messages.addEventListener("scroll", updateScrollBtn);
+$("#scrollBtn").addEventListener("click", () => scrollDown(true));
+
+/* 安全富文本渲染：自动把正文里的网址、0532 电话、工单号与项目列表渲染为结构化可点击元素 */
+function appendInlineRich(parent, text) {
+  const tokenRe = /(https?:\/\/[^\s，。；、）)》」]+)|(0532-\d{7,8})|(T-\d{8}-\d{4})/g;
+  let last = 0;
+  let m;
+  while ((m = tokenRe.exec(text)) !== null) {
+    if (m.index > last) parent.append(document.createTextNode(text.slice(last, m.index)));
+    if (m[1]) {
+      const a = el("a", "inline-link", m[1]);
+      a.href = m[1];
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      parent.append(a);
+    } else if (m[2]) {
+      const a = el("a", "inline-tel", "☎ " + m[2]);
+      a.href = "tel:" + m[2];
+      a.title = "点击拨打或长按复制";
+      parent.append(a);
+    } else if (m[3]) {
+      parent.append(el("code", "inline-code", m[3]));
+    }
+    last = tokenRe.lastIndex;
+  }
+  if (last < text.length) parent.append(document.createTextNode(text.slice(last)));
+}
+
+function renderRichAnswer(text) {
+  const box = el("div", "msg-bubble");
+  const lines = String(text || "暂时无法回答。").split(/\r?\n/);
+  let listEl = null;
+  let listType = null;
+  const flushList = () => {
+    if (listEl) { box.append(listEl); listEl = null; listType = null; }
+  };
+  lines.forEach((raw) => {
+    const line = raw.trim();
+    if (!line) { flushList(); return; }
+    const bullet = line.match(/^[•\-·]\s*(.+)$/);
+    const ordered = line.match(/^(\d+)[.、]\s*(.+)$/);
+    if (bullet) {
+      if (listType !== "ul") { flushList(); listEl = el("ul", "ans-list"); listType = "ul"; }
+      const li = document.createElement("li");
+      appendInlineRich(li, bullet[1]);
+      listEl.append(li);
+    } else if (ordered) {
+      if (listType !== "ol") { flushList(); listEl = el("ol", "ans-list"); listType = "ol"; }
+      const li = document.createElement("li");
+      appendInlineRich(li, ordered[2]);
+      listEl.append(li);
+    } else {
+      flushList();
+      const p = el("p", "ans-p");
+      appendInlineRich(p, line);
+      box.append(p);
+    }
+  });
+  flushList();
+  return box;
+}
+
+function buildQuickReplies(data) {
+  const cq = String(data.clarification_question || "");
+  if (!cq && data.route !== "clarify") return [];
+  const has = (w) => cq.includes(w);
+  if (has("高新区") && has("西海岸")) return ["了解高新区公开场景", "了解西海岸新区政策"];
+  if (has("交付技术项目") || has("SaaS")) return ["我偏向提供产品/SaaS", "我偏向交付技术项目"];
+  if (has("发布产业需求") || (has("技术服务方") && has("产业"))) return ["我是产业合作方，想发布需求", "我是技术服务方，想找场景"];
+  if (has("细分行业")) return ["工业软件 / SaaS", "AI 内容创作 / 短视频", "工业机器人数据标注"];
+  if (has("具体对接方式") || has("转人工")) return ["高新区公开场景怎么对接？", "直接转人工确认合作"];
+  if (has("登记") && has("合作")) return ["办理 OPC 企业登记", "了解企业/园区合作", "转人工确认合作规则"];
+  if (has("公开场景") && has("对象")) return ["公开场景活动面向哪些人？", "转人工确认楼山网络受理对象"];
+  if (has("OPC 怎么登记") || data.route === "clarify") return ["OPC 是什么？", "办理流程是什么？", "需要准备哪些材料？", "有哪些公开场景？"];
+  return [];
+}
+
+const FOLLOWUPS_BY_KB = {
+  KB001: ["办理流程是什么？", "需要准备哪些材料？", "有哪些公开场景？"],
+  KB004: ["需要准备哪些材料？", "去哪里提交申请？"],
+  KB005: ["需要准备哪些材料？", "办理流程是什么？"],
+  KB011: ["办理流程是什么？", "需要准备哪些材料？"],
+  KB012: ["需要准备哪些材料？", "线上怎么签名？", "高新区线下窗口在哪？"],
+  KB013: ["线上怎么签名？", "公司章程需要自己写吗？", "去哪里提交申请？"],
+  KB014: ["线上怎么签名？", "去哪里提交申请？"],
+  KB015: ["电子营业执照在哪领？", "去哪里提交申请？"],
+  KB016: ["高新区线下窗口在哪？", "有哪些公开场景？"],
+  KB017: ["高新区场景对接的电话号码是多少？", "去哪里提交申请？"],
+  KB024: ["高新区第一批开放场景一共有几个？", "楼山网络的合作条件是什么？"],
+  KB025: ["我是技术服务方，可以咨询合作吗？", "楼山网络的合作条件是什么？"],
+  KB026: ["高新区有哪些公开场景？", "楼山网络的合作条件是什么？"],
+  KB029: ["办理流程是什么？", "楼山网络的合作条件是什么？"]
+};
+
+function buildFollowups(data) {
+  if (data.route !== "answer" || data.clarification_question) return [];
+  const ids = Array.isArray(data.kb_item_ids) ? data.kb_item_ids : [];
+  for (const id of ids) {
+    if (FOLLOWUPS_BY_KB[id]) return FOLLOWUPS_BY_KB[id];
+  }
+  return [];
+}
+
+/* ============ 欢迎页 ============ */
+const AVATAR = '<svg viewBox="0 0 160 180" xmlns="http://www.w3.org/2000/svg"><circle cx="80" cy="80" r="78" fill="#e9f5fc"/><path d="M18 177c5-39 28-56 62-56s57 17 62 56" fill="#b97750"/><path d="M57 123l23 21 23-21 16 54H41z" fill="#fffaf4"/><path d="M70 103h20v27c-5 7-15 7-20 0z" fill="#e8a982"/><ellipse cx="42" cy="77" rx="9" ry="14" fill="#e8a982"/><ellipse cx="118" cy="77" rx="9" ry="14" fill="#e8a982"/><path d="M43 59c0-27 15-42 37-42 25 0 39 17 39 43v26c0 23-17 41-39 41S42 109 42 86z" fill="#f2bd98"/><path d="M42 67c-7-31 9-52 34-56 24-4 44 7 49 31-9-7-17-13-31-12-12 1-20 9-29 13-8 4-15 5-23 4z" fill="#473832"/><path d="M48 52c8 1 17-1 26-6 12-7 22-15 37-12 5 1 10 4 14 8-2-22-18-34-40-34-24 0-40 17-37 44z" fill="#58453e"/><path d="M62 75c4-4 11-4 15 0M91 75c4-4 11-4 15 0" fill="none" stroke="#493832" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="80" r="13" fill="none" stroke="#39454b" stroke-width="3.5"/><circle cx="98" cy="80" r="13" fill="none" stroke="#39454b" stroke-width="3.5"/><path d="M83 80h2M57 78l-7-2m61 2 7-2" stroke="#39454b" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="81" r="3" fill="#263238"/><circle cx="98" cy="81" r="3" fill="#263238"/><path d="M83 83c-1 8-5 13-2 15 2 2 5 2 8 0" fill="none" stroke="#d58f6a" stroke-width="2" stroke-linecap="round"/><path d="M71 105c6 6 15 7 22 0" fill="none" stroke="#a94f4e" stroke-width="2.5" stroke-linecap="round"/><path d="M68 108c7 4 17 4 26 0" fill="none" stroke="#fff4eb" stroke-width="2" stroke-linecap="round"/></svg>';
+
+const WELCOME_MODULES = [
+  { key: "ask", icon: "✦", title: "智能问答", desc: "查登记流程、材料和常见问题，答案都带来源" },
+  { key: "guide", icon: "▤", title: "OPC 登记指南", desc: "从官方入口开始，一步一步了解登记" },
+  { key: "recommend", icon: "⌖", title: "公开场景匹配", desc: "填写行业与能力，查看可能匹配的公开方向" },
+  { key: "history", icon: "◷", title: "我的记录", desc: "回看本机对话，查看已提交咨询的进度" }
+];
+
+function renderWelcome() {
+  messages.replaceChildren();
+  const wrap = el("div", "welcome");
+
+  const hero = el("section", "welcome-hero");
+  const avatar = el("div", "avatar-wrap");
+  avatar.setAttribute("role", "img");
+  avatar.setAttribute("aria-label", "OPC 咨询助手形象");
+  avatar.innerHTML = AVATAR;
+  const copy = el("div", "welcome-copy");
+  copy.append(el("h1", null, "Hi～欢迎来到 OPC 咨询助手"));
+  copy.append(el("p", null, "我可以陪你了解 OPC 登记、准备材料，也可以根据公开场景帮你找合作方向。"));
+  hero.append(avatar, copy);
+  wrap.append(hero);
+
+  wrap.append(el("div", "module-heading", "你可以从这些功能开始"));
+  const grid = el("div", "module-grid");
+  WELCOME_MODULES.forEach((m) => {
+    const b = el("button", "module-card");
+    b.type = "button";
+    b.dataset.module = m.key;
+    b.append(el("span", "module-icon", m.icon));
+    const box = el("span");
+    box.append(el("strong", null, m.title), el("small", null, m.desc));
+    b.append(box);
+    b.addEventListener("click", () => onModule(m.key));
+    grid.append(b);
+  });
+  wrap.append(grid);
+
+  wrap.append(el("div", "module-heading", "或者直接问"));
+  const chips = el("div", "chip-row");
+  ["OPC 是什么？", "办理流程是什么？", "需要准备哪些材料？", "有哪些公开场景？"].forEach((q) => {
+    const c = el("button", "chip", q);
+    c.type = "button";
+    c.addEventListener("click", () => submitQuestion(q));
+    chips.append(c);
+  });
+  wrap.append(chips);
+
+  messages.append(wrap);
+}
+
+function onModule(key) {
+  if (key === "ask") {
+    input.focus();
+    input.classList.remove("pulse");
+    void input.offsetWidth;
+    input.classList.add("pulse");
+    showToast("请直接在下方输入您的问题");
+    return;
+  }
+  if (key === "guide") { submitQuestion("办理 OPC 登记第一步做什么？"); return; }
+  const tab = document.querySelector('.side-nav [data-tab="' + (key === "history" ? "history" : "recommend") + '"]');
+  if (tab) tab.click();
+  openDrawer();
+}
+
+/* ============ 消息渲染 ============ */
+function appendRow(node) {
+  const welcome = messages.querySelector(".welcome");
+  if (welcome) welcome.remove();
+  messages.append(node);
+  scrollDown();
+}
+
+function renderUser(text) {
+  const row = el("div", "msg user");
+  row.append(el("div", "msg-bubble", text));
+  row.append(el("div", "msg-time", fmtClock()));
+  appendRow(row);
+}
+
+function renderStaff(m) {
+  if (m.message_id && state.renderedIds.has(m.message_id)) return;
+  if (m.message_id) state.renderedIds.add(m.message_id);
+  const row = el("div", "msg staff");
+  row.append(el("div", "staff-tag", "人工客服"));
+  row.append(renderRichAnswer(m.content || ""));
+  row.append(el("div", "msg-time", m.created_at ? fmtTime(m.created_at) : fmtClock()));
+  appendRow(row);
+}
+
+function renderTyping() {
+  const row = el("div", "msg bot");
+  const box = el("div", "typing");
+  box.innerHTML = "<i></i><i></i><i></i>";
+  row.append(box);
+  appendRow(row);
+  return row;
+}
+
+function sourceCard(s, index) {
+  const meta = SOURCE_TYPES[s.source_type] || { label: "来源", cls: "official" };
+  const details = el("details", "src");
+  const summary = el("summary");
+  summary.append(el("span", "src-idx", String(index)));
+  summary.append(el("span", "src-title", s.title || "未命名来源"));
+  summary.append(el("span", "tag " + meta.cls, meta.label));
+  summary.append(el("span", "src-caret", "▶"));
+  details.append(summary);
+
+  const body = el("div", "src-body");
+  [["发布机构", s.publisher || "未标注"], ["发布时间", s.published_at || "未标注"]].forEach(([k, v]) => {
+    const r = el("div", "src-row");
+    r.append(el("b", null, k), el("span", null, v));
+    body.append(r);
+  });
+  if (s.verification_note || s.evidence_note || s.section) {
+    const r = el("div", "src-row");
+    r.append(el("b", null, "核验说明"));
+    r.append(el("span", null, s.verification_note || s.evidence_note || s.section));
+    body.append(r);
+  }
+  if (s.url) {
+    const r = el("div", "src-row");
+    r.append(el("b", null, "原文链接"));
+    const a = el("a", "src-url", s.url);
+    a.href = s.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    r.append(a);
+    body.append(r);
+  }
+  const acts = el("div", "src-actions");
+  if (s.url) {
+    const open = el("button", "act", "打开原文");
+    open.type = "button";
+    open.addEventListener("click", () => window.open(s.url, "_blank", "noopener"));
+    acts.append(open);
+    const cp = el("button", "act", "复制链接");
+    cp.type = "button";
+    cp.addEventListener("click", () => copyText(s.url, cp));
+    acts.append(cp);
+  }
+  const bad = el("button", "act", "链接打不开？转人工");
+  bad.type = "button";
+  bad.addEventListener("click", () => openHandoff("来源 " + (s.source_id || "") + " 无法打开，需要核对依据"));
+  acts.append(bad);
+  body.append(acts);
+  details.append(body);
+  return details;
+}
+
+function ticketCard(t, note) {
+  const card = el("div", "ticket-card");
+  const top = el("div", "tk-top");
+  const left = el("span");
+  left.append(document.createTextNode("咨询编号 "));
+  left.append(el("b", null, t.display_number || "—"));
+  top.append(left);
+  const stKey = t.status || "pending";
+  top.append(el("span", "tk-badge " + stKey, CLIENT_STATE[stKey] || "已登记"));
+  card.append(top);
+  card.append(el("div", "tk-note", note || "本机演示记录，工作人员尚未自动收到；若已留联系方式，工作人员查看后可据此跟进。"));
+  if (t.staff_note) {
+    card.append(el("div", "tk-staff", "工作人员备注：" + t.staff_note));
+  }
+  const acts = el("div", "actions");
+  if (t.display_number && !String(t.display_number).startsWith("（")) {
+    const cp = el("button", "act", "复制编号");
+    cp.type = "button";
+    cp.addEventListener("click", () => copyText(t.display_number, cp));
+    acts.append(cp);
+  }
+  const go = el("button", "act", "查看我的记录");
+  go.type = "button";
+  go.addEventListener("click", () => {
+    document.querySelector('.side-nav [data-tab="history"]').click();
+    openDrawer();
+  });
+  acts.append(go);
+  card.append(acts);
+  return card;
+}
+
+function renderBot(data, opts) {
+  opts = opts || {};
+  if (data.message_id) state.renderedIds.add(data.message_id);
+  const row = el("div", "msg bot");
+  row.append(renderRichAnswer(data.answer || "暂时无法回答。"));
+
+  if (data.clarification_question) {
+    const c = el("div", "clarify");
+    c.append(el("b", null, "需要你补充一句"));
+    c.append(document.createTextNode(data.clarification_question));
+    const qrs = buildQuickReplies(data);
+    if (qrs.length) {
+      const qrBox = el("div", "quick-replies");
+      qrs.forEach((label) => {
+        const b = el("button", "qr-btn", label);
+        b.type = "button";
+        b.addEventListener("click", () => {
+          if (label.includes("转人工")) openHandoff(opts.question || state.lastQuestion);
+          else submitQuestion(label);
+        });
+        qrBox.append(b);
+      });
+      c.append(qrBox);
+    }
+    row.append(c);
+  }
+
+  const sources = Array.isArray(data.sources) ? data.sources : [];
+  if (sources.length) {
+    const box = el("div", "sources");
+    box.append(el("div", "sources-label", "回答依据（点击展开可核对）"));
+    sources.forEach((s, i) => box.append(sourceCard(s, i + 1)));
+    row.append(box);
+  } else if (data.route === "answer" && !opts.restored) {
+    const box = el("div", "sources");
+    box.append(el("div", "sources-label", "本条回答未附公开来源"));
+    row.append(box);
+  }
+
+  if (data.route === "handoff") {
+    if (data.ticket && data.ticket.display_number) {
+      row.append(ticketCard(data.ticket));
+    } else if (opts.restored) {
+      row.append(ticketCard({ display_number: "（已无关联编号）", status: "closed" },
+        "这是历史对话中的转人工记录，编号请到「我的记录」查看。"));
+    }
+  }
+
+  const turnQuestion = opts.question || state.lastQuestion || "";
+  const acts = el("div", "actions");
+  const cp = el("button", "act", "复制回答");
+  cp.type = "button";
+  cp.addEventListener("click", () => copyText(data.answer || "", cp));
+  acts.append(cp);
+
+  let fbPrompt = null;
+  if (data.message_id) {
+    let currentFb = data.feedback || "";
+    const upBtn = el("button", "act fb" + (currentFb === "up" ? " active-up" : ""), "👍 有用");
+    const downBtn = el("button", "act fb" + (currentFb === "down" ? " active-down" : ""), "👎 没用");
+    upBtn.type = "button";
+    downBtn.type = "button";
+    const sendFb = async (val) => {
+      const next = currentFb === val ? "" : val;
+      upBtn.disabled = downBtn.disabled = true;
+      try {
+        const res = await fetch("/api/feedback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message_id: data.message_id, feedback: next })
+        });
+        if (!res.ok) throw new Error();
+        currentFb = next;
+        upBtn.classList.toggle("active-up", currentFb === "up");
+        downBtn.classList.toggle("active-down", currentFb === "down");
+        if (fbPrompt) fbPrompt.hidden = currentFb !== "down";
+        showToast(currentFb === "up" ? "感谢认可！" : (currentFb === "down" ? "已记录反馈，可一键转人工核实" : "已取消反馈"), currentFb === "up" ? "ok" : "");
+      } catch {
+        showToast("反馈提交失败，请稍后重试", "err");
+      } finally {
+        upBtn.disabled = downBtn.disabled = false;
+      }
+    };
+    upBtn.addEventListener("click", () => sendFb("up"));
+    downBtn.addEventListener("click", () => sendFb("down"));
+    acts.append(upBtn, downBtn);
+
+    if (data.route !== "handoff") {
+      fbPrompt = el("div", "fb-prompt");
+      fbPrompt.hidden = currentFb !== "down";
+      fbPrompt.append(el("span", null, "这条回答没解决您的问题？可以直接交给人工核实。"));
+      const goH = el("button", "act", "一键转人工");
+      goH.type = "button";
+      goH.addEventListener("click", () => openHandoff(turnQuestion));
+      fbPrompt.append(goH);
+    }
+  }
+
+  if (data.route !== "handoff") {
+    const h = el("button", "act", "仍不确定，转人工");
+    h.type = "button";
+    h.addEventListener("click", () => openHandoff(turnQuestion));
+    acts.append(h);
+  }
+  row.append(acts);
+  if (fbPrompt) row.append(fbPrompt);
+  const fups = opts.restored ? [] : buildFollowups(data);
+  if (fups.length) {
+    const fbox = el("div", "followups");
+    fbox.append(el("span", "followups-label", "猜你还想问："));
+    fups.forEach((q) => {
+      const b = el("button", "qr-btn", q);
+      b.type = "button";
+      b.addEventListener("click", () => submitQuestion(q));
+      fbox.append(b);
+    });
+    row.append(fbox);
+  }
+  const timeText = opts.timestamp ? fmtTime(opts.timestamp) : fmtClock();
+  const timeRow = el("div", "msg-time");
+  timeRow.append(el("span", null, timeText));
+  if (data.llm_provider) {
+    const label = (state.llmPresets[data.llm_provider] || {}).label || data.llm_provider;
+    timeRow.append(el("span", "llm-chip", "⚡ " + label));
+  }
+  row.append(timeRow);
+  appendRow(row);
+}
+
+function renderError(message, retryText) {
+  const row = el("div", "msg bot");
+  const box = el("div", "error-box", message);
+  const retry = el("button", null, "重试");
+  retry.type = "button";
+  retry.addEventListener("click", () => {
+    row.remove();
+    submitQuestion(retryText);
+  });
+  box.append(document.createElement("br"), retry);
+  row.append(box);
+  appendRow(row);
+}
+
+/* ============ 发送 ============ */
+async function submitQuestion(text, extra) {
+  const q = (text || "").trim();
+  if (!q || state.busy) return;
+  const isNewConv = !state.cid;
+  state.busy = true;
+  state.lastQuestion = q;
+  sendBtn.disabled = true;
+  renderUser(q);
+  input.value = "";
+  autoGrow();
+  updateCounter();
+  const typing = renderTyping();
+  try {
+    const bodyObj = { question: q, conversation_id: state.cid };
+    if (extra && extra.contact) bodyObj.contact = extra.contact;
+    if (state.clientLlm && state.clientLlm.enabled) bodyObj.llm = state.clientLlm;
+    const res = await fetch("/api/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(bodyObj)
+    });
+    const data = await res.json();
+    typing.remove();
+    if (res.status === 403) {
+      state.cid = null;
+      try { localStorage.removeItem(CID_KEY); } catch {}
+    }
+    if (!res.ok) throw new Error(data.error || "请求失败");
+    if (data.conversation_id) {
+      state.cid = data.conversation_id;
+      try { localStorage.setItem(CID_KEY, state.cid); } catch {}
+    }
+    if (isNewConv || $("#chatTitle").textContent === "新对话") {
+      $("#chatTitle").textContent = q;
+    }
+    if (data.route === "staff_wait") {
+      if (data.message_id) state.renderedIds.add(data.message_id);
+      setHandoffActive(true);
+      showToast("已发送给人工客服，请等待回复", "ok");
+    } else {
+      renderBot(data, { question: q });
+      setHandoffActive(Boolean(data.handoff_active));
+    }
+    if (!$("#panel-history").hidden) {
+      state.history.offset = 0;
+      loadConversations();
+      if (data.route === "handoff") {
+        state.tickets.offset = 0;
+        loadTickets();
+      }
+    }
+  } catch (err) {
+    typing.remove();
+    renderError("暂时无法连接问答服务：" + err.message, q);
+  } finally {
+    state.busy = false;
+    sendBtn.disabled = false;
+    input.focus();
+  }
+}
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  submitQuestion(input.value);
+});
+
+input.addEventListener("input", () => {
+  autoGrow();
+  updateCounter();
+});
+input.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+    e.preventDefault();
+    submitQuestion(input.value);
+  }
+});
+function autoGrow() {
+  input.style.height = "auto";
+  input.style.height = Math.min(132, input.scrollHeight) + "px";
+}
+function updateCounter() {
+  const n = input.value.length;
+  counter.textContent = n > 800 ? n + " / 1000" : "";
+  counter.classList.toggle("warn", n > 800);
+}
+
+/* ============ 转人工 ============ */
+function closeDialog(d) {
+  if (typeof d.close === "function") d.close();
+  else d.removeAttribute("open");
+}
+function updateHandoffCounter() {
+  const n = $("#handoffBrief").value.length;
+  $("#handoffCounter").textContent = n + " / 200";
+}
+function showHandoffErr(msg) {
+  const e = $("#handoffErr");
+  e.textContent = msg || "";
+  e.hidden = !msg;
+}
+function openHandoff(prefill) {
+  $("#handoffBrief").value = (prefill || "").slice(0, 200);
+  $("#handoffContact").value = "";
+  updateHandoffCounter();
+  showHandoffErr("");
+  if (typeof dlg.showModal === "function") dlg.showModal();
+  else dlg.setAttribute("open", "");
+  setTimeout(() => $("#handoffBrief").focus(), 30);
+}
+function submitHandoff() {
+  if (state.busy) {
+    showHandoffErr("上一条消息正在回复，请稍候再提交。");
+    return;
+  }
+  const brief = $("#handoffBrief").value.trim();
+  if (!brief) {
+    showHandoffErr("请先简要说明需要人工协助的问题。");
+    $("#handoffBrief").focus();
+    return;
+  }
+  const contact = $("#handoffContact").value.trim();
+  showHandoffErr("");
+  closeDialog(dlg);
+  submitQuestion("转人工：" + brief, { contact: contact });
+}
+$("#btnHandoffTop").addEventListener("click", () => openHandoff(state.lastQuestion));
+$("#handoffCancel").addEventListener("click", () => closeDialog(dlg));
+$("#handoffBrief").addEventListener("input", () => {
+  updateHandoffCounter();
+  if ($("#handoffBrief").value.trim()) showHandoffErr("");
+});
+$("#handoffForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  submitHandoff();
+});
+dlg.addEventListener("click", (e) => {
+  if (e.target === dlg) closeDialog(dlg);
+});
+
+/* ============ 侧栏 tab ============ */
+document.querySelectorAll(".side-nav button").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".side-nav button").forEach((x) => {
+      const active = x === btn;
+      x.classList.toggle("active", active);
+      x.setAttribute("aria-selected", String(active));
+    });
+    document.querySelectorAll(".panel").forEach((p) => { p.hidden = p.id !== "panel-" + btn.dataset.tab; });
+    if (btn.dataset.tab === "history") { loadTickets(); loadConversations(); }
+  });
+});
+
+document.querySelectorAll(".side-body .suggest").forEach((b) => {
+  b.addEventListener("click", () => {
+    closeDrawer();
+    submitQuestion(b.textContent);
+  });
+});
+
+$("#btnDrawer").addEventListener("click", openDrawer);
+$("#closeDrawer").addEventListener("click", closeDrawer);
+$("#drawerBackdrop").addEventListener("click", closeDrawer);
+
+/* ============ 展开 / 收起说明 ============ */
+$("#toggleNotice").addEventListener("click", (e) => {
+  const body = $("#noticeBody");
+  const open = body.hidden;
+  body.hidden = !open;
+  e.target.setAttribute("aria-expanded", String(open));
+  e.target.textContent = open ? "收起说明" : "展开说明";
+});
+function setNoticeVisible(show) {
+  $("#noticeBar").hidden = !show;
+  $("#showNoticeBtn").hidden = show;
+  try { sessionStorage.setItem("opc_notice_hidden", show ? "0" : "1"); } catch {}
+}
+$("#dismissNotice").addEventListener("click", () => setNoticeVisible(false));
+$("#showNoticeBtn").addEventListener("click", () => {
+  setNoticeVisible(true);
+  $("#noticeBody").hidden = false;
+  $("#toggleNotice").setAttribute("aria-expanded", "true");
+  $("#toggleNotice").textContent = "收起说明";
+});
+try { if (sessionStorage.getItem("opc_notice_hidden") === "1") setNoticeVisible(false); } catch {}
+
+/* ============ 新对话 ============ */
+$("#newChat").addEventListener("click", () => {
+  state.cid = null;
+  state.lastQuestion = "";
+  state.renderedIds.clear();
+  setHandoffActive(false);
+  try { localStorage.removeItem(CID_KEY); } catch {}
+  $("#chatTitle").textContent = "新对话";
+  document.querySelectorAll("#historyList .row-open.active").forEach((b) => b.classList.remove("active"));
+  input.value = "";
+  autoGrow();
+  updateCounter();
+  renderWelcome();
+  input.focus();
+});
+
+$("#endHandoffBtn").addEventListener("click", async () => {
+  if (!state.cid) { setHandoffActive(false); return; }
+  const btn = $("#endHandoffBtn");
+  btn.disabled = true;
+  try {
+    const res = await fetch("/api/handoff/end", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ conversation_id: state.cid })
+    });
+    if (!res.ok) throw new Error();
+    setHandoffActive(false);
+    showToast("已恢复智能助手问答", "ok");
+  } catch {
+    showToast("切换失败，请稍后重试", "err");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+/* ============ 我提交的咨询（只读） ============ */
+async function loadTickets() {
+  const box = $("#ticketList");
+  box.className = "empty";
+  box.textContent = "加载中…";
+  try {
+    const r = await fetch("/api/tickets?view=client&limit=" + PAGE_SIZE + "&offset=" + state.tickets.offset);
+    const d = await r.json();
+    if (!r.ok) throw new Error();
+    const items = d.tickets || [];
+    state.tickets.total = d.total || 0;
+    const pages = Math.max(1, Math.ceil(state.tickets.total / PAGE_SIZE));
+    $("#ticketPage").textContent = state.tickets.total ? "第 " + (Math.floor(state.tickets.offset / PAGE_SIZE) + 1) + " / " + pages + " 页" : "暂无记录";
+    $("#ticketPrev").disabled = state.tickets.offset === 0;
+    $("#ticketNext").disabled = !d.has_more;
+    box.replaceChildren();
+    if (!items.length) { box.className = "empty"; box.textContent = "还没有提交过咨询"; return; }
+    box.className = "";
+    items.forEach((t) => {
+      const row = el("div", "row");
+      const open = el("button", "row-open");
+      open.type = "button";
+      open.append(el("span", "rt", t.summary || "（无摘要）"));
+      const m = el("span", "rm", t.display_number + "｜" + fmtTime(t.created_at));
+      open.append(m);
+      open.addEventListener("click", () => {
+        closeDrawer();
+        openConversation(t.conversation_id, t.summary);
+      });
+
+      const st = el("div", "tk-state " + (t.status || "pending"));
+      st.append(el("span", "pip"));
+      st.append(document.createTextNode(CLIENT_STATE[t.status] || "已登记"));
+
+      const item = el("div", "tk-item");
+      item.append(open, st);
+      if (t.staff_note) {
+        item.append(el("div", "tk-staff-line", "工作人员备注：" + t.staff_note));
+      }
+      row.append(item);
+      box.append(row);
+    });
+  } catch {
+    box.className = "empty";
+    box.textContent = "记录加载失败，请稍后重试";
+  }
+}
+
+/* ============ 历史对话 ============ */
+async function loadConversations() {
+  const box = $("#historyList");
+  box.className = "empty";
+  box.textContent = "加载中…";
+  try {
+    const r = await fetch("/api/conversations?limit=" + PAGE_SIZE + "&offset=" + state.history.offset);
+    const d = await r.json();
+    if (!r.ok) throw new Error();
+    const items = d.conversations || [];
+    state.history.total = d.total || 0;
+    const pages = Math.max(1, Math.ceil(state.history.total / PAGE_SIZE));
+    $("#historyPage").textContent = state.history.total ? "第 " + (Math.floor(state.history.offset / PAGE_SIZE) + 1) + " / " + pages + " 页" : "暂无记录";
+    $("#historyPrev").disabled = state.history.offset === 0;
+    $("#historyNext").disabled = !d.has_more;
+    box.replaceChildren();
+    if (!items.length) { box.className = "empty"; box.textContent = "还没有历史对话"; return; }
+    box.className = "";
+    items.forEach((item) => {
+      const row = el("div", "row");
+      const open = el("button", "row-open" + (state.cid === item.conversation_id ? " active" : ""));
+      open.type = "button";
+      open.dataset.cid = item.conversation_id;
+      open.append(el("span", "rt", item.summary || "（无标题对话）"));
+      open.append(el("span", "rm", fmtTime(item.created_at) + "｜" + item.message_count + " 条消息"));
+      open.addEventListener("click", () => {
+        closeDrawer();
+        openConversation(item.conversation_id, item.summary);
+      });
+      const del = el("button", "row-del", "删除");
+      del.type = "button";
+      del.title = "删除这段对话";
+      del.setAttribute("aria-label", "删除这段对话");
+      del.addEventListener("click", async (ev) => {
+        ev.stopPropagation();
+        const ok = await confirmModal(
+          "删除这段历史对话？",
+          "删除后无法恢复；如果这段对话关联了待跟进咨询记录，也会一并删除。",
+          "确认删除"
+        );
+        if (!ok) return;
+        del.disabled = true;
+        try {
+          const res = await fetch("/api/conversations", {
+            method: "DELETE",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ conversation_id: item.conversation_id })
+          });
+          const result = await res.json();
+          if (!res.ok) throw new Error(result.error || "删除失败");
+          if (state.cid === item.conversation_id) {
+            state.cid = null;
+            state.renderedIds.clear();
+            setHandoffActive(false);
+            try { localStorage.removeItem(CID_KEY); } catch {}
+            $("#chatTitle").textContent = "新对话";
+            renderWelcome();
+          }
+          if (state.history.offset > 0 && items.length === 1) {
+            state.history.offset = Math.max(0, state.history.offset - PAGE_SIZE);
+          }
+          await loadConversations();
+          await loadTickets();
+          showToast(result.deleted_tickets ? "已删除对话及 " + result.deleted_tickets + " 条关联咨询" : "已删除历史对话", "ok");
+        } catch (e) {
+          showToast(e.message || "删除失败", "err");
+          del.disabled = false;
+        }
+      });
+      row.append(open, del);
+      box.append(row);
+    });
+  } catch {
+    box.className = "empty";
+    box.textContent = "历史列表加载失败，请稍后重试";
+  }
+}
+
+async function openConversation(cid, title) {
+  if (state.busy) return;
+  try {
+    const r = await fetch("/api/history?view=client&conversation_id=" + encodeURIComponent(cid));
+    const d = await r.json();
+    if (!r.ok) throw new Error();
+    const msgs = d.messages || [];
+    if (!msgs.length) return;
+    state.cid = cid;
+    state.renderedIds.clear();
+    setHandoffActive(Boolean(d.handoff_active));
+    try { localStorage.setItem(CID_KEY, cid); } catch {}
+    messages.replaceChildren();
+    let firstUser = "";
+    let lastUser = "";
+    msgs.forEach((m) => {
+      if (m.message_id) state.renderedIds.add(m.message_id);
+      if (m.role === "user") {
+        if (!firstUser) firstUser = m.content || "";
+        lastUser = m.content || "";
+        const row = el("div", "msg user");
+        row.append(el("div", "msg-bubble", m.content));
+        row.append(el("div", "msg-time", fmtTime(m.created_at)));
+        messages.append(row);
+        return;
+      }
+      if (m.role === "staff") {
+        const row = el("div", "msg staff");
+        row.append(el("div", "staff-tag", "人工客服"));
+        row.append(renderRichAnswer(m.content || ""));
+        row.append(el("div", "msg-time", fmtTime(m.created_at)));
+        messages.append(row);
+        return;
+      }
+      let sources = [];
+      try { sources = JSON.parse(m.sources_json || "[]"); } catch { sources = []; }
+      const ticket = m.ticket_display_number
+        ? { display_number: m.ticket_display_number, status: m.ticket_status || "pending", staff_note: m.ticket_staff_note || "" }
+        : null;
+      renderBot({
+        message_id: m.message_id,
+        feedback: m.feedback || "",
+        answer: m.content,
+        route: m.route,
+        sources: sources,
+        clarification_question: m.clarification_question,
+        ticket: ticket
+      }, { restored: true, timestamp: m.created_at, question: lastUser });
+    });
+    state.lastQuestion = lastUser;
+    $("#chatTitle").textContent = title || firstUser || "历史对话";
+    document.querySelectorAll("#historyList .row-open").forEach((elBtn) => {
+      elBtn.classList.toggle("active", elBtn.dataset.cid === cid);
+    });
+    scrollDown();
+    input.focus();
+  } catch {
+    showToast("打开这段对话失败，请稍后重试。", "err");
+  }
+}
+
+$("#historyPrev").addEventListener("click", () => {
+  state.history.offset = Math.max(0, state.history.offset - PAGE_SIZE);
+  loadConversations();
+});
+$("#historyNext").addEventListener("click", () => {
+  if (state.history.offset + PAGE_SIZE < state.history.total) {
+    state.history.offset += PAGE_SIZE;
+    loadConversations();
+  }
+});
+$("#ticketPrev").addEventListener("click", () => {
+  state.tickets.offset = Math.max(0, state.tickets.offset - PAGE_SIZE);
+  loadTickets();
+});
+$("#ticketNext").addEventListener("click", () => {
+  if (state.tickets.offset + PAGE_SIZE < state.tickets.total) {
+    state.tickets.offset += PAGE_SIZE;
+    loadTickets();
+  }
+});
+$("#lookupForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const box = $("#lookupRes");
+  const num = $("#lookupNum").value.trim().toUpperCase();
+  if (!num) { box.hidden = true; return; }
+  box.hidden = false;
+  box.className = "lookup-res";
+  box.textContent = "查询中…";
+  try {
+    const r = await fetch("/api/ticket-status?number=" + encodeURIComponent(num));
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || "查询失败");
+    box.replaceChildren();
+    box.append(el("strong", null, d.display_number + " · " + (CLIENT_STATE[d.status] || d.status)));
+    box.append(document.createElement("br"), el("span", null, "更新时间：" + fmtTime(d.updated_at || d.created_at)));
+    if (d.staff_note) {
+      box.append(document.createElement("br"), el("span", null, "工作人员备注：" + d.staff_note));
+    }
+  } catch (err) {
+    box.className = "lookup-res err";
+    box.textContent = err.message;
+  }
+});
+
+/* ============ 推荐 ============ */
+$("#recommendForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = $("#recSubmit");
+  const out = $("#recResult");
+  const industry = $("#recIndustry").value.trim();
+  const capability = $("#recCapability").value.trim();
+  const direction = $("#recDirection").value.trim();
+  if (!industry && !capability && !direction) {
+    out.className = "error-box";
+    out.textContent = "请至少填写所属行业、产品/能力或希望对接的方向中的一项。";
+    return;
+  }
+  btn.disabled = true;
+  out.className = "";
+  out.textContent = "正在匹配公开场景…";
+  try {
+    const res = await fetch("/api/recommend", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        role: $("#recRole").value,
+        industry: industry,
+        capability: capability,
+        direction: direction
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "请求失败");
+    out.replaceChildren();
+    if (data.message) out.append(el("p", "hint", data.message));
+    (data.recommendations || []).forEach((item) => {
+      const card = el("div", "rec-card");
+      card.append(el("strong", null, item.title));
+      card.append(el("div", "rec-reason", item.reason || ""));
+      const links = el("div", "rec-links");
+      (item.sources || []).forEach((s) => {
+        if (!s.url) return;
+        const a = el("a", null, "来源：" + (s.title || "未命名") + (s.publisher ? "｜" + s.publisher : ""));
+        a.href = s.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        links.append(a);
+      });
+      if (links.childNodes.length) card.append(links);
+      const ask = el("button", "rec-ask", "就这个方向继续问");
+      ask.type = "button";
+      ask.addEventListener("click", () => {
+        closeDrawer();
+        submitQuestion("我想了解" + item.title + "这个方向具体怎么对接？");
+      });
+      card.append(ask);
+      out.append(card);
+    });
+    if (data.scope_notice) out.append(el("p", "hint", data.scope_notice));
+  } catch (err) {
+    out.className = "error-box";
+    out.textContent = "匹配失败：" + err.message;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+/* ============ 客户端账号登录 / 注册 ============ */
+const authDlg = $("#authDialog");
+let authMode = "login";
+
+function updateAuthUI(username) {
+  const loggedIn = Boolean(username);
+  $("#userPill").hidden = !loggedIn;
+  $("#userPill").textContent = loggedIn ? "👤 " + username : "";
+  $("#btnAuth").hidden = loggedIn;
+  $("#btnLogout").hidden = !loggedIn;
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+  const isReg = mode === "register";
+  $("#authTitle").textContent = isReg ? "注册新账号" : "账号登录";
+  $("#authSubmit").textContent = isReg ? "注册并登录" : "登录";
+  $("#authPass2Wrap").hidden = !isReg;
+  $("#authPass").autocomplete = isReg ? "new-password" : "current-password";
+  $("#authErr").hidden = true;
+  document.querySelectorAll("#authTabs button").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
+}
+
+function openAuthDialog(mode) {
+  setAuthMode(mode || "login");
+  $("#authUser").value = "";
+  $("#authPass").value = "";
+  $("#authPass2").value = "";
+  if (typeof authDlg.showModal === "function") authDlg.showModal();
+  else authDlg.setAttribute("open", "");
+  setTimeout(() => $("#authUser").focus(), 30);
+}
+
+function resetViewAfterAuthChange() {
+  state.cid = null;
+  state.lastQuestion = "";
+  state.renderedIds.clear();
+  setHandoffActive(false);
+  state.history.offset = 0;
+  state.tickets.offset = 0;
+  try { localStorage.removeItem(CID_KEY); } catch {}
+  $("#chatTitle").textContent = "新对话";
+  renderWelcome();
+  if (!$("#panel-history").hidden) {
+    loadTickets();
+    loadConversations();
+  }
+}
+
+$("#btnAuth").addEventListener("click", () => openAuthDialog("login"));
+$("#authCancel").addEventListener("click", () => closeDialog(authDlg));
+authDlg.addEventListener("click", (e) => { if (e.target === authDlg) closeDialog(authDlg); });
+document.querySelectorAll("#authTabs button").forEach((b) => {
+  b.addEventListener("click", () => setAuthMode(b.dataset.mode));
+});
+
+$("#authForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const err = $("#authErr");
+  const btn = $("#authSubmit");
+  const username = $("#authUser").value.trim();
+  const password = $("#authPass").value;
+  if (authMode === "register" && password !== $("#authPass2").value) {
+    err.textContent = "两次输入的密码不一致。";
+    err.hidden = false;
+    return;
+  }
+  err.hidden = true;
+  btn.disabled = true;
+  try {
+    const res = await fetch(authMode === "register" ? "/api/auth/register" : "/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password })
+    });
+    const d = await res.json();
+    if (!res.ok) throw new Error(d.error || "操作失败");
+    closeDialog(authDlg);
+    updateAuthUI(d.username);
+    resetViewAfterAuthChange();
+    showToast((authMode === "register" ? "注册成功，欢迎 " : "欢迎回来，") + d.username, "ok");
+  } catch (ex) {
+    err.textContent = ex.message;
+    err.hidden = false;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$("#btnLogout").addEventListener("click", async () => {
+  try { await fetch("/api/auth/logout", { method: "POST" }); } catch {}
+  updateAuthUI(null);
+  resetViewAfterAuthChange();
+  showToast("已退出登录，当前为匿名访客状态");
+});
+
+async function pollStaffReplies() {
+  if (!state.cid || state.busy || document.hidden) return;
+  try {
+    const r = await fetch("/api/history?view=client&conversation_id=" + encodeURIComponent(state.cid));
+    if (!r.ok) return;
+    const d = await r.json();
+    if (d.handoff_active !== undefined && Boolean(d.handoff_active) !== state.handoffActive) {
+      setHandoffActive(Boolean(d.handoff_active));
+    }
+    let added = 0;
+    (d.messages || []).forEach((m) => {
+      if (m.role === "staff" && m.message_id && !state.renderedIds.has(m.message_id)) {
+        renderStaff(m);
+        added += 1;
+      }
+    });
+    if (added > 0) showToast("收到人工客服新回复", "ok");
+  } catch {}
+}
+setInterval(pollStaffReplies, 3000);
+
+/* ============ 客户端模型 / Agent API 配置 ============ */
+const llmDlg = $("#llmDialog");
+
+function fillClientLlmModal() {
+  const sel = $("#cLlmProvider");
+  sel.replaceChildren();
+  Object.entries(state.llmPresets).forEach(([k, v]) => {
+    const o = document.createElement("option");
+    o.value = k;
+    o.textContent = v.label || k;
+    sel.append(o);
+  });
+  const cfg = state.clientLlm || { enabled: false, provider: "deepseek", protocol: "openai_compat", base_url: "https://api.deepseek.com/v1", model: "deepseek-chat", api_key: "" };
+  $("#cLlmEnabled").checked = Boolean(cfg.enabled);
+  sel.value = cfg.provider || "deepseek";
+  $("#cLlmProtocol").value = cfg.protocol || "openai_compat";
+  $("#cLlmBaseUrl").value = cfg.base_url || "";
+  $("#cLlmModel").value = cfg.model || "";
+  $("#cLlmApiKey").value = cfg.api_key || "";
+  $("#cLlmErr").hidden = true;
+  $("#cLlmOk").hidden = true;
+}
+
+function collectClientLlm() {
+  return {
+    enabled: $("#cLlmEnabled").checked,
+    provider: $("#cLlmProvider").value,
+    protocol: $("#cLlmProtocol").value,
+    base_url: $("#cLlmBaseUrl").value.trim(),
+    model: $("#cLlmModel").value.trim(),
+    api_key: $("#cLlmApiKey").value.trim()
+  };
+}
+
+$("#btnLlm").addEventListener("click", () => {
+  fillClientLlmModal();
+  if (typeof llmDlg.showModal === "function") llmDlg.showModal();
+  else llmDlg.setAttribute("open", "");
+});
+$("#cLlmCancel").addEventListener("click", () => closeDialog(llmDlg));
+llmDlg.addEventListener("click", (e) => { if (e.target === llmDlg) closeDialog(llmDlg); });
+$("#cLlmProvider").addEventListener("change", () => {
+  const p = state.llmPresets[$("#cLlmProvider").value];
+  if (!p) return;
+  $("#cLlmProtocol").value = p.protocol || "openai_compat";
+  $("#cLlmBaseUrl").value = p.base_url || "";
+  $("#cLlmModel").value = p.model || "";
+});
+
+$("#cLlmTest").addEventListener("click", async () => {
+  const err = $("#cLlmErr");
+  const ok = $("#cLlmOk");
+  const btn = $("#cLlmTest");
+  err.hidden = ok.hidden = true;
+  btn.disabled = true;
+  try {
+    const r = await fetch("/api/llm/test", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(collectClientLlm())
+    });
+    const d = await r.json();
+    if (!r.ok || !d.ok) throw new Error(d.error || "连接失败");
+    ok.textContent = "连通成功：" + String(d.reply || "").slice(0, 60);
+    ok.hidden = false;
+  } catch (ex) {
+    err.textContent = "连通失败：" + ex.message;
+    err.hidden = false;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$("#clientLlmForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const err = $("#cLlmErr");
+  err.hidden = true;
+  const cfg = collectClientLlm();
+  if (cfg.enabled) {
+    if (!cfg.base_url) { err.textContent = "启用外部接口时必须填写 Base URL。"; err.hidden = false; return; }
+    if (cfg.provider !== "ollama" && !cfg.api_key) { err.textContent = "启用外部接口时必须填写 API Key。"; err.hidden = false; return; }
+    if (cfg.protocol === "coze" && !cfg.model) { err.textContent = "Coze 平台请在模型栏填写 Bot ID。"; err.hidden = false; return; }
+  }
+  state.clientLlm = cfg;
+  try { localStorage.setItem(LLM_KEY, JSON.stringify(cfg)); } catch {}
+  updateLlmButton();
+  closeDialog(llmDlg);
+  showToast(cfg.enabled ? "已切换至外部模型/Agent 增强回答" : "已切回本地知识库检索引擎", "ok");
+});
+
+/* ============ 启动 ============ */
+async function boot() {
+  renderWelcome();
+  loadClientLlm();
+  try {
+    const lr = await fetch("/api/llm/presets");
+    if (lr.ok) {
+      const ld = await lr.json();
+      state.llmPresets = ld.presets || {};
+      state.serverLlm = ld;
+      updateLlmButton();
+    }
+  } catch {}
+  try {
+    const mr = await fetch("/api/auth/me");
+    if (mr.ok) {
+      const md = await mr.json();
+      updateAuthUI(md.authenticated ? md.username : null);
+    }
+  } catch {}
+  let cid = null;
+  try { cid = localStorage.getItem(CID_KEY); } catch {}
+  if (!cid) return;
+  try {
+    const r = await fetch("/api/history?conversation_id=" + encodeURIComponent(cid));
+    const d = await r.json();
+    if (!r.ok || !(d.messages || []).length) throw new Error();
+    await openConversation(cid, null);
+  } catch {
+    try { localStorage.removeItem(CID_KEY); } catch {}
+    state.cid = null;
+  }
+}
+boot();
+</script>
+</body>
+</html>

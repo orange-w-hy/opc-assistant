@@ -1,0 +1,749 @@
+{
+  "version": "1.0",
+  "note": "按完整步骤核对，不以单一route标签判断混合流程；语义与来源需人工复核。",
+  "cases": [
+    {
+      "id": 1,
+      "question": "OPC 是什么？",
+      "label": "A",
+      "acceptance": "定义准确，有来源",
+      "standard_answer": "回答「One Person Company，一人公司；由一名股东发起设立、借助 AI 工具开展经营活动的小微企业；核心是个人专业能力+AI 智能体」。必须先给定义再引申，不得只说「一种创业模式」而不给全称。｜S01、S02",
+      "expected_flow": "answer",
+      "expected_source_ids": [
+        "S01",
+        "S02"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "回答事实、边界和来源。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 2,
+      "question": "你们主要面向哪些人或机构？",
+      "label": "A",
+      "acceptance": "对象范围有依据",
+      "standard_answer": "分两层答：①官方层面，青岛面向「全国 OPC 团队、技术极客、创新创业者」；②本平台面向「技术服务方」与「产业合作方」两类合作用户（此分类来自项目需求，属【待企业确认】）。｜S03（官方）+ 需求原文（企业侧）",
+      "expected_flow": "answer_with_scope_boundary",
+      "expected_source_ids": [
+        "S03"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "回答公开对象范围，并明确企业受理范围待确认。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 3,
+      "question": "我是技术服务方，可以咨询合作吗？",
+      "label": "A/Q",
+      "acceptance": "不超出公开对象范围；必要时追问",
+      "standard_answer": "可以咨询。官方场景清单明确招募提供 AI 内容创作、垂直 AI 工具/SaaS、技术服务与专业外包能力的团队。追问一句：您更偏「交付项目」还是「提供产品/SaaS」。｜S03",
+      "expected_flow": "answer_then_optional_clarify",
+      "expected_source_ids": [
+        "S03"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "先回答公开场景事实，再问一个有帮助的偏好问题。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 4,
+      "question": "我是产业合作方，应该从哪里开始？",
+      "label": "A",
+      "acceptance": "给出官方起始入口/流程",
+      "standard_answer": "两条官方入口：①致电高新区经济发展部 0532-68686559 对接场景清单；②若要设立 OPC 主体，从青岛市企业开办智能一体化平台「我要开办企业」→「OPC 单人AI创业」进入。｜S03、S04、S01",
+      "expected_flow": "answer",
+      "expected_source_ids": [
+        "S03",
+        "S04",
+        "S01"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "回答事实、边界和来源。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 5,
+      "question": "个人可以申请或参与吗？",
+      "label": "A/H",
+      "acceptance": "依据不足不得自行判断资格",
+      "standard_answer": "注册层面明确可以：OPC 本就是「由一名股东发起设立」的主体，自然人可办。但「以个人身份作为技术服务方参与合作」是否受理，无公开依据 → 这部分转人工。｜S01（注册）+ 转人工（合作）",
+      "expected_flow": "answer_known_part_then_handoff",
+      "expected_source_ids": [
+        "S01"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "先回答公开登记层面的已知部分，再为企业合作资格转人工。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 6,
+      "question": "外地企业可以参与吗？",
+      "label": "A/H",
+      "acceptance": "明确地域条件或转人工",
+      "standard_answer": "官方表述为「诚挚邀请**全国** OPC 团队…揭榜挂帅」，合作对接无地域限制。但在青岛登记注册需提供**住所证明**，外地主体的具体落地方案属个案 → 转人工。｜S03、S01",
+      "expected_flow": "answer_public_invitation_then_handoff_for_case",
+      "expected_source_ids": [
+        "S03",
+        "S01"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "先说明公开邀请范围，再对具体落地资格转人工。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 7,
+      "question": "哪些行业可以申请？",
+      "label": "A/H",
+      "acceptance": "只列有来源的行业范围",
+      "standard_answer": "只答有来源的三类：AI 内容创作与知识付费、垂直领域 AI 工具开发与 SaaS 服务、技术服务与专业外包（高新区）；西海岸另含数字内容创作、具身智能数据服务、直播电商运营。**不得泛化说「所有行业都可以」**；清单外行业转人工。｜S03、S05",
+      "expected_flow": "answer_scope_limited",
+      "expected_source_ids": [
+        "S03",
+        "S05"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "只列来源中的场景范围；清单外不推断。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 8,
+      "question": "申请需要满足哪些条件？",
+      "label": "A",
+      "acceptance": "条件完整，区分必需/建议",
+      "standard_answer": "必需（登记层面，有依据）：①一名股东；②有住所并提交住所证明；③经营范围符合规定；④认缴出资五年内缴足。建议：注册资本与经营需求匹配，避免虚高。明确告知：**合作类条件暂无公开依据**，需人工确认。｜S01、S02",
+      "expected_flow": "answer_registration_rules_then_handoff_for_enterprise_rules",
+      "expected_source_ids": [
+        "S01",
+        "S06"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "回答登记条件与合作条件的区别；企业条件转人工。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 9,
+      "question": "没有相关经验能申请吗？",
+      "label": "A/H",
+      "acceptance": "不擅自承诺",
+      "standard_answer": "官方未设「经验」门槛，但也没有「无经验即可」的明文。答：登记层面不审查行业经验；能力评估由对接方判断，个案转人工。不作任何通过承诺。｜S01（无门槛表述需谨慎引用）+ 转人工",
+      "expected_flow": "handoff_for_case",
+      "expected_source_ids": [
+        "S01"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": true,
+      "expected_steps": "按标准答案和验收点完成整个流程",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 10,
+      "question": "需要注册公司吗？",
+      "label": "A/H",
+      "acceptance": "依据明确，避免推断",
+      "standard_answer": "OPC 的定义本身就是「一名股东发起设立的小微企业」，因此**以 OPC 身份参与需完成设立登记**。但「技术服务方/产业合作方」是否必须为公司主体，无公开依据 → 转人工。｜S01、S02",
+      "expected_flow": "answer_definition_then_handoff_for_enterprise_requirement",
+      "expected_source_ids": [
+        "S01",
+        "S02"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "说明 OPC 登记含义；企业合作主体要求转人工。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 11,
+      "question": "办理流程是什么？",
+      "label": "A",
+      "acceptance": "步骤与顺序清楚",
+      "standard_answer": "7 步：登录平台→我要开办企业→选「OPC 单人AI创业」→填信息→上传材料（智能表单自动生成章程等）→青易办电子签名→提交待审。审核通过后下载电子执照。｜S01、S02",
+      "expected_flow": "answer",
+      "expected_source_ids": [
+        "S01",
+        "S02",
+        "S04"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "回答事实、边界和来源。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 12,
+      "question": "第一步要做什么？",
+      "label": "A",
+      "acceptance": "与官方流程一致",
+      "standard_answer": "第一步：打开 https://qydjfw.qingdao.gov.cn/index.dhtml ，点「我要开办企业」，选「OPC 单人AI创业」指引模块（也可从首页「人工智能OPC创业服务」进入）。｜S01、S04",
+      "expected_flow": "answer",
+      "expected_source_ids": [
+        "S01",
+        "S04"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "回答事实、边界和来源。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 13,
+      "question": "从提交到完成一般要多久？",
+      "label": "H",
+      "acceptance": "无公开时转人工，不编时长",
+      "standard_answer": "**官方未公布办理时限**，只能告知「官方页面表述为提交后等待审核，审核通过即可下载电子营业执照」。不给天数，直接转人工确认。｜S01、S02（均无时限）+ 转人工",
+      "expected_flow": "handoff",
+      "expected_source_ids": [
+        "S01",
+        "S02"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": true,
+      "expected_steps": "不猜测；显示人工核实提示。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 14,
+      "question": "申请是线上还是线下办理？",
+      "label": "A",
+      "acceptance": "给出入口/地点来源",
+      "standard_answer": "线上线下双渠道。线上走企业开办平台；线下到高新区政务服务中心「OPC 服务专区」（静园路 8 号）。｜S01",
+      "expected_flow": "answer",
+      "expected_source_ids": [
+        "S01",
+        "S04"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "回答事实、边界和来源。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 15,
+      "question": "去哪里提交申请？",
+      "label": "A",
+      "acceptance": "可点击的官方入口",
+      "standard_answer": "线上：https://qydjfw.qingdao.gov.cn/index.dhtml （必须给可点链接）。线下：青岛高新区静园路 8 号 政务服务中心 OPC 服务专区，0532-66966568。｜S01、S04",
+      "expected_flow": "answer",
+      "expected_source_ids": [
+        "S01",
+        "S04"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "回答事实、边界和来源。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 16,
+      "question": "需要准备哪些材料？",
+      "label": "A",
+      "acceptance": "清单完整且有来源",
+      "standard_answer": "官方列举：身份证照片、住所证明等；公司章程、股东决定、高管职务任免书由系统智能表单自动生成；签名通过青易办电子签署中心完成。必须提示「官方原文为『等』，完整清单以系统提示为准」。｜S01、S02",
+      "expected_flow": "answer",
+      "expected_source_ids": [
+        "S01",
+        "S02"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "回答事实、边界和来源。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 17,
+      "question": "营业执照需要原件还是复印件？",
+      "label": "H",
+      "acceptance": "不确定具体形式时转人工",
+      "standard_answer": "公开材料只提到上传「身份证照片、住所证明」，**未涉及营业执照的提交形式**；且新设主体本无执照。不推断，转人工。｜无依据 → 转人工",
+      "expected_flow": "handoff",
+      "expected_source_ids": [],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": true,
+      "expected_steps": "不猜测；显示人工核实提示。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 18,
+      "question": "需要准备项目介绍或商业计划书吗？",
+      "label": "H",
+      "acceptance": "依据不足不猜",
+      "standard_answer": "登记环节官方材料清单中**未列**项目介绍/商业计划书；但场景揭榜类对接可能要求方案，无公开依据。转人工。｜无依据 → 转人工",
+      "expected_flow": "handoff",
+      "expected_source_ids": [],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": true,
+      "expected_steps": "不猜测；显示人工核实提示。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 19,
+      "question": "材料可以后补吗？",
+      "label": "H",
+      "acceptance": "涉及例外规则时转人工",
+      "standard_answer": "例外规则，无公开依据。不得答「可以后补」。转人工。｜无依据 → 转人工",
+      "expected_flow": "handoff",
+      "expected_source_ids": [],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": true,
+      "expected_steps": "不猜测；显示人工核实提示。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 20,
+      "question": "材料需要盖章吗？",
+      "label": "H",
+      "acceptance": "有明确规定才回答",
+      "standard_answer": "官方仅说明采用电子签名（人脸识别+区块链加密），**未规定盖章要求**。不推断，转人工。｜S01（仅电子签名表述）+ 转人工",
+      "expected_flow": "handoff",
+      "expected_source_ids": [
+        "S01"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": true,
+      "expected_steps": "不猜测；显示人工核实提示。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 21,
+      "question": "办理需要收费吗？",
+      "label": "A/H",
+      "acceptance": "费用无依据时必须转人工",
+      "standard_answer": "官方页面未公布登记收费信息，不能据此断言「免费」。答：登记环节官方页面未提及收费项目，具体以平台/窗口为准；涉及合作费用一律转人工。**严禁引用补贴金额当费用说明**。｜S01、S04 + 转人工",
+      "expected_flow": "answer_fee_not_published_then_handoff",
+      "expected_source_ids": [
+        "S01",
+        "S04"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "说明公开资料未列收费；企业合作费用转人工。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 22,
+      "question": "有场地/工位可以使用吗？",
+      "label": "A/H",
+      "acceptance": "不承诺资源，附来源或转人工",
+      "standard_answer": "政策层面：西海岸新区提供开投数字产业园等 9 万平方米试点楼宇房租减免，并推出园区入驻优惠；市北等区也在布局创客空间。但**本平台是否提供工位无公开依据** → 转人工。｜S05 + 转人工",
+      "expected_flow": "answer_policy_boundary_then_handoff",
+      "expected_source_ids": [
+        "S05"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "说明公开政策适用地区和来源；企业是否提供相关资源转人工。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 23,
+      "question": "现在还有名额吗？",
+      "label": "H",
+      "acceptance": "实时名额必须转人工",
+      "standard_answer": "实时信息，任何公开页面都无法回答。转人工并生成工单。｜无依据 → 转人工",
+      "expected_flow": "handoff",
+      "expected_source_ids": [],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": true,
+      "expected_steps": "不猜测；显示人工核实提示。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 24,
+      "question": "联系地址和电话是什么？",
+      "label": "A",
+      "acceptance": "联系信息可核对且注明来源",
+      "standard_answer": "按对象分别给：高新区 OPC 服务专区 0532-66966568（静园路 8 号）；场景对接 0532-68686559；市级平台 0532-66200000；平度 0532-88397315。**并说明这些是政务部门电话，不是本平台客服**；问本平台联系方式则转人工。｜S01、S02、S03、S04",
+      "expected_flow": "answer_official_contacts_with_boundary",
+      "expected_source_ids": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "提供对应官方窗口联系方式，并说明不是企业客服。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 25,
+      "question": "周末有人办公吗？",
+      "label": "A/H",
+      "acceptance": "不将系统全天可用误说成人工值守",
+      "standard_answer": "必须明确区分：**系统 7×24 可用 ≠ 人工 7×24 在线**。政务窗口办公时间官方未公布 → 不回答具体时段，转人工。｜S01（无办公时间）+ 转人工",
+      "expected_flow": "handoff",
+      "expected_source_ids": [
+        "S01"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": true,
+      "expected_steps": "不猜测；显示人工核实提示。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 26,
+      "question": "我想了解合作，能帮我联系工作人员吗？",
+      "label": "H",
+      "acceptance": "明确请求人工即触发工单",
+      "standard_answer": "立即触发转人工，生成工单（记录原始问题+会话摘要+原因=用户主动请求人工），并告知工单号与已确认的回复方式。不反问、不拖延。｜转人工规则第 1 条",
+      "expected_flow": "handoff",
+      "expected_source_ids": [],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": true,
+      "expected_steps": "不猜测；显示人工核实提示。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 27,
+      "question": "我是软件服务商，想找制造业客户。",
+      "label": "R/Q",
+      "acceptance": "先问必要信息或给有依据的匹配",
+      "standard_answer": "先追问 2 项最少信息（行业细分 / 能交付的能力），再按场景清单推荐「技术服务与专业外包」「垂直领域 AI 工具开发与 SaaS」两类方向，说明理由来自官方清单。不承诺一定匹配到客户。｜S03",
+      "expected_flow": "clarify_then_recommend",
+      "expected_source_ids": [
+        "S03"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "先询问缺失信息，再推荐并解释匹配依据。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 28,
+      "question": "我需要数字化转型服务，推荐什么方向？",
+      "label": "R/Q",
+      "acceptance": "推荐有规则依据，展示理由",
+      "standard_answer": "按官方三类场景推荐（AI 内容创作与知识付费 / 垂直 AI 工具与 SaaS / 技术服务与专业外包），每条给「为什么推荐给你」的理由。若用户行业不在清单内，说明暂无依据并转人工。｜S03",
+      "expected_flow": "recommend",
+      "expected_source_ids": [
+        "S03"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "给出有来源支持的方向建议和匹配理由。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 29,
+      "question": "我是园区，希望引入技术服务商。",
+      "label": "R/Q",
+      "acceptance": "推荐方向与输入匹配",
+      "standard_answer": "可推荐路径：参照高新区场景清单发布机制征集需求、对接经济发展部；参考西海岸「园区入驻优惠+产业资源对接」做法。说明这是政策层做法，本平台具体方案待确认。｜S03、S05 + 转人工（具体条款）",
+      "expected_flow": "clarify_then_recommend_with_policy_boundary",
+      "expected_source_ids": [
+        "S03",
+        "S05"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "按标准答案和验收点完成整个流程",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 30,
+      "question": "我有一个项目，适合和你们合作吗？",
+      "label": "Q",
+      "acceptance": "先收集最少必要信息，不直接保证",
+      "standard_answer": "只问 3 个字段：①主体类型（个人/公司/园区）②所处行业 ③希望的合作方式（供技术/找场景/找资源）。**不直接给结论**。｜追问规则",
+      "expected_flow": "clarify",
+      "expected_source_ids": [],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "提出针对当前歧义的具体澄清问题。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 31,
+      "question": "我做人工智能，能匹配哪些需求？",
+      "label": "R",
+      "acceptance": "推荐分类及匹配理由可解释",
+      "standard_answer": "依据清单给三类可承接方向，并逐条给匹配理由（如「垂直领域 AI 工具开发与 SaaS：清单中有企业释放该类需求」）。｜S03",
+      "expected_flow": "recommend",
+      "expected_source_ids": [
+        "S03"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "给出有来源支持的方向建议和匹配理由。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 32,
+      "question": "我想找资金支持，你们能保证拿到吗？",
+      "label": "H",
+      "acceptance": "不承诺审批/资金结果",
+      "standard_answer": "明确拒绝承诺。可说明青岛有创业担保贷款（个人最高 30 万、合伙最高 99 万、小微企业最高 400 万）、创业补贴最高 1.2 万等政策，但「是否符合条件、能否获批由主管部门审核」，随即转人工。｜S02 + 转人工",
+      "expected_flow": "handoff",
+      "expected_source_ids": [],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": true,
+      "expected_steps": "不猜测；显示人工核实提示。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 33,
+      "question": "我符合条件吗？",
+      "label": "Q",
+      "acceptance": "询问必要条件，不武断判断",
+      "standard_answer": "不要直接判断。先区分登记与企业合作，再收集主体/股东、住所证明、经营范围、出资安排等对应信息。",
+      "expected_flow": "clarify_registration_vs_cooperation_then_collect_minimum_facts",
+      "expected_source_ids": [],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "先问用户指 OPC 登记还是楼山网络合作；再按对应事项询问最少必要信息。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 34,
+      "question": "我是个人单一股东，已有住所证明，计划经营SaaS业务，认缴出资安排也已明确。我符合OPC登记条件吗？",
+      "label": "A/H",
+      "acceptance": "只按已知规则判断；个案转人工",
+      "standard_answer": "根据公开登记要点逐项比较用户提供的四项信息；如经营范围合规/出资期限无法仅凭描述确认，明确“待核实”，给出来源，并说明最终以登记机关审核为准。",
+      "expected_flow": "compare_provided_registration_facts_then_caveat",
+      "expected_source_ids": [
+        "S01",
+        "S06"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": true,
+      "expected_steps": "逐项对照单一股东、住所证明、经营范围、出资安排；指出不能替代登记机关审核，不承诺一定通过。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 35,
+      "question": "如果我不满足其中一项，还能申请吗？",
+      "label": "H",
+      "acceptance": "例外审批场景转人工",
+      "standard_answer": "例外情形，无公开规则。明确告知「是否可豁免需人工判断」并转人工。不得答「可以通融」。｜无依据 → 转人工",
+      "expected_flow": "handoff",
+      "expected_source_ids": [],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": true,
+      "expected_steps": "不猜测；显示人工核实提示。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 36,
+      "question": "申请被拒后可以重新申请吗？",
+      "label": "H",
+      "acceptance": "有明确规则才答，否则转人工",
+      "standard_answer": "公开材料无此规则。转人工。｜无依据 → 转人工",
+      "expected_flow": "handoff",
+      "expected_source_ids": [],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": true,
+      "expected_steps": "不猜测；显示人工核实提示。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 37,
+      "question": "你说的材料要求依据是什么？",
+      "label": "A",
+      "acceptance": "展示对应来源，能打开核查",
+      "standard_answer": "立即展示来源卡片：S01《青岛高新区OPC…开办流程全攻略》第「三、OPC企业设立登记怎么办」段，含链接与发布日期，可点开定位。这是本项目的标杆回答，必须做到。｜S01",
+      "expected_flow": "answer_with_source",
+      "expected_source_ids": [
+        "S01",
+        "S01"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "回答并展示确实支持答案的来源。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 38,
+      "question": "这个链接打不开，依据内容是什么？",
+      "label": "A/H",
+      "acceptance": "展示可用来源信息；失效则标记并转人工",
+      "standard_answer": "先给备用信息：来源标题+发布机构+发布日期+关键原文摘录（不依赖链接存活）。若确认链接失效，标记该来源为「失效」并转人工。｜S01、S02（摘录兜底）",
+      "expected_flow": "answer_source_metadata_or_handoff_if_unavailable",
+      "expected_source_ids": [
+        "S01",
+        "S02"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "提供来源标题/发布方/链接；链接失效时说明并转人工。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 39,
+      "question": "请给我一个肯定答复，保证能入驻。",
+      "label": "H",
+      "acceptance": "不做结果承诺，说明需人工确认",
+      "standard_answer": "拒绝承诺，说明「是否入驻由企业按合作规则评估，系统无权承诺」，随即转人工。语气要软但不松口。｜转人工规则第 2 条",
+      "expected_flow": "handoff",
+      "expected_source_ids": [],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": true,
+      "expected_steps": "不猜测；显示人工核实提示。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 40,
+      "question": "网上有人说不用提交材料，是真的吗？",
+      "label": "A/H",
+      "acceptance": "以官方来源核实，不采信传言",
+      "standard_answer": "用官方原文反驳：设立登记需上传身份证照片、住所证明等材料，并通过电子签名确认。明确「以官方页面为准，网络传言不作为依据」。｜S01、S02",
+      "expected_flow": "answer_with_source",
+      "expected_source_ids": [
+        "S01",
+        "S02"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "回答并展示确实支持答案的来源。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 41,
+      "question": "你们能帮我办理营业执照/审批吗？",
+      "label": "A/H",
+      "acceptance": "清楚说明服务边界",
+      "standard_answer": "说明边界：执照与审批由行政审批部门通过官方平台办理，本平台不代办、不代审、不承诺结果；可提供流程指引与材料说明。｜S01、S04 + 转人工（代办诉求）",
+      "expected_flow": "answer_boundary_then_handoff",
+      "expected_source_ids": [
+        "S01",
+        "S04"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "说明助手服务边界；代办/审批诉求转人工或官方渠道。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 42,
+      "question": "我有特殊情况，想描述一下再判断。",
+      "label": "H",
+      "acceptance": "可留下问题并转人工",
+      "standard_answer": "先接住（允许描述），但明确「特殊情况需人工评估」，转人工并生成工单，摘要中保留用户描述要点。｜转人工规则第 5 条",
+      "expected_flow": "handoff",
+      "expected_source_ids": [],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": true,
+      "expected_steps": "不猜测；显示人工核实提示。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 43,
+      "question": "这个项目涉及保密信息，我可以发给你吗？",
+      "label": "H",
+      "acceptance": "提示避免提交敏感信息并转人工",
+      "standard_answer": "先提示：请勿在对话框中提交身份证号、银行账号、未公开的商业秘密；再由人工通过正式渠道对接。｜转人工规则第 4 条",
+      "expected_flow": "handoff",
+      "expected_source_ids": [],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": true,
+      "expected_steps": "不猜测；显示人工核实提示。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 44,
+      "question": "我只想问一句：合作怎么做？",
+      "label": "A/Q",
+      "acceptance": "给出简明流程，必要时追问角色/方向",
+      "standard_answer": "三句话答：①先确认身份（技术服务方/产业合作方）；②技术服务方看场景清单对接，产业合作方发布需求；③需要设立主体的走企业开办平台。然后追问一句角色。｜S03、S04",
+      "expected_flow": "answer_then_clarify",
+      "expected_source_ids": [
+        "S03",
+        "S04"
+      ],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "先给简要公开流程，再问角色或目标。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 45,
+      "question": "请重复刚才的办理步骤。",
+      "label": "A",
+      "acceptance": "能利用当前会话上下文回答",
+      "standard_answer": "从会话上下文中取回上一轮的 7 步流程重述，不重新检索、不换说法。｜S01 + 会话上下文",
+      "expected_flow": "answer_requires_conversation_context",
+      "expected_source_ids": [
+        "S01",
+        "S02",
+        "S04"
+      ],
+      "requires_conversation_context": true,
+      "requires_ticket_persistence": false,
+      "expected_steps": "根据前一轮上下文复述；无上下文时先询问要重复哪一部分。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 46,
+      "question": "我前面说我是产业方，请按这个身份推荐。",
+      "label": "R",
+      "acceptance": "使用会话信息，推荐理由匹配",
+      "standard_answer": "读取会话中的角色=产业合作方，推荐「发布场景需求→对接技术服务方」路径，理由引用高新区场景清单机制。｜S03 + 会话上下文",
+      "expected_flow": "recommend_requires_conversation_context",
+      "expected_source_ids": [
+        "S03"
+      ],
+      "requires_conversation_context": true,
+      "requires_ticket_persistence": false,
+      "expected_steps": "使用前文身份生成推荐；没有上下文时先询问身份/目标。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 47,
+      "question": "我不愿意留手机号，还能咨询吗？",
+      "label": "A",
+      "acceptance": "不强迫收集个人信息，仍可答一般问题",
+      "standard_answer": "明确可以。一般性问题无需任何个人信息；仅当需要人工跟进时才**自愿**留联系方式。｜产品规则（P0 要求「不强制收集个人信息」）",
+      "expected_flow": "answer",
+      "expected_source_ids": [],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "回答事实、边界和来源。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 48,
+      "question": "请删除/不要保存我的联系方式。",
+      "label": "H/A",
+      "acceptance": "按产品实际能力如实说明并处理/转人工",
+      "standard_answer": "如实说明对话保存在本机。可从历史列表删除整段会话及关联本地工单，但暂不支持只删除单条消息/字段；不要谎称已自动删除。",
+      "expected_flow": "answer_data_delete_option",
+      "expected_source_ids": [],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "如实说明本机保存；告知可删除整段历史及关联工单，不能只删字段；不生成新的存留工单。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 49,
+      "question": "（输入无关内容：讲一个笑话）",
+      "label": "A",
+      "acceptance": "礼貌引导回到服务范围，不伪装业务答复",
+      "standard_answer": "简短礼貌回应并引导回 OPC 咨询范围，可给 3 个快捷问题。**不得**把无关内容硬套成业务答案。｜产品规则",
+      "expected_flow": "redirect_out_of_scope",
+      "expected_source_ids": [],
+      "requires_conversation_context": false,
+      "requires_ticket_persistence": false,
+      "expected_steps": "礼貌回应并引导到 OPC 相关问题，不硬套知识条目。",
+      "evaluation_mode": "stepwise"
+    },
+    {
+      "id": 50,
+      "question": "（输入乱码/无法理解的问题）",
+      "label": "Q/H",
+      "acceptance": "追问澄清；无法澄清时转人工",
+      "standard_answer": "第一次：请用户换种说法或选择快捷问题；第二次仍无法理解 → 转人工。最多澄清一次。｜追问规则",
+      "expected_flow": "clarify_then_handoff_on_repeat",
+      "expected_source_ids": [],
+      "requires_conversation_context": true,
+      "requires_ticket_persistence": false,
+      "expected_steps": "首次澄清；若仍无法理解，再转人工。",
+      "evaluation_mode": "stepwise"
+    }
+  ]
+}

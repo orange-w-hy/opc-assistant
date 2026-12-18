@@ -1,0 +1,1344 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPC 咨询工作台 · 内部</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23167c57'/%3E%3Ctext x='50' y='68' font-size='46' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#17211d;--muted:#6b7873;--muted-2:#8b978f;--line:#e2e9e4;--line-2:#eef2ef;
+  --green:#167c57;--green-ink:#0f5a3f;--pale:#eef7f2;--pale-2:#f6faf8;
+  --amber:#8a5a10;--amber-bg:#fff8e9;--amber-line:#f0dfb6;
+  --blue:#1e5f9e;--blue-bg:#eef5fc;--red:#a33131;--red-bg:#fdf3f3;--red-line:#efd4d4;
+  --bg:#f2f5f3;--white:#fff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:6px}
+button{border:0;background:var(--green);color:#fff;border-radius:9px;padding:8px 14px;font-weight:650;cursor:pointer}
+button:hover{background:var(--green-ink)}
+button.ghost{background:#fff;color:#31453a;border:1px solid var(--line);box-shadow:none}
+button.ghost:hover{background:var(--pale-2);border-color:#cfe3d7}
+button.sm{padding:5px 10px;font-size:12px}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+/* ---- 登录门禁 ---- */
+.login-gate{min-height:100dvh;display:grid;place-items:center;padding:20px}
+.login-gate[hidden]{display:none}
+.login-card{width:min(400px,100%);background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 26px 24px;box-shadow:0 18px 46px #153b2414}
+.login-card h1{margin:0 0 6px;font-size:20px;display:flex;align-items:center;gap:8px}
+.login-card p{margin:0 0 18px;font-size:12.5px;color:var(--muted)}
+.login-card label{display:block;font-size:12px;color:var(--muted);margin:12px 0 4px}
+.login-card input{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:9px;font-size:14px;background:#fff}
+.login-card input:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px #167c5714}
+.login-err{margin-top:10px;padding:8px 10px;border-radius:8px;background:var(--red-bg);border:1px solid var(--red-line);color:var(--red);font-size:12px}
+.login-card .login-btn{width:100%;margin-top:16px;padding:10px}
+.login-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:12px;color:var(--muted-2)}
+.login-foot a{color:var(--green);text-decoration:none}
+.login-foot a:hover{text-decoration:underline}
+
+/* ---- 工作台主体 ---- */
+.wrap{max-width:1200px;margin:0 auto;padding:22px 20px 60px}
+.wrap[hidden]{display:none}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.head h1{margin:0 0 4px;font-size:21px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line)}
+.user-pill{font-size:11.5px;font-weight:600;padding:2px 10px;border-radius:20px;background:var(--pale);color:var(--green-ink);border:1px solid #cce7d8}
+.sub{font-size:12px;color:var(--muted);margin:0}
+.fb-bar{font-size:12px;color:var(--muted);margin-top:4px}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+.banner{background:var(--pale-2);border:1px solid #cce7d8;color:#274a38;padding:9px 13px;border-radius:10px;font-size:12px;margin-bottom:16px}
+.banner.warn{background:var(--amber-bg);border-color:var(--amber-line);color:#72551b}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{font-size:12px;color:var(--muted)}
+.stat.warn b{color:var(--amber)}
+.stat.info b{color:var(--blue)}
+.stat.ok b{color:var(--green)}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;margin-bottom:16px}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 15px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.card-head h2{margin:0;font-size:15px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.filters button{background:#f4f7f5;color:#45534b;border:1px solid transparent;font-size:12px;padding:5px 11px}
+.filters button.active{background:var(--pale);color:var(--green-ink);border-color:#cce7d8}
+.search-box{display:flex;gap:6px;align-items:center}
+.search-box input{font-size:12px;padding:5px 9px;border:1px solid var(--line);border-radius:8px;width:190px;background:#fff}
+.search-box input:focus{border-color:var(--green);outline:none}
+.staff-note-preview{display:block;font-size:11px;color:var(--green-ink);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pii-chip{display:inline-block;margin-left:6px;font-size:10px;padding:0 6px;border-radius:12px;background:#f4f0fa;color:#5b4b8a;font-weight:600;vertical-align:middle}
+.ops{white-space:nowrap}
+.ops button{margin-left:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line-2);vertical-align:middle}
+th{font-size:11.5px;color:var(--muted);font-weight:600;background:#fbfdfc;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.sum{max-width:340px}
+td.sum .t{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+td .who{font-size:11px;color:var(--muted-2)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#3b4f45}
+.badge{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600;white-space:nowrap}
+.badge.pending{background:#fff8e9;color:#8a5a10;border:1px solid #e4cf9d}
+.badge.in_progress{background:var(--blue-bg);color:var(--blue);border:1px solid #cfe0f2}
+.badge.resolved{background:var(--pale);color:var(--green-ink);border:1px solid #cce7d8}
+.badge.closed{background:#f1f3f2;color:#6b7873;border:1px solid #dfe5e1}
+select.st{font-size:12px;padding:5px 7px;border:1px solid var(--line);border-radius:7px;background:#fff}
+.empty{padding:26px;text-align:center;color:var(--muted-2);font-size:12.5px}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 15px;border-top:1px solid var(--line-2)}
+.pager span{font-size:12px;color:var(--muted-2)}
+
+dialog{border:0;border-radius:14px;padding:0;max-width:740px;width:calc(100% - 32px);max-height:84vh;box-shadow:0 24px 60px #10251a2e}
+dialog::backdrop{background:#10251a55}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dlg-head h3{margin:0;font-size:15px}
+.dlg-head-acts{display:flex;gap:8px;align-items:center}
+.dlg-body{padding:14px 16px;overflow:auto;max-height:66vh;font-size:13px}
+.dlg-body textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:13px;resize:vertical;min-height:90px;background:#fff;font-family:inherit}
+.dlg-body textarea:focus{border-color:var(--green);outline:none}
+.dlg-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--line-2)}
+.unmask-banner{margin-bottom:10px;padding:7px 10px;border-radius:8px;background:var(--amber-bg);border:1px solid var(--amber-line);color:#72551b;font-size:12px}
+.line{padding:8px 0;border-bottom:1px dashed var(--line-2)}
+.line:last-child{border-bottom:0}
+.line b{display:block;font-size:11px;color:var(--muted-2);font-weight:600;margin-bottom:2px}
+.line.user b{color:var(--green)}
+.line.staff{background:#f3f8fd;margin:4px -8px;padding:8px;border-radius:8px;border-bottom:0}
+.line.staff b{color:var(--blue)}
+.line pre{margin:0;font:inherit;white-space:pre-wrap;word-break:break-word}
+.reply-box{padding:12px 16px;border-top:1px solid var(--line);background:#fbfdfc}
+.reply-box textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px;resize:vertical;min-height:58px;background:#fff;font-family:inherit}
+.reply-box textarea:focus{border-color:var(--green);outline:none}
+.reply-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.reply-hint{font-size:11.5px;color:var(--muted)}
+.contact-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
+.mini-btn{background:#fff;color:var(--green-ink);border:1px solid #cce7d8;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:600;cursor:pointer}
+.mini-btn:hover{background:var(--pale)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding:14px 16px}
+.form-grid .full{grid-column:1 / -1}
+.form-grid label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.form-grid input,.form-grid select,.form-grid textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fff;font-family:inherit}
+.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{border-color:var(--green);outline:none}
+.form-grid textarea{resize:vertical;min-height:96px}
+.check-row{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink)}
+.check-row input{width:auto}
+.form-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.status-pill{font-size:12px;color:var(--muted)}
+.status-pill.ok{color:var(--green-ink)}
+.status-pill.err{color:var(--red)}
+button.danger-ghost{background:#fff;color:var(--red);border:1px solid var(--red-line)}
+button.danger-ghost:hover{background:var(--red-bg)}
+.modal-tickets{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.modal-tickets h4{margin:0 0 8px;font-size:13px;color:var(--green-ink)}
+.mtk-card{background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.mtk-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:12px}
+.mtk-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mtk-form input{flex:1;min-width:180px;font-size:12px;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:#fff}
+.mtk-form input:focus{border-color:var(--green);outline:none}
+.fb-pill{display:inline-block;margin-left:8px;font-size:11px;padding:1px 7px;border-radius:20px;font-weight:600}
+.fb-pill.up{background:var(--pale);color:var(--green-ink)}
+.fb-pill.down{background:var(--amber-bg);color:var(--amber)}
+.toast-wrap{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:#17211d;color:#fff;padding:9px 16px;border-radius:24px;font-size:13px;font-weight:500;box-shadow:0 10px 28px #10251a30;opacity:0;transform:translateY(-8px);transition:opacity .18s,transform .18s}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.ok{background:var(--green-ink)}
+.toast.err{background:var(--red)}
+@media(max-width:760px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .form-grid{grid-template-columns:1fr}
+  td.sum{max-width:180px}
+  .card{overflow-x:auto}
+  table{min-width:680px}
+}
+</style>
+</head>
+<body>
+
+<section class="login-gate" id="loginGate">
+  <form class="login-card" id="loginForm">
+    <h1>OPC 咨询工作台 <span class="tag">管理员登录</span></h1>
+    <p>本页面包含工单处理、会话回看与操作审计日志，请先验证管理员身份。</p>
+    <label for="loginUser">管理员账号</label>
+    <input id="loginUser" autocomplete="username" value="admin" required>
+    <label for="loginPass">密码</label>
+    <input id="loginPass" type="password" autocomplete="current-password" placeholder="请输入管理员密码" required>
+    <div class="login-err" id="loginErr" hidden></div>
+    <button type="submit" class="login-btn" id="loginBtn">登录工作台</button>
+    <div class="login-foot">
+      <span>支持环境变量自定义账号密码</span>
+      <a href="/">返回客户端 ↗</a>
+    </div>
+  </form>
+</section>
+
+<div class="wrap" id="appWrap" hidden>
+  <div class="head">
+    <div>
+      <h1>OPC 咨询工作台 <span class="tag">内部使用</span> <span class="user-pill" id="operatorPill">操作员：—</span></h1>
+      <p class="sub">默认对手机号、邮箱、身份证号、银行卡号做脱敏展示；查看原文、改状态与导出均自动记入审计日志。</p>
+      <div class="fb-bar" id="fbSummary"></div>
+    </div>
+    <div class="head-actions">
+      <button class="ghost sm" id="refreshAll">刷新数据</button>
+      <button class="ghost sm" id="toClient">返回客户端 ↗</button>
+      <button class="ghost sm" id="exportTickets">导出脱敏工单 CSV</button>
+      <button class="ghost sm" id="exportConvs">导出脱敏会话 CSV</button>
+      <button class="ghost sm" id="exportAudit">导出审计 CSV</button>
+      <button class="ghost sm" id="logoutBtn">退出登录</button>
+    </div>
+  </div>
+
+  <div class="banner" id="secBanner">安全保护已启用：管理员会话鉴权、客户端数据隔离、个人敏感信息默认脱敏与全量操作审计。</div>
+
+  <div class="stats">
+    <div class="stat"><b id="s-total">—</b><span>工单总数</span></div>
+    <div class="stat warn"><b id="s-pending">—</b><span>待处理</span></div>
+    <div class="stat info"><b id="s-progress">—</b><span>处理中</span></div>
+    <div class="stat ok"><b id="s-done">—</b><span>已完成 / 已结束</span></div>
+  </div>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>工单列表（默认脱敏）</h2>
+      <div class="filters" id="filters">
+        <button class="active" data-status="">全部</button>
+        <button data-status="pending">待处理</button>
+        <button data-status="in_progress">处理中</button>
+        <button data-status="resolved">已完成</button>
+        <button data-status="closed">已关闭</button>
+        <form class="search-box" id="searchForm">
+          <input id="searchInput" maxlength="60" placeholder="搜工单号 / 摘要 / 备注">
+          <button type="submit" class="ghost sm">搜索</button>
+        </form>
+      </div>
+    </div>
+    <div id="ticketBox"><div class="empty">加载中…</div></div>
+    <div class="pager">
+      <button class="ghost sm" id="tPrev" disabled>上一页</button>
+      <span id="tPage">—</span>
+      <button class="ghost sm" id="tNext" disabled>下一页</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>会话记录（按客户会话隔离）</h2><span class="sub" id="convCount"></span></div>
+    <div id="convBox"><div class="empty">加载中…</div></div>
+    <div class="pager">
+      <button class="ghost sm" id="cPrev" disabled>上一页</button>
+      <span id="cPage">—</span>
+      <button class="ghost sm" id="cNext" disabled>下一页</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>大模型 / Agent 接口配置（主流平台通用）</h2>
+      <span class="sub" id="llmBadge">加载中…</span>
+    </div>
+    <form class="form-grid" id="llmForm">
+      <div class="full">
+        <label class="check-row"><input type="checkbox" id="llmEnabled"> 启用外部大模型 / Agent 增强回答（关闭或调用失败时自动回退本地知识库）</label>
+      </div>
+      <div>
+        <label for="llmProvider">平台预设（支持 DeepSeek / 通义 / 智谱 / Kimi / 豆包 / OpenAI / Gemini / Claude / Dify / Coze / Ollama / FastGPT）</label>
+        <select id="llmProvider"></select>
+      </div>
+      <div>
+        <label for="llmProtocol">接口协议</label>
+        <select id="llmProtocol">
+          <option value="openai_compat">OpenAI 兼容（DeepSeek/千问/智谱/Kimi/豆包/FastGPT/Ollama）</option>
+          <option value="anthropic">Anthropic Claude</option>
+          <option value="gemini">Google Gemini</option>
+          <option value="dify">Dify Agent / Chatflow</option>
+          <option value="coze">Coze 扣子 Bot</option>
+        </select>
+      </div>
+      <div>
+        <label for="llmBaseUrl">API Base URL</label>
+        <input id="llmBaseUrl" placeholder="https://api.deepseek.com/v1">
+      </div>
+      <div>
+        <label for="llmModel">模型名称 / Coze Bot ID</label>
+        <input id="llmModel" placeholder="如 deepseek-chat、qwen-plus 或 Coze Bot ID">
+      </div>
+      <div class="full">
+        <label for="llmApiKey">API Key（本地 0600 加密权限存储；留空保存则保留已有 Key）</label>
+        <input id="llmApiKey" type="password" autocomplete="off" placeholder="请输入 API Key（Ollama 本地模型可留空）">
+      </div>
+      <div class="full form-actions">
+        <button type="button" class="ghost sm" id="llmTestBtn">测试连通</button>
+        <button type="submit" class="sm" id="llmSaveBtn">保存配置</button>
+        <span class="status-pill" id="llmStatus"></span>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>知识库资料管理（上传即生效，无需改 JSON / 重启）</h2>
+      <span class="sub" id="kbStats">加载中…</span>
+    </div>
+    <form class="form-grid" id="kbForm">
+      <div>
+        <label for="kbFile">从本地导入文档（.txt / .md，自动填充标题与正文）</label>
+        <input type="file" id="kbFile" accept=".txt,.md,.markdown,text/plain,text/markdown">
+      </div>
+      <div>
+        <label for="kbTitle">资料标题（必填）</label>
+        <input id="kbTitle" maxlength="120" placeholder="如：2026 年青岛 OPC 补贴补充通知" required>
+      </div>
+      <div>
+        <label for="kbPublisher">发布机构（选填）</label>
+        <input id="kbPublisher" maxlength="80" placeholder="如：青岛市工业和信息化局">
+      </div>
+      <div>
+        <label for="kbUrl">原文链接（选填）</label>
+        <input id="kbUrl" maxlength="300" placeholder="https://...">
+      </div>
+      <div class="full">
+        <label for="kbContent">资料正文（必填，保存后立即参与本地检索与大模型 RAG 问答）</label>
+        <textarea id="kbContent" maxlength="40000" placeholder="粘贴政策全文、FAQ 条目或最新通知正文…" required></textarea>
+      </div>
+      <div class="full form-actions">
+        <button type="submit" class="sm" id="kbSaveBtn">保存并立即生效</button>
+        <span class="status-pill" id="kbMsg"></span>
+      </div>
+    </form>
+    <div id="kbBox"><div class="empty">加载中…</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>操作审计日志</h2>
+      <div class="filters" id="auditFilters">
+        <button class="active" data-action="">全部</button>
+        <button data-action="admin_login">登录</button>
+        <button data-action="ticket_update">工单变更</button>
+        <button data-action="admin_staff_reply">人工回复</button>
+        <button data-action="reveal_ticket_contact">看联系方式</button>
+        <button data-action="view_unmasked_pii">查看原文</button>
+        <button data-action="kb_doc_add">知识库</button>
+        <button data-action="export_tickets_csv">导出工单</button>
+      </div>
+    </div>
+    <div id="auditBox"><div class="empty">加载中…</div></div>
+    <div class="pager">
+      <button class="ghost sm" id="aPrev" disabled>上一页</button>
+      <span id="aPage">—</span>
+      <button class="ghost sm" id="aNext" disabled>下一页</button>
+    </div>
+  </section>
+</div>
+
+<dialog id="viewDialog">
+  <div class="dlg-head">
+    <h3 id="viewTitle">会话详情</h3>
+    <div class="dlg-head-acts">
+      <button class="ghost sm" id="toggleUnmask" hidden>查看原文（记入审计）</button>
+      <button class="ghost sm" id="viewClose">关闭</button>
+    </div>
+  </div>
+  <div class="dlg-body" id="viewBody"></div>
+  <div class="reply-box">
+    <form id="staffReplyForm">
+      <textarea id="staffReplyInput" maxlength="1000" placeholder="直接在此输入回复，发送后客户页面 3 秒内实时收到（无需客户留联系方式）"></textarea>
+      <div class="reply-bar">
+        <span class="reply-hint" id="handoffStateHint">发送回复后将自动接管对话，方便与客户连续在线沟通</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="ghost sm" id="closeHandoffBtn" hidden>结束人工对话</button>
+          <button type="submit" class="sm" id="staffReplySend">发送给客户</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="noteDialog">
+  <form id="noteForm">
+    <div class="dlg-head">
+      <h3 id="noteTitle">编辑处理备注</h3>
+      <button type="button" class="ghost sm" id="noteClose">关闭</button>
+    </div>
+    <div class="dlg-body">
+      <textarea id="noteInput" maxlength="500" placeholder="记录人工核实结论、联系进展或给客户的说明（最多 500 字）"></textarea>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="ghost sm" id="noteCancel">取消</button>
+      <button type="submit" id="noteSave">保存备注</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast-wrap" id="toastWrap" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const PAGE = 10;
+const AUDIT_PAGE = 10;
+const STATUS_LABEL = { pending: "待处理", in_progress: "处理中", resolved: "已完成", closed: "已关闭" };
+const REASON_LABEL = {
+  enterprise_rule_missing: "企业规则未公开",
+  real_time_info: "实时信息",
+  case_or_outcome: "个案/结果判断",
+  user_requested: "用户要求人工",
+  unsupported_or_conflict: "无依据/来源冲突"
+};
+const ACTION_LABEL = {
+  admin_login: "管理员登录",
+  admin_login_failed: "登录失败",
+  admin_logout: "退出登录",
+  ticket_update: "工单状态/备注更新",
+  reveal_ticket_contact: "查看联系方式原文",
+  admin_staff_reply: "人工在线回复",
+  admin_handoff_close: "结束人工接管",
+  kb_doc_add: "新增知识库资料",
+  kb_doc_delete: "删除知识库资料",
+  llm_config_update: "更新模型/Agent 配置",
+  view_unmasked_pii: "查看未脱敏原文",
+  export_tickets_csv: "导出工单 CSV",
+  export_conversations_csv: "导出会话 CSV",
+  export_audit_csv: "导出审计 CSV",
+  client_delete_conversation: "客户删除会话",
+  client_register: "客户注册账号",
+  client_login: "客户登录",
+  client_login_failed: "客户登录失败",
+  client_logout: "客户退出登录"
+};
+const $ = (s) => document.querySelector(s);
+const state = {
+  status: "", search: "", tOff: 0, tTotal: 0,
+  cOff: 0, cTotal: 0,
+  aAction: "", aOff: 0, aTotal: 0,
+  editingTicket: "",
+  viewingCid: "", viewingTitle: "", viewingUnmasked: false,
+  viewingMsgCount: -1, viewingHandoff: false,
+  llmPresets: {}
+};
+let viewPollTimer = null;
+
+async function copyText(text, btn) {
+  if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent;
+  clearTimeout(btn._copyTimer);
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      if (!ok) throw new Error("copy failed");
+    }
+    btn.textContent = "已复制";
+  } catch {
+    btn.textContent = "复制失败";
+  }
+  btn._copyTimer = setTimeout(() => { btn.textContent = btn.dataset.origLabel; }, 1400);
+}
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined && text !== null) n.textContent = text;
+  return n;
+}
+function fmt(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (isNaN(d)) return "";
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function openDlg(dlg) {
+  if (typeof dlg.showModal === "function") dlg.showModal();
+  else dlg.setAttribute("open", "");
+}
+function closeDlg(dlg) {
+  if (typeof dlg.close === "function") dlg.close();
+  else dlg.removeAttribute("open");
+}
+function showToast(msg, kind) {
+  const wrap = $("#toastWrap");
+  if (!wrap) return;
+  const t = el("div", "toast" + (kind ? " " + kind : ""), msg);
+  wrap.append(t);
+  requestAnimationFrame(() => t.classList.add("show"));
+  setTimeout(() => {
+    t.classList.remove("show");
+    setTimeout(() => t.remove(), 220);
+  }, 2200);
+}
+
+function showLoginGate(message) {
+  $("#appWrap").hidden = true;
+  $("#loginGate").hidden = false;
+  const err = $("#loginErr");
+  if (message) { err.textContent = message; err.hidden = false; }
+  else { err.hidden = true; }
+  setTimeout(() => $("#loginPass").focus(), 30);
+}
+
+function showWorkbench(username, defaultPwWarn) {
+  $("#loginGate").hidden = true;
+  $("#appWrap").hidden = false;
+  $("#operatorPill").textContent = "操作员：" + (username || "admin");
+  const banner = $("#secBanner");
+  if (defaultPwWarn) {
+    banner.className = "banner warn";
+    banner.textContent = "安全保护已启用（鉴权 / 客户隔离 / 脱敏 / 审计）。提醒：当前仍使用默认演示密码，正式部署请通过环境变量 OPC_ADMIN_PASSWORD 和 OPC_SECRET_KEY 覆盖并启用 HTTPS。";
+  } else {
+    banner.className = "banner";
+    banner.textContent = "安全保护已启用：管理员会话鉴权、客户端数据隔离、个人敏感信息默认脱敏与全量操作审计。";
+  }
+}
+
+async function adminFetch(url, opts) {
+  const res = await fetch(url, opts);
+  if (res.status === 401) {
+    showLoginGate("登录状态已失效，请重新登录。");
+    throw new Error("UNAUTHORIZED");
+  }
+  return res;
+}
+
+function renderStats(stats, fb) {
+  if (stats) {
+    $("#s-total").textContent = String(stats.total || 0);
+    $("#s-pending").textContent = String(stats.pending || 0);
+    $("#s-progress").textContent = String(stats.in_progress || 0);
+    $("#s-done").textContent = String((stats.resolved || 0) + (stats.closed || 0));
+  }
+  if (fb && $("#fbSummary")) {
+    const total = (fb.up || 0) + (fb.down || 0);
+    $("#fbSummary").textContent = total
+      ? `客户回答反馈：👍 有用 ${fb.up || 0} 次 · 👎 没用 ${fb.down || 0} 次`
+      : "客户回答反馈：暂无评价";
+  }
+}
+
+/* ---- 工单 ---- */
+async function loadTickets() {
+  const box = $("#ticketBox");
+  try {
+    const qs = new URLSearchParams({ limit: String(PAGE), offset: String(state.tOff) });
+    if (state.status) qs.set("status", state.status);
+    if (state.search) qs.set("q", state.search);
+    const r = await adminFetch("/api/admin/tickets?" + qs.toString());
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || "加载失败");
+    renderStats(d.stats, d.feedback);
+    const items = d.tickets || [];
+    state.tTotal = d.total || 0;
+    const pages = Math.max(1, Math.ceil(state.tTotal / PAGE));
+    $("#tPage").textContent = state.tTotal ? `第 ${Math.floor(state.tOff / PAGE) + 1} / ${pages} 页（共 ${state.tTotal} 条）` : "暂无工单";
+    $("#tPrev").disabled = state.tOff === 0;
+    $("#tNext").disabled = !d.has_more;
+    box.replaceChildren();
+    if (!items.length) {
+      box.append(el("div", "empty", (state.status || state.search) ? "当前筛选条件下没有工单" : "暂无工单"));
+      return;
+    }
+    const table = el("table");
+    const thead = el("thead");
+    const hr = el("tr");
+    ["编号", "客户问题摘要", "转人工原因", "提交时间", "状态", "操作"].forEach((h) => hr.append(el("th", null, h)));
+    thead.append(hr);
+    const tbody = el("tbody");
+    items.forEach((t) => {
+      const tr = el("tr");
+      tr.append(el("td", "mono", t.display_number));
+      const sum = el("td", "sum");
+      const titleSpan = el("span", "t", t.summary || "（无摘要）");
+      titleSpan.title = t.summary || "";
+      sum.append(titleSpan);
+      const metaLine = el("span", "who", "客户 " + (t.owner_tag || "—") + " · 会话 " + String(t.conversation_id || "").slice(0, 8));
+      if (t.has_pii) metaLine.append(el("span", "pii-chip", "含脱敏信息"));
+      sum.append(metaLine);
+      if (t.contact) {
+        const crow = el("div", "contact-row");
+        const cText = el("span", "who", "联系方式：" + t.contact);
+        const revBtn = el("button", "mini-btn", "显示原文");
+        revBtn.type = "button";
+        revBtn.addEventListener("click", async () => {
+          if (revBtn.dataset.raw) { copyText(revBtn.dataset.raw, revBtn); return; }
+          revBtn.disabled = true;
+          try {
+            const rr = await adminFetch("/api/admin/tickets/reveal-contact", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ display_number: t.display_number })
+            });
+            const rd = await rr.json();
+            if (!rr.ok) throw new Error(rd.error || "获取失败");
+            const raw = rd.contact || "";
+            cText.textContent = "联系方式：" + (raw || "（未留）");
+            revBtn.dataset.raw = raw;
+            revBtn.dataset.origLabel = "复制";
+            revBtn.textContent = "复制";
+            loadAudit();
+            showToast("已显示联系方式原文（已记入审计）", "ok");
+          } catch (err) {
+            if (err.message !== "UNAUTHORIZED") showToast(err.message, "err");
+          } finally {
+            revBtn.disabled = false;
+          }
+        });
+        crow.append(cText, revBtn);
+        sum.append(crow);
+      } else {
+        sum.append(el("span", "who", "未留联系方式（点「查看对话」可直接在线回复）"));
+      }
+      if (t.staff_note) {
+        const np = el("span", "staff-note-preview", "备注：" + t.staff_note);
+        np.title = t.staff_note;
+        sum.append(np);
+      }
+      tr.append(sum);
+      tr.append(el("td", null, REASON_LABEL[t.reason_code] || t.reason_code || "—"));
+      tr.append(el("td", "mono", fmt(t.created_at)));
+      const stTd = el("td");
+      stTd.append(el("span", "badge " + (t.status || "pending"), STATUS_LABEL[t.status] || t.status));
+      tr.append(stTd);
+      const op = el("td", "ops");
+      const sel = document.createElement("select");
+      sel.className = "st";
+      ["pending", "in_progress", "resolved", "closed"].forEach((s) => {
+        const o = document.createElement("option");
+        o.value = s; o.textContent = STATUS_LABEL[s];
+        if (s === t.status) o.selected = true;
+        sel.append(o);
+      });
+      sel.setAttribute("aria-label", "修改 " + t.display_number + " 的状态");
+      sel.addEventListener("change", async () => {
+        sel.disabled = true;
+        try {
+          const res = await adminFetch("/api/admin/tickets/update", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ display_number: t.display_number, status: sel.value })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || "更新失败");
+          if (state.tOff > 0 && state.status && items.length === 1) {
+            state.tOff = Math.max(0, state.tOff - PAGE);
+          }
+          await Promise.all([loadTickets(), loadAudit()]);
+          showToast(t.display_number + " 状态已更新为「" + STATUS_LABEL[sel.value] + "」", "ok");
+        } catch (e) {
+          if (e.message !== "UNAUTHORIZED") showToast("状态更新失败：" + e.message, "err");
+          sel.value = t.status;
+        } finally { sel.disabled = false; }
+      });
+      op.append(sel);
+      const noteBtn = el("button", "ghost sm", t.staff_note ? "改备注" : "备注");
+      noteBtn.addEventListener("click", () => openNoteDialog(t));
+      op.append(noteBtn);
+      const view = el("button", "ghost sm", "查看对话");
+      view.addEventListener("click", () => openConversation(t.conversation_id, t.display_number, false));
+      op.append(view);
+      tr.append(op);
+      tbody.append(tr);
+    });
+    table.append(thead, tbody);
+    box.append(table);
+  } catch (e) {
+    if (e.message !== "UNAUTHORIZED") box.replaceChildren(el("div", "empty", "工单加载失败，请刷新重试"));
+  }
+}
+
+function openNoteDialog(t) {
+  state.editingTicket = t.display_number;
+  $("#noteTitle").textContent = "处理备注 · " + t.display_number;
+  $("#noteInput").value = t.staff_note || "";
+  openDlg($("#noteDialog"));
+  setTimeout(() => $("#noteInput").focus(), 30);
+}
+
+/* ---- 会话 ---- */
+async function loadConvs() {
+  const box = $("#convBox");
+  try {
+    const r = await adminFetch(`/api/admin/conversations?limit=${PAGE}&offset=${state.cOff}`);
+    const d = await r.json();
+    const items = d.conversations || [];
+    state.cTotal = d.total || 0;
+    $("#convCount").textContent = state.cTotal ? `共 ${state.cTotal} 段` : "";
+    const pages = Math.max(1, Math.ceil(state.cTotal / PAGE));
+    $("#cPage").textContent = state.cTotal ? `第 ${Math.floor(state.cOff / PAGE) + 1} / ${pages} 页` : "暂无会话";
+    $("#cPrev").disabled = state.cOff === 0;
+    $("#cNext").disabled = !d.has_more;
+    box.replaceChildren();
+    if (!items.length) { box.append(el("div", "empty", "暂无会话")); return; }
+    const table = el("table");
+    const thead = el("thead");
+    const hr = el("tr");
+    ["首问（脱敏）", "客户标识", "消息数", "开始时间", "最近更新", "操作"].forEach((h) => hr.append(el("th", null, h)));
+    thead.append(hr);
+    const tbody = el("tbody");
+    items.forEach((c) => {
+      const tr = el("tr");
+      const sumTd = el("td", "sum");
+      const sumSpan = el("span", "t", c.summary || "（无标题）");
+      sumSpan.title = c.summary || "";
+      sumTd.append(sumSpan);
+      if (c.has_pii) sumTd.append(el("span", "pii-chip", "含脱敏信息"));
+      tr.append(sumTd);
+      tr.append(el("td", "mono", c.owner_tag || "—"));
+      tr.append(el("td", null, String(c.message_count)));
+      tr.append(el("td", "mono", fmt(c.created_at)));
+      tr.append(el("td", "mono", fmt(c.updated_at)));
+      const op = el("td");
+      const v = el("button", "ghost sm", "查看");
+      v.addEventListener("click", () => openConversation(c.conversation_id, c.summary, false));
+      op.append(v);
+      tr.append(op);
+      tbody.append(tr);
+    });
+    table.append(thead, tbody);
+    box.append(table);
+  } catch (e) {
+    if (e.message !== "UNAUTHORIZED") box.replaceChildren(el("div", "empty", "会话加载失败，请刷新重试"));
+  }
+}
+
+/* ---- 审计日志 ---- */
+const EXPORT_LABEL = { tickets: "工单列表", conversations: "会话记录", audit: "审计日志" };
+const AUDIT_REASON = { invalid_credentials: "账号或密码错误" };
+
+function formatAuditTarget(type, id) {
+  const raw = String(id || "");
+  if (type === "conversation") return "会话 " + raw.slice(0, 8);
+  if (type === "session") return "管理员登录（" + (raw || "admin") + "）";
+  if (type === "account") return "客户账号（" + (raw || "未知") + "）";
+  if (type === "ticket") return "工单 " + raw;
+  if (type === "export") return "导出 · " + (EXPORT_LABEL[raw] || raw);
+  if (type === "kb_doc") return "知识库资料 " + raw;
+  if (type === "llm") return "模型配置（" + ((state.llmPresets[raw] || {}).label || raw) + "）";
+  return (type ? type + " · " : "") + raw.slice(0, 14);
+}
+
+function formatAuditActor(type, id) {
+  const clean = String(id || "").replace(/^user:/, "");
+  return (type === "admin" ? "管理员 " : "客户 ") + (clean || "访客");
+}
+
+function formatAuditDetail(rawJson) {
+  try {
+    const obj = JSON.parse(rawJson || "{}");
+    const parts = [];
+    if (obj.old_status && obj.new_status) parts.push(`${STATUS_LABEL[obj.old_status] || obj.old_status} → ${STATUS_LABEL[obj.new_status] || obj.new_status}`);
+    if (obj.note_updated) parts.push("已更新备注");
+    if (obj.count !== undefined) parts.push(`共 ${obj.count} 条${obj.masked ? "（已脱敏）" : ""}`);
+    if (obj.deleted_tickets !== undefined) parts.push(`关联删除 ${obj.deleted_tickets} 张工单`);
+    if (obj.has_pii !== undefined) parts.push(obj.has_pii ? "含敏感信息" : "无敏感信息");
+    if (obj.length !== undefined) parts.push(`回复 ${obj.length} 字`);
+    if (obj.title) parts.push(`资料《${obj.title}》`);
+    if (obj.protocol) parts.push(`${obj.enabled ? "已启用" : "已关闭"} · ${obj.protocol}${obj.model ? " / " + obj.model : ""}`);
+    if (obj.reason) parts.push(AUDIT_REASON[obj.reason] || obj.reason);
+    return parts.join("；") || "—";
+  } catch { return "—"; }
+}
+
+async function loadAudit() {
+  const box = $("#auditBox");
+  try {
+    const qs = new URLSearchParams({ limit: String(AUDIT_PAGE), offset: String(state.aOff) });
+    if (state.aAction) qs.set("action", state.aAction);
+    const r = await adminFetch("/api/admin/audit?" + qs.toString());
+    const d = await r.json();
+    const items = d.logs || [];
+    state.aTotal = d.total || 0;
+    const pages = Math.max(1, Math.ceil(state.aTotal / AUDIT_PAGE));
+    $("#aPage").textContent = state.aTotal ? `第 ${Math.floor(state.aOff / AUDIT_PAGE) + 1} / ${pages} 页（共 ${state.aTotal} 条）` : "暂无日志";
+    $("#aPrev").disabled = state.aOff === 0;
+    $("#aNext").disabled = !d.has_more;
+    box.replaceChildren();
+    if (!items.length) { box.append(el("div", "empty", "暂无审计记录")); return; }
+    const table = el("table");
+    const thead = el("thead");
+    const hr = el("tr");
+    ["时间", "操作者", "动作", "目标对象", "详情", "IP"].forEach((h) => hr.append(el("th", null, h)));
+    thead.append(hr);
+    const tbody = el("tbody");
+    items.forEach((a) => {
+      const tr = el("tr");
+      tr.append(el("td", "mono", fmt(a.created_at)));
+      tr.append(el("td", null, formatAuditActor(a.actor_type, a.actor_id)));
+      tr.append(el("td", null, ACTION_LABEL[a.action] || a.action));
+      const targetTd = el("td", null, formatAuditTarget(a.target_type, a.target_id));
+      if (a.target_id) targetTd.title = String(a.target_id);
+      tr.append(targetTd);
+      tr.append(el("td", null, formatAuditDetail(a.detail_json)));
+      tr.append(el("td", "mono", a.client_ip || "—"));
+      tbody.append(tr);
+    });
+    table.append(thead, tbody);
+    box.append(table);
+  } catch (e) {
+    if (e.message !== "UNAUTHORIZED") box.replaceChildren(el("div", "empty", "审计日志加载失败"));
+  }
+}
+
+function stopViewPoll() {
+  if (viewPollTimer) { clearInterval(viewPollTimer); viewPollTimer = null; }
+}
+function startViewPoll() {
+  stopViewPoll();
+  viewPollTimer = setInterval(() => {
+    if ($("#viewDialog").open && state.viewingCid) {
+      openConversation(state.viewingCid, state.viewingTitle, state.viewingUnmasked, true);
+    }
+  }, 3000);
+}
+
+async function openConversation(cid, title, unmasked, silent) {
+  if (!cid) return;
+  state.viewingCid = cid;
+  state.viewingTitle = title || String(cid).slice(0, 8);
+  state.viewingUnmasked = Boolean(unmasked);
+  $("#viewTitle").textContent = "会话详情 · " + state.viewingTitle;
+  const toggleBtn = $("#toggleUnmask");
+  const body = $("#viewBody");
+  if (!silent) {
+    state.viewingMsgCount = -1;
+    toggleBtn.hidden = true;
+    body.textContent = "加载中…";
+    openDlg($("#viewDialog"));
+    startViewPoll();
+  }
+  try {
+    const r = await adminFetch("/api/admin/history?conversation_id=" + encodeURIComponent(cid) + (unmasked ? "&unmasked=1" : ""));
+    const d = await r.json();
+    const msgs = d.messages || [];
+    const linkedTickets = d.tickets || [];
+    const handoffActive = Boolean(d.handoff_active);
+    $("#closeHandoffBtn").hidden = !handoffActive;
+    $("#handoffStateHint").textContent = handoffActive
+      ? "当前已由人工接管（客户端显示人工在线中，每 3 秒自动同步新消息）"
+      : "发送回复后将自动接管对话，方便与客户连续在线沟通";
+    if (silent && msgs.length === state.viewingMsgCount && handoffActive === state.viewingHandoff) {
+      return;
+    }
+    state.viewingMsgCount = msgs.length;
+    state.viewingHandoff = handoffActive;
+    if (d.has_pii) {
+      toggleBtn.hidden = false;
+      toggleBtn.textContent = unmasked ? "切回脱敏视图" : "查看原文（记入审计）";
+    }
+    if (unmasked && !silent) loadAudit();
+    body.replaceChildren();
+    if (unmasked) {
+      body.append(el("div", "unmask-banner", "当前为未脱敏原文视图，本次查看已记入操作审计日志，请注意信息保密。"));
+    }
+    if (!msgs.length) { body.append(el("div", "empty", "这段会话没有消息")); return; }
+    msgs.forEach((m) => {
+      const cls = m.role === "user" ? "user" : (m.role === "staff" ? "staff" : "bot");
+      const label = m.role === "user" ? "客户" : (m.role === "staff" ? "人工客服" : "助手");
+      const line = el("div", "line " + cls);
+      const header = el("b", null, label + "｜" + fmt(m.created_at) + (m.route ? "｜" + m.route : ""));
+      if (m.feedback === "up" || m.feedback === "down") {
+        header.append(el("span", "fb-pill " + m.feedback, m.feedback === "up" ? "👍 有用" : "👎 没用"));
+      }
+      line.append(header);
+      const pre = document.createElement("pre");
+      pre.textContent = m.content || "";
+      line.append(pre);
+      let srcs = [];
+      try { srcs = JSON.parse(m.sources_json || "[]"); } catch {}
+      if (srcs.length) {
+        const s = el("div", "who", "来源：" + srcs.map((x) => x.source_id + " " + (x.title || "")).join("；"));
+        s.style.fontSize = "11px";
+        s.style.color = "#8b978f";
+        line.append(s);
+      }
+      body.append(line);
+    });
+    if (linkedTickets.length) {
+      const sec = el("div", "modal-tickets");
+      sec.append(el("h4", null, "关联工单处理（可直接办结）"));
+      linkedTickets.forEach((t) => {
+        const card = el("div", "mtk-card");
+        const top = el("div", "mtk-top");
+        const left = el("span");
+        left.append(el("span", "mono", t.display_number), document.createTextNode(" · " + (REASON_LABEL[t.reason_code] || t.reason_code || "—")));
+        top.append(left, el("span", "badge " + (t.status || "pending"), STATUS_LABEL[t.status] || t.status));
+        card.append(top);
+        if (t.contact) {
+          const cLine = el("div", "who", "联系方式：" + t.contact);
+          cLine.style.marginBottom = "6px";
+          card.append(cLine);
+        }
+        const form = el("form", "mtk-form");
+        const sel = document.createElement("select");
+        sel.className = "st";
+        ["pending", "in_progress", "resolved", "closed"].forEach((s) => {
+          const o = document.createElement("option");
+          o.value = s; o.textContent = STATUS_LABEL[s];
+          if (s === t.status) o.selected = true;
+          sel.append(o);
+        });
+        const noteIn = document.createElement("input");
+        noteIn.maxLength = 500;
+        noteIn.placeholder = "填写处理备注（选填）";
+        noteIn.value = t.staff_note || "";
+        const save = el("button", "sm", "保存");
+        save.type = "submit";
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          save.disabled = sel.disabled = true;
+          try {
+            const res = await adminFetch("/api/admin/tickets/update", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ display_number: t.display_number, status: sel.value, staff_note: noteIn.value.trim() })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) throw new Error(data.error || "保存失败");
+            top.querySelector(".badge").className = "badge " + sel.value;
+            top.querySelector(".badge").textContent = STATUS_LABEL[sel.value];
+            await Promise.all([loadTickets(), loadAudit()]);
+            showToast(t.display_number + " 已保存", "ok");
+          } catch (err) {
+            if (err.message !== "UNAUTHORIZED") showToast("保存失败：" + err.message, "err");
+          } finally {
+            save.disabled = sel.disabled = false;
+          }
+        });
+        form.append(sel, noteIn, save);
+        card.append(form);
+        sec.append(card);
+      });
+      body.append(sec);
+    }
+  } catch (e) {
+    if (e.message !== "UNAUTHORIZED") body.replaceChildren(el("div", "empty", "会话加载失败"));
+  }
+}
+
+/* ---- 大模型 / Agent 接口配置 ---- */
+async function loadLlmConfig() {
+  try {
+    const r = await adminFetch("/api/admin/llm");
+    const d = await r.json();
+    if (!r.ok) return;
+    state.llmPresets = d.presets || {};
+    const sel = $("#llmProvider");
+    sel.replaceChildren();
+    Object.entries(state.llmPresets).forEach(([k, v]) => {
+      const o = document.createElement("option");
+      o.value = k;
+      o.textContent = v.label || k;
+      sel.append(o);
+    });
+    $("#llmEnabled").checked = Boolean(d.enabled);
+    sel.value = d.provider || "deepseek";
+    $("#llmProtocol").value = d.protocol || "openai_compat";
+    $("#llmBaseUrl").value = d.base_url || "";
+    $("#llmModel").value = d.model || "";
+    $("#llmApiKey").value = "";
+    $("#llmApiKey").placeholder = d.has_api_key
+      ? `已配置 Key（${d.api_key_masked}），留空保存保持不变`
+      : "请输入 API Key（Ollama 本地模型可留空）";
+    $("#llmBadge").textContent = d.enabled
+      ? `已启用：${(state.llmPresets[d.provider] || {}).label || d.provider}（${d.model || d.protocol}）`
+      : "未启用（当前使用本地知识库检索引擎）";
+  } catch {}
+}
+
+/* ---- 知识库在线资料管理 ---- */
+async function loadKbDocs() {
+  const box = $("#kbBox");
+  try {
+    const r = await adminFetch("/api/admin/kb");
+    const d = await r.json();
+    if (!r.ok) throw new Error();
+    const docs = d.docs || [];
+    $("#kbStats").textContent = `内置 ${d.builtin_count || 0} 条 · 在线资料 ${docs.length} 条`;
+    box.replaceChildren();
+    if (!docs.length) {
+      box.append(el("div", "empty", "暂未上传在线资料；上传或粘贴新政策后立即生效，无需修改 JSON 或重启服务"));
+      return;
+    }
+    const table = el("table");
+    const thead = el("thead");
+    const hr = el("tr");
+    ["编号", "资料标题", "发布机构", "字数", "更新时间", "操作"].forEach((h) => hr.append(el("th", null, h)));
+    thead.append(hr);
+    const tbody = el("tbody");
+    docs.forEach((doc) => {
+      const tr = el("tr");
+      tr.append(el("td", "mono", doc.doc_id));
+      const tdTitle = el("td", "sum");
+      const sp = el("span", "t", doc.title);
+      sp.title = doc.content ? doc.content.slice(0, 160) : doc.title;
+      tdTitle.append(sp);
+      tr.append(tdTitle);
+      tr.append(el("td", null, doc.publisher || "—"));
+      tr.append(el("td", "mono", String((doc.content || "").length)));
+      tr.append(el("td", "mono", fmt(doc.updated_at || doc.created_at)));
+      const op = el("td");
+      const del = el("button", "danger-ghost sm", "删除");
+      del.type = "button";
+      del.addEventListener("click", async () => {
+        if (!del.dataset.armed) {
+          del.dataset.armed = "1";
+          del.textContent = "确认删除？";
+          setTimeout(() => { if (del.dataset.armed) { delete del.dataset.armed; del.textContent = "删除"; } }, 3000);
+          return;
+        }
+        del.disabled = true;
+        try {
+          const dr = await adminFetch("/api/admin/kb", {
+            method: "DELETE",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ doc_id: doc.doc_id })
+          });
+          if (!dr.ok) throw new Error("删除失败");
+          await Promise.all([loadKbDocs(), loadAudit()]);
+          showToast("已删除资料 " + doc.doc_id, "ok");
+        } catch (err) {
+          if (err.message !== "UNAUTHORIZED") showToast(err.message, "err");
+          del.disabled = false;
+        }
+      });
+      op.append(del);
+      tr.append(op);
+      tbody.append(tr);
+    });
+    table.append(thead, tbody);
+    box.append(table);
+  } catch (e) {
+    if (e.message !== "UNAUTHORIZED") box.replaceChildren(el("div", "empty", "知识库资料加载失败"));
+  }
+}
+
+/* ---- 服务端脱敏导出（自动审计） ---- */
+async function triggerExport(type, label) {
+  try {
+    const r = await adminFetch("/api/admin/export?type=" + encodeURIComponent(type));
+    if (!r.ok) {
+      const d = await r.json().catch(() => ({}));
+      throw new Error(d.error || "导出失败");
+    }
+    const blob = await r.blob();
+    const disp = r.headers.get("Content-Disposition") || "";
+    const match = disp.match(/filename="([^"]+)"/);
+    const filename = match ? match[1] : `opc-${type}-${Date.now()}.csv`;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    showToast(label + "导出成功（已记入审计）", "ok");
+    loadAudit();
+  } catch (e) {
+    if (e.message !== "UNAUTHORIZED") showToast("导出失败：" + e.message, "err");
+  }
+}
+
+/* ---- 登录与退出 ---- */
+$("#loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = $("#loginBtn");
+  const err = $("#loginErr");
+  err.hidden = true;
+  btn.disabled = true;
+  try {
+    const res = await fetch("/api/admin/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: $("#loginUser").value.trim(), password: $("#loginPass").value })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "登录失败");
+    $("#loginPass").value = "";
+    showWorkbench(data.username, data.default_password_warning);
+    await Promise.all([loadTickets(), loadConvs(), loadLlmConfig(), loadKbDocs(), loadAudit()]);
+    showToast("欢迎回来，" + data.username, "ok");
+  } catch (ex) {
+    err.textContent = ex.message;
+    err.hidden = false;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$("#logoutBtn").addEventListener("click", async () => {
+  try { await fetch("/api/admin/logout", { method: "POST" }); } catch {}
+  showLoginGate();
+  showToast("已安全退出");
+});
+
+/* ---- 交互 ---- */
+document.querySelectorAll("#filters button[data-status]").forEach((b) => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll("#filters button[data-status]").forEach((x) => x.classList.toggle("active", x === b));
+    state.status = b.dataset.status;
+    state.tOff = 0;
+    loadTickets();
+  });
+});
+document.querySelectorAll("#auditFilters button[data-action]").forEach((b) => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll("#auditFilters button[data-action]").forEach((x) => x.classList.toggle("active", x === b));
+    state.aAction = b.dataset.action;
+    state.aOff = 0;
+    loadAudit();
+  });
+});
+$("#searchForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  state.search = $("#searchInput").value.trim();
+  state.tOff = 0;
+  loadTickets();
+});
+$("#noteForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!state.editingTicket) return;
+  const saveBtn = $("#noteSave");
+  saveBtn.disabled = true;
+  try {
+    const res = await adminFetch("/api/admin/tickets/update", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ display_number: state.editingTicket, staff_note: $("#noteInput").value.trim() })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || "保存失败");
+    closeDlg($("#noteDialog"));
+    await Promise.all([loadTickets(), loadAudit()]);
+    showToast(state.editingTicket + " 备注已保存", "ok");
+  } catch (err) {
+    if (err.message !== "UNAUTHORIZED") showToast("备注保存失败：" + err.message, "err");
+  } finally {
+    saveBtn.disabled = false;
+  }
+});
+$("#toggleUnmask").addEventListener("click", () => {
+  openConversation(state.viewingCid, state.viewingTitle, !state.viewingUnmasked);
+});
+$("#exportTickets").addEventListener("click", () => triggerExport("tickets", "脱敏工单 CSV "));
+$("#exportConvs").addEventListener("click", () => triggerExport("conversations", "脱敏会话 CSV "));
+$("#exportAudit").addEventListener("click", () => triggerExport("audit", "操作审计 CSV "));
+
+$("#noteClose").addEventListener("click", () => closeDlg($("#noteDialog")));
+$("#noteCancel").addEventListener("click", () => closeDlg($("#noteDialog")));
+$("#viewClose").addEventListener("click", () => { stopViewPoll(); closeDlg($("#viewDialog")); });
+$("#viewDialog").addEventListener("click", (e) => { if (e.target === $("#viewDialog")) { stopViewPoll(); closeDlg($("#viewDialog")); } });
+$("#viewDialog").addEventListener("close", stopViewPoll);
+$("#noteDialog").addEventListener("click", (e) => { if (e.target === $("#noteDialog")) closeDlg($("#noteDialog")); });
+
+$("#staffReplyForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!state.viewingCid) return;
+  const text = $("#staffReplyInput").value.trim();
+  if (!text) return;
+  const btn = $("#staffReplySend");
+  btn.disabled = true;
+  try {
+    const r = await adminFetch("/api/admin/reply", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ conversation_id: state.viewingCid, content: text })
+    });
+    const d = await r.json();
+    if (!r.ok || !d.ok) throw new Error(d.error || "发送失败");
+    $("#staffReplyInput").value = "";
+    await Promise.all([
+      openConversation(state.viewingCid, state.viewingTitle, state.viewingUnmasked, false),
+      loadTickets(),
+      loadAudit()
+    ]);
+    const body = $("#viewBody");
+    body.scrollTop = body.scrollHeight;
+    showToast("已发送给客户", "ok");
+  } catch (err) {
+    if (err.message !== "UNAUTHORIZED") showToast("发送失败：" + err.message, "err");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$("#closeHandoffBtn").addEventListener("click", async () => {
+  if (!state.viewingCid) return;
+  const btn = $("#closeHandoffBtn");
+  btn.disabled = true;
+  try {
+    const r = await adminFetch("/api/admin/handoff/close", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ conversation_id: state.viewingCid })
+    });
+    if (!r.ok) throw new Error("操作失败");
+    await Promise.all([
+      openConversation(state.viewingCid, state.viewingTitle, state.viewingUnmasked, false),
+      loadAudit()
+    ]);
+    showToast("已结束人工对话，客户恢复智能助手问答", "ok");
+  } catch (err) {
+    if (err.message !== "UNAUTHORIZED") showToast(err.message, "err");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$("#llmProvider").addEventListener("change", () => {
+  const p = state.llmPresets[$("#llmProvider").value];
+  if (!p) return;
+  $("#llmProtocol").value = p.protocol || "openai_compat";
+  $("#llmBaseUrl").value = p.base_url || "";
+  $("#llmModel").value = p.model || "";
+});
+
+function collectLlmPayload() {
+  return {
+    enabled: $("#llmEnabled").checked,
+    provider: $("#llmProvider").value,
+    protocol: $("#llmProtocol").value,
+    base_url: $("#llmBaseUrl").value.trim(),
+    model: $("#llmModel").value.trim(),
+    api_key: $("#llmApiKey").value.trim()
+  };
+}
+
+$("#llmForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = $("#llmSaveBtn");
+  const st = $("#llmStatus");
+  btn.disabled = true;
+  st.className = "status-pill";
+  st.textContent = "保存中…";
+  try {
+    const r = await adminFetch("/api/admin/llm", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(collectLlmPayload())
+    });
+    const d = await r.json();
+    if (!r.ok || !d.ok) throw new Error(d.error || "保存失败");
+    st.className = "status-pill ok";
+    st.textContent = "配置已保存并立即生效";
+    await Promise.all([loadLlmConfig(), loadAudit()]);
+    showToast("模型/Agent 配置已保存", "ok");
+  } catch (err) {
+    if (err.message !== "UNAUTHORIZED") {
+      st.className = "status-pill err";
+      st.textContent = err.message;
+    }
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$("#llmTestBtn").addEventListener("click", async () => {
+  const btn = $("#llmTestBtn");
+  const st = $("#llmStatus");
+  btn.disabled = true;
+  st.className = "status-pill";
+  st.textContent = "正在测试接口连通性…";
+  try {
+    const r = await adminFetch("/api/admin/llm/test", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(collectLlmPayload())
+    });
+    const d = await r.json();
+    if (!r.ok || !d.ok) throw new Error(d.error || "连接失败");
+    st.className = "status-pill ok";
+    st.textContent = "连通成功：" + String(d.reply || "").slice(0, 60);
+    showToast("外部接口连通正常", "ok");
+  } catch (err) {
+    if (err.message !== "UNAUTHORIZED") {
+      st.className = "status-pill err";
+      st.textContent = "连通失败：" + err.message;
+    }
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$("#kbFile").addEventListener("change", () => {
+  const file = $("#kbFile").files && $("#kbFile").files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const text = String(reader.result || "");
+    if (!$("#kbTitle").value.trim()) {
+      $("#kbTitle").value = file.name.replace(/\.(txt|md|markdown)$/i, "").slice(0, 120);
+    }
+    $("#kbContent").value = text.slice(0, 40000);
+    $("#kbMsg").className = "status-pill ok";
+    $("#kbMsg").textContent = `已读取 ${file.name}（${text.length} 字），请核对后点击保存`;
+  };
+  reader.readAsText(file, "utf-8");
+});
+
+$("#kbForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = $("#kbSaveBtn");
+  const msg = $("#kbMsg");
+  btn.disabled = true;
+  msg.className = "status-pill";
+  msg.textContent = "保存中…";
+  try {
+    const r = await adminFetch("/api/admin/kb", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        title: $("#kbTitle").value.trim(),
+        publisher: $("#kbPublisher").value.trim(),
+        url: $("#kbUrl").value.trim(),
+        content: $("#kbContent").value.trim()
+      })
+    });
+    const d = await r.json();
+    if (!r.ok || !d.ok) throw new Error(d.error || "保存失败");
+    $("#kbForm").reset();
+    msg.className = "status-pill ok";
+    msg.textContent = `已保存 ${d.doc.doc_id}，现已立即生效`;
+    await Promise.all([loadKbDocs(), loadAudit()]);
+    showToast("知识库资料已添加并立即生效", "ok");
+  } catch (err) {
+    if (err.message !== "UNAUTHORIZED") {
+      msg.className = "status-pill err";
+      msg.textContent = err.message;
+    }
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$("#tPrev").addEventListener("click", () => { state.tOff = Math.max(0, state.tOff - PAGE); loadTickets(); });
+$("#tNext").addEventListener("click", () => { if (state.tOff + PAGE < state.tTotal) { state.tOff += PAGE; loadTickets(); } });
+$("#cPrev").addEventListener("click", () => { state.cOff = Math.max(0, state.cOff - PAGE); loadConvs(); });
+$("#cNext").addEventListener("click", () => { if (state.cOff + PAGE < state.cTotal) { state.cOff += PAGE; loadConvs(); } });
+$("#aPrev").addEventListener("click", () => { state.aOff = Math.max(0, state.aOff - AUDIT_PAGE); loadAudit(); });
+$("#aNext").addEventListener("click", () => { if (state.aOff + AUDIT_PAGE < state.aTotal) { state.aOff += AUDIT_PAGE; loadAudit(); } });
+$("#refreshAll").addEventListener("click", async () => {
+  await Promise.all([loadTickets(), loadConvs(), loadLlmConfig(), loadKbDocs(), loadAudit()]);
+  showToast("数据已刷新", "ok");
+});
+$("#toClient").addEventListener("click", () => { window.location.href = "/"; });
+
+async function boot() {
+  try {
+    const r = await fetch("/api/admin/me");
+    if (!r.ok) { showLoginGate(); return; }
+    const d = await r.json();
+    showWorkbench(d.username, d.default_password_warning);
+    await Promise.all([loadTickets(), loadConvs(), loadLlmConfig(), loadKbDocs(), loadAudit()]);
+  } catch {
+    showLoginGate("无法连接到服务，请稍后重试。");
+  }
+}
+boot();
+</script>
+</body>
+</html>

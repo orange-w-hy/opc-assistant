@@ -1,0 +1,16 @@
+# Local secrets and runtime database
+.opc_secret
+.opc_llm.json
+opcdemo.sqlite3
+opcdemo.sqlite3-wal
+opcdemo.sqlite3-shm
+
+# Python & macOS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+
+# Backups and generated acceptance reports
+*.bak-*
+第八天验收结果.csv
+第八天验收结果.json
