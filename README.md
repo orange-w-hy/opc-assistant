@@ -13,7 +13,15 @@
 | 工程与安全基线  | 低依赖、可自证     | 0 外部依赖；含登录鉴权、会话隔离、PII 脱敏、审计日志与一键测试                 |
 
 > [!NOTE]
-> 本地默认管理员账号为 `admin`、密码为 `opc-admin-2026`；正式部署可启用 `OPC_PROD_MODE=1` 并通过环境变量 `OPC_ADMIN_USER`、`OPC_ADMIN_PASSWORD`、`OPC_SECRET_KEY` 覆盖默认值（生产模式下未自定义密码或密钥将拒绝启动）。
+> 为避免明文口令泄露，项目**不内置固定管理员密码**：本地未设置 `OPC_ADMIN_PASSWORD` 时，启动会在终端生成一次性的随机临时密码；公网/生产部署请启用 `OPC_PROD_MODE=1` 并通过环境变量 `OPC_ADMIN_USER`、`OPC_ADMIN_PASSWORD`、`OPC_SECRET_KEY` 显式配置（未配置将拒绝启动）。
+
+---
+
+## 界面预览
+
+| 客户端智能问答（`/`） | 内部工单与管理工作台（`/admin`） |
+| :---: | :---: |
+| ![客户端界面](docs/screenshots/client.png) | ![内部工作台](docs/screenshots/admin.png) |
 
 ---
 
@@ -25,11 +33,14 @@
 ### 启动服务
 
 ```bash
-# 本地演示一键启动（默认管理员：admin / opc-admin-2026）
+# 本地演示一键启动（不设密码时，终端会自动打印本次随机临时管理员密码）
 python3 app.py
 
+# 指定固定管理员密码与端口启动
+OPC_ADMIN_PASSWORD='your-strong-password' PORT=8000 python3 app.py
+
 # 生产模式启动（强制校验自定义密码与签名密钥）
-OPC_PROD_MODE=1 OPC_ADMIN_PASSWORD='your-strong-password' OPC_SECRET_KEY='your-random-secret' python3 app.py
+OPC_PROD_MODE=1 HOST=0.0.0.0 PORT=8000 OPC_ADMIN_PASSWORD='your-strong-password' OPC_SECRET_KEY='your-random-secret' python3 app.py
 ```
 
 默认监听 `http://127.0.0.1:8000`（修改 HTML、Python 或 `kb.json` 后需重启服务，并在浏览器中硬刷新 `Cmd + Shift + R` / `Ctrl + Shift + R`）。

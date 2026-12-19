@@ -82,12 +82,12 @@ ADMIN_HTML = (ROOT / "admin.html").read_text(encoding="utf-8") if (ROOT / "admin
 
 PROD_MODE = os.environ.get("OPC_PROD_MODE", "").strip().lower() in {"1", "true", "yes"}
 ADMIN_USER = os.environ.get("OPC_ADMIN_USER", "admin").strip() or "admin"
-_DEFAULT_ADMIN_PW = "opc-admin-2026"
-_CONFIGURED_PW = os.environ.get("OPC_ADMIN_PASSWORD", _DEFAULT_ADMIN_PW)
-ADMIN_PASSWORD_IS_DEFAULT = _CONFIGURED_PW == _DEFAULT_ADMIN_PW
+_ENV_ADMIN_PW = os.environ.get("OPC_ADMIN_PASSWORD", "").strip()
+ADMIN_PASSWORD_IS_DEFAULT = not _ENV_ADMIN_PW
 if PROD_MODE and ADMIN_PASSWORD_IS_DEFAULT:
-    raise RuntimeError("生产模式(OPC_PROD_MODE=1)禁止使用默认管理员密码，请设置环境变量 OPC_ADMIN_PASSWORD。")
-ADMIN_PASSWORD_HASH = hash_password(_CONFIGURED_PW)
+    raise RuntimeError("生产模式(OPC_PROD_MODE=1)禁止使用临时密码，请设置环境变量 OPC_ADMIN_PASSWORD。")
+_RUNTIME_ADMIN_PW = _ENV_ADMIN_PW or secrets.token_urlsafe(12)
+ADMIN_PASSWORD_HASH = hash_password(_RUNTIME_ADMIN_PW)
 SECRET_KEY = get_or_create_secret_key()
 LOGIN_LIMITER = LoginRateLimiter(max_attempts=8, window_sec=300)
 CLIENT_LOGIN_LIMITER = LoginRateLimiter(max_attempts=10, window_sec=300)
@@ -1107,7 +1107,8 @@ if __name__ == "__main__":
     print(f"OPC 咨询助手已启动：http://{host}:{port}")
     print(f"内部工作台：http://{host}:{port}/admin （默认管理员账号：{ADMIN_USER}）")
     if ADMIN_PASSWORD_IS_DEFAULT:
-        print(f"提示：当前使用默认演示密码 {_DEFAULT_ADMIN_PW}，生产部署请通过环境变量 OPC_ADMIN_PASSWORD 和 OPC_SECRET_KEY 覆盖。")
+        print(f"提示：未设置 OPC_ADMIN_PASSWORD，已为本次本地运行生成临时密码：{_RUNTIME_ADMIN_PW}")
+        print("生产部署请设置环境变量 OPC_PROD_MODE=1、OPC_ADMIN_PASSWORD 和 OPC_SECRET_KEY。")
     print("按 Ctrl+C 停止。")
     try:
         server.serve_forever()
